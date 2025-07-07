@@ -895,6 +895,18 @@ export default function BooksReview() {
 
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Subject
+                        </label>
+                        <input
+                          type="text"
+                          className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          defaultValue="Apex Corporation needs your W-9"
+                          placeholder="Enter email subject..."
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
                           Vendor request
                         </label>
                         <textarea
