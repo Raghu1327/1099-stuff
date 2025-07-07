@@ -11,7 +11,8 @@ import {
   X,
   RefreshCw,
   Upload,
-  CheckCircle
+  CheckCircle,
+  Mail
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,7 @@ export default function BooksReview() {
     isBulk: boolean;
     vendors: Array<{ name: string; email: string }>;
   } | null>(null);
+  const [showViewRequests, setShowViewRequests] = useState(false);
 
   // Helper functions for vendor selection
   const handleVendorSelect = (vendorId: string, checked: boolean) => {
@@ -184,6 +186,15 @@ export default function BooksReview() {
             </div>
           </div>
           <div className="flex items-center space-x-4">
+            <Button 
+              variant="outline" 
+              size="sm"
+              onClick={() => setShowViewRequests(true)}
+              className="flex items-center space-x-2"
+            >
+              <Mail size={16} />
+              <span>View requests</span>
+            </Button>
             <Button variant="link" className="text-qb-blue hover:underline">
               Accountant-only view
             </Button>
@@ -1091,6 +1102,118 @@ Thanks for your prompt attention to this matter!"
                   onClick={() => setShowIncludeMoreRecipients(false)}
                 >
                   Done
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* View Requests Modal */}
+        {showViewRequests && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+              {/* Header */}
+              <div className="flex items-center justify-between p-6 border-b">
+                <h2 className="text-xl font-semibold text-gray-900">Vendor Requests</h2>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setShowViewRequests(false)}
+                  className="p-1"
+                >
+                  <X size={20} />
+                </Button>
+              </div>
+
+              {/* Content */}
+              <div className="p-6">
+                <div className="space-y-4">
+                  {/* Request Items */}
+                  <div className="border rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <h3 className="font-medium text-gray-900">W-9 Request</h3>
+                        <p className="text-sm text-gray-500">Sent to ABC Marketing Solutions</p>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                          Pending
+                        </span>
+                        <span className="text-sm text-gray-500">2 days ago</span>
+                      </div>
+                    </div>
+                    <div className="text-sm text-gray-600">
+                      <p><strong>Subject:</strong> Apex Corporation needs your W-9</p>
+                      <p className="mt-2"><strong>Message:</strong> Hi there, We need your W-9 form to complete our tax filing requirements...</p>
+                    </div>
+                  </div>
+
+                  <div className="border rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <h3 className="font-medium text-gray-900">W-9 Request</h3>
+                        <p className="text-sm text-gray-500">Sent to John Smith</p>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                          Completed
+                        </span>
+                        <span className="text-sm text-gray-500">1 week ago</span>
+                      </div>
+                    </div>
+                    <div className="text-sm text-gray-600">
+                      <p><strong>Subject:</strong> Apex Corporation needs your W-9</p>
+                      <p className="mt-2"><strong>Message:</strong> Hi there, We need your W-9 form to complete our tax filing requirements...</p>
+                    </div>
+                  </div>
+
+                  <div className="border rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <h3 className="font-medium text-gray-900">W-9 Request</h3>
+                        <p className="text-sm text-gray-500">Sent to Tech Consulting Group</p>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                          Overdue
+                        </span>
+                        <span className="text-sm text-gray-500">1 month ago</span>
+                      </div>
+                    </div>
+                    <div className="text-sm text-gray-600">
+                      <p><strong>Subject:</strong> Apex Corporation needs your W-9</p>
+                      <p className="mt-2"><strong>Message:</strong> Hi there, We need your W-9 form to complete our tax filing requirements...</p>
+                    </div>
+                  </div>
+
+                  <div className="border rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <h3 className="font-medium text-gray-900">W-9 Request</h3>
+                        <p className="text-sm text-gray-500">Sent to Sarah Mitchell</p>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                          Pending
+                        </span>
+                        <span className="text-sm text-gray-500">5 days ago</span>
+                      </div>
+                    </div>
+                    <div className="text-sm text-gray-600">
+                      <p><strong>Subject:</strong> Apex Corporation needs your W-9</p>
+                      <p className="mt-2"><strong>Message:</strong> Hi there, We need your W-9 form to complete our tax filing requirements...</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Footer */}
+              <div className="flex items-center justify-end p-6 border-t">
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowViewRequests(false)}
+                >
+                  Close
                 </Button>
               </div>
             </div>
