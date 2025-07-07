@@ -88,8 +88,8 @@ export class MemStorage implements IStorage {
         id: this.currentTransactionId++,
         description: "Unknown transaction",
         amount: 25000,
-        category: "",
-        payee: "",
+        category: null,
+        payee: null,
         date: new Date('2025-03-05'),
         type: "expense",
         status: "pending",
@@ -139,7 +139,16 @@ export class MemStorage implements IStorage {
 
   async createTransaction(insertTransaction: InsertTransaction): Promise<Transaction> {
     const id = this.currentTransactionId++;
-    const transaction: Transaction = { ...insertTransaction, id };
+    const transaction: Transaction = { 
+      ...insertTransaction, 
+      id,
+      status: insertTransaction.status || "pending",
+      category: insertTransaction.category || null,
+      payee: insertTransaction.payee || null,
+      accountId: insertTransaction.accountId || null,
+      isParentAccount: insertTransaction.isParentAccount || false,
+      needsAttention: insertTransaction.needsAttention || false,
+    };
     this.transactions.set(id, transaction);
     return transaction;
   }
@@ -160,7 +169,11 @@ export class MemStorage implements IStorage {
 
   async createBankAccount(insertBankAccount: InsertBankAccount): Promise<BankAccount> {
     const id = this.currentBankAccountId++;
-    const bankAccount: BankAccount = { ...insertBankAccount, id };
+    const bankAccount: BankAccount = { 
+      ...insertBankAccount, 
+      id,
+      lastSyncDate: insertBankAccount.lastSyncDate || null,
+    };
     this.bankAccounts.set(id, bankAccount);
     return bankAccount;
   }

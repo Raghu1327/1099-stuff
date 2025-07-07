@@ -220,6 +220,45 @@ export default function BooksReview() {
           </CardContent>
         </Card>
 
+        {/* 1099 Management */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg font-semibold text-gray-900">
+              1099 MANAGEMENT
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="border border-gray-200 rounded-lg">
+              <button
+                onClick={() => toggleSection("1099-management")}
+                className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50"
+              >
+                <div className="flex items-center space-x-3">
+                  {isExpanded("1099-management") ? (
+                    <ChevronDown className="text-gray-400" size={16} />
+                  ) : (
+                    <ChevronRight className="text-gray-400" size={16} />
+                  )}
+                  <span className="font-medium text-gray-900">1099 management</span>
+                </div>
+                <div className="text-sm text-gray-500">
+                  <span>9 new 1099-eligible vendors detected. Review now</span>
+                </div>
+              </button>
+              {isExpanded("1099-management") && (
+                <div className="px-4 pb-4 border-t border-gray-100">
+                  <p className="text-sm text-gray-600 mt-2">
+                    Review vendors who may need 1099 forms and manage your 1099 compliance.
+                  </p>
+                  <div className="mt-2 text-sm text-gray-500">
+                    9 vendors need review for 1099 eligibility
+                  </div>
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Request Status - Fixed Position */}
         <div className="fixed bottom-6 right-6">
           <div className="bg-qb-green text-white px-4 py-2 rounded-lg shadow-lg flex items-center space-x-2">
