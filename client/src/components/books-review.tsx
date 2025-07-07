@@ -8,7 +8,8 @@ import {
   Building,
   AlertCircle,
   Search,
-  X
+  X,
+  RefreshCw
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -58,6 +59,13 @@ export default function BooksReview() {
     console.log('Removing vendors:', selectedVendors);
     // Implementation for removing vendors from list
     setSelectedVendors([]);
+  };
+
+  const handleRefresh1099Report = () => {
+    console.log('Refreshing 1099 management report');
+    // Clear selections and refresh data
+    setSelectedVendors([]);
+    // In a real app, this would trigger a data refresh
   };
 
   const { data: transactionsNeedingAttention, isLoading } = useQuery({
@@ -262,9 +270,20 @@ export default function BooksReview() {
                                 We made a list of the contractors and vendors who meet the IRS criteria to receive a 1099 for 2024. Double-check the list to make sure they're good to go.
                               </p>
                             </div>
-                            <Button variant="outline" size="sm" className="flex items-center space-x-2">
-                              <span>Export as CSV</span>
-                            </Button>
+                            <div className="flex items-center space-x-3">
+                              <Button 
+                                variant="outline" 
+                                size="sm" 
+                                className="flex items-center space-x-2 text-gray-600 border-gray-300 hover:bg-gray-50"
+                                onClick={handleRefresh1099Report}
+                              >
+                                <RefreshCw size={16} />
+                                <span>Refresh</span>
+                              </Button>
+                              <Button variant="outline" size="sm" className="flex items-center space-x-2">
+                                <span>Export as CSV</span>
+                              </Button>
+                            </div>
                           </div>
 
                           {/* Bulk Actions - Show when vendors are selected */}
