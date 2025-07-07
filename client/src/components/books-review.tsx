@@ -725,15 +725,7 @@ export default function BooksReview() {
 
 
 
-        {/* Request Status - Fixed Position */}
-        <div className="fixed bottom-6 right-6">
-          <div className="bg-qb-green text-white px-4 py-2 rounded-lg shadow-lg flex items-center space-x-2">
-            <span className="font-medium">Requests (6)</span>
-            <Button variant="ghost" size="sm" className="text-white hover:text-gray-200 p-0">
-              <ChevronDown size={16} />
-            </Button>
-          </div>
-        </div>
+
 
         {/* Include More Recipients Side Panel */}
         {showIncludeMoreRecipients && (
