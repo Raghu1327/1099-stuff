@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(224, 71.4%, 4.1%);
+  --muted: hsl(220, 14.3%, 95.9%);
+  --muted-foreground: hsl(220, 8.9%, 46.1%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(224, 71.4%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(224, 71.4%, 4.1%);
+  --border: hsl(220, 13%, 91%);
+  --input: hsl(220, 13%, 91%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(220, 14.3%, 95.9%);
+  --secondary-foreground: hsl(220, 8.9%, 46.1%);
+  --accent: hsl(220, 14.3%, 95.9%);
+  --accent-foreground: hsl(220, 8.9%, 46.1%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(224, 71.4%, 4.1%);
+  --radius: 0.5rem;
+
+  /* QuickBooks specific colors */
+  --qb-blue: hsl(207, 90%, 54%);
+  --qb-green: hsl(142, 76%, 36%);
+  --qb-light-gray: hsl(220, 13%, 97%);
+  --qb-medium-gray: hsl(220, 8.9%, 46.1%);
+  --qb-dark-gray: hsl(220, 8.9%, 24.1%);
+}
+
+.dark {
+  --background: hsl(224, 71.4%, 4.1%);
+  --foreground: hsl(210, 40%, 98%);
+  --muted: hsl(223, 47%, 11%);
+  --muted-foreground: hsl(215, 13.8%, 34.1%);
+  --popover: hsl(224, 71.4%, 4.1%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --card: hsl(224, 71.4%, 4.1%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --border: hsl(215, 27.9%, 16.9%);
+  --input: hsl(215, 27.9%, 16.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(215, 27.9%, 16.9%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --accent: hsl(215, 27.9%, 16.9%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(216, 12.2%, 83.9%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .qb-blue {
+    color: var(--qb-blue);
+  }
+  
+  .qb-green {
+    color: var(--qb-green);
+  }
+  
+  .bg-qb-blue {
+    background-color: var(--qb-blue);
+  }
+  
+  .bg-qb-green {
+    background-color: var(--qb-green);
+  }
+  
+  .bg-qb-light-gray {
+    background-color: var(--qb-light-gray);
+  }
+  
+  .text-qb-blue {
+    color: var(--qb-blue);
+  }
+  
+  .text-qb-green {
+    color: var(--qb-green);
+  }
+  
+  .text-qb-medium-gray {
+    color: var(--qb-medium-gray);
+  }
+  
+  .text-qb-dark-gray {
+    color: var(--qb-dark-gray);
+  }
+  
+  .border-qb-blue {
+    border-color: var(--qb-blue);
+  }
+}
