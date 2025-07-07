@@ -256,6 +256,16 @@ export default function BooksReview() {
                             <table className="w-full">
                               <thead className="bg-gray-50">
                                 <tr>
+                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-12">
+                                    <input
+                                      type="checkbox"
+                                      className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                      onChange={(e) => {
+                                        // Handle select all functionality
+                                        console.log('Select all:', e.target.checked);
+                                      }}
+                                    />
+                                  </th>
                                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Recipient
                                   </th>
@@ -273,6 +283,15 @@ export default function BooksReview() {
                               <tbody className="bg-white divide-y divide-gray-200">
                                 {/* Sample 1099 Recipients */}
                                 <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <input
+                                      type="checkbox"
+                                      className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                      onChange={(e) => {
+                                        console.log('Selected ABC Marketing Solutions:', e.target.checked);
+                                      }}
+                                    />
+                                  </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">ABC Marketing Solutions</div>
                                     <div className="text-sm text-gray-500">Contractor</div>
@@ -292,6 +311,12 @@ export default function BooksReview() {
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
+                                    <input
+                                      type="checkbox"
+                                      className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                    />
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Johnson Web Design</div>
                                     <div className="text-sm text-gray-500">Freelancer</div>
                                   </td>
@@ -309,6 +334,12 @@ export default function BooksReview() {
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <input
+                                      type="checkbox"
+                                      className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                    />
+                                  </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Tech Consulting Group</div>
                                     <div className="text-sm text-gray-500">Contractor</div>
@@ -328,6 +359,12 @@ export default function BooksReview() {
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
+                                    <input
+                                      type="checkbox"
+                                      className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                    />
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Sarah Mitchell</div>
                                     <div className="text-sm text-gray-500">Freelance Writer</div>
                                   </td>
@@ -345,6 +382,12 @@ export default function BooksReview() {
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <input
+                                      type="checkbox"
+                                      className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                    />
+                                  </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Digital Solutions LLC</div>
                                     <div className="text-sm text-gray-500">Contractor</div>
@@ -364,6 +407,12 @@ export default function BooksReview() {
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
+                                    <input
+                                      type="checkbox"
+                                      className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                    />
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Mike Rodriguez</div>
                                     <div className="text-sm text-gray-500">Graphic Designer</div>
                                   </td>
@@ -381,6 +430,12 @@ export default function BooksReview() {
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <input
+                                      type="checkbox"
+                                      className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                    />
+                                  </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Premier Accounting Services</div>
                                     <div className="text-sm text-gray-500">Professional Services</div>
@@ -400,6 +455,12 @@ export default function BooksReview() {
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
+                                    <input
+                                      type="checkbox"
+                                      className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                    />
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Jennifer Chen</div>
                                     <div className="text-sm text-gray-500">Marketing Consultant</div>
                                   </td>
@@ -417,6 +478,12 @@ export default function BooksReview() {
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <input
+                                      type="checkbox"
+                                      className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                    />
+                                  </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Phoenix IT Solutions</div>
                                     <div className="text-sm text-gray-500">IT Services</div>
