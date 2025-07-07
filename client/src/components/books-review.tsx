@@ -18,6 +18,47 @@ export default function BooksReview() {
   const [activeTab, setActiveTab] = useState("transaction-review");
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
   const [showIncludeMoreRecipients, setShowIncludeMoreRecipients] = useState(false);
+  const [selectedVendors, setSelectedVendors] = useState<string[]>([]);
+
+  // Helper functions for vendor selection
+  const handleVendorSelect = (vendorId: string, checked: boolean) => {
+    if (checked) {
+      setSelectedVendors(prev => [...prev, vendorId]);
+    } else {
+      setSelectedVendors(prev => prev.filter(id => id !== vendorId));
+    }
+  };
+
+  const handleSelectAll = (checked: boolean) => {
+    if (checked) {
+      // Select all vendors (using their names as IDs for this demo)
+      const allVendorIds = [
+        'ABC Marketing Solutions',
+        'John Smith', 
+        'Tech Consulting Group',
+        'Sarah Mitchell',
+        'Digital Solutions LLC',
+        'Mike Rodriguez',
+        'Premier Accounting Services',
+        'Jennifer Chen',
+        'Phoenix IT Solutions'
+      ];
+      setSelectedVendors(allVendorIds);
+    } else {
+      setSelectedVendors([]);
+    }
+  };
+
+  const handleBulkEmail = () => {
+    console.log('Bulk emailing vendors:', selectedVendors);
+    // Implementation for bulk email functionality
+  };
+
+  const handleRemoveVendors = () => {
+    console.log('Removing vendors:', selectedVendors);
+    // Implementation for removing vendors from list
+    setSelectedVendors([]);
+  };
 
   const { data: transactionsNeedingAttention, isLoading } = useQuery({
     queryKey: ['/api/transactions/needs-attention'],
@@ -226,6 +267,35 @@ export default function BooksReview() {
                             </Button>
                           </div>
 
+                          {/* Bulk Actions - Show when vendors are selected */}
+                          {selectedVendors.length > 0 && (
+                            <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-md">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">
+                                  {selectedVendors.length} vendor{selectedVendors.length !== 1 ? 's' : ''} selected
+                                </span>
+                                <div className="flex items-center space-x-3">
+                                  <Button 
+                                    variant="outline" 
+                                    size="sm" 
+                                    className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                                    onClick={handleBulkEmail}
+                                  >
+                                    Bulk email selected vendors
+                                  </Button>
+                                  <Button 
+                                    variant="outline" 
+                                    size="sm" 
+                                    className="text-red-600 border-red-300 hover:bg-red-50"
+                                    onClick={handleRemoveVendors}
+                                  >
+                                    Remove vendor from list
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          )}
+
                           {/* Controls */}
                           <div className="flex items-center justify-between mb-4">
                             <div className="flex items-center space-x-4">
@@ -262,10 +332,8 @@ export default function BooksReview() {
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
-                                      onChange={(e) => {
-                                        // Handle select all functionality
-                                        console.log('Select all:', e.target.checked);
-                                      }}
+                                      checked={selectedVendors.length > 0 && selectedVendors.length === 9}
+                                      onChange={(e) => handleSelectAll(e.target.checked)}
                                     />
                                   </th>
                                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -295,9 +363,8 @@ export default function BooksReview() {
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
-                                      onChange={(e) => {
-                                        console.log('Selected ABC Marketing Solutions:', e.target.checked);
-                                      }}
+                                      checked={selectedVendors.includes('ABC Marketing Solutions')}
+                                      onChange={(e) => handleVendorSelect('ABC Marketing Solutions', e.target.checked)}
                                     />
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -366,6 +433,8 @@ export default function BooksReview() {
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                      checked={selectedVendors.includes('Tech Consulting Group')}
+                                      onChange={(e) => handleVendorSelect('Tech Consulting Group', e.target.checked)}
                                     />
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -400,6 +469,8 @@ export default function BooksReview() {
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                      checked={selectedVendors.includes('Sarah Mitchell')}
+                                      onChange={(e) => handleVendorSelect('Sarah Mitchell', e.target.checked)}
                                     />
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -434,6 +505,8 @@ export default function BooksReview() {
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                      checked={selectedVendors.includes('Digital Solutions LLC')}
+                                      onChange={(e) => handleVendorSelect('Digital Solutions LLC', e.target.checked)}
                                     />
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
