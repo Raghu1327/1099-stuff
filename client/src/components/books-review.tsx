@@ -271,18 +271,167 @@ export default function BooksReview() {
                                 </tr>
                               </thead>
                               <tbody className="bg-white divide-y divide-gray-200">
-                                {/* Empty state */}
-                                <tr>
-                                  <td colSpan={4} className="px-4 py-16 text-center">
-                                    <div className="flex flex-col items-center">
-                                      <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                                        <Search className="text-gray-400" size={24} />
-                                      </div>
-                                      <h4 className="text-lg font-medium text-gray-900 mb-2">You're all caught up</h4>
-                                      <p className="text-sm text-gray-500">
-                                        Think someone is missing? <Button variant="link" className="text-qb-blue p-0">Include more recipients</Button>
-                                      </p>
-                                    </div>
+                                {/* Sample 1099 Recipients */}
+                                <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm font-medium text-gray-900">ABC Marketing Solutions</div>
+                                    <div className="text-sm text-gray-500">Contractor</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">$12,500.00</div>
+                                    <div className="text-sm text-gray-500">1099-NEC</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">123 Business Ave</div>
+                                    <div className="text-sm text-gray-500">New York, NY 10001</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">12-3456789</div>
+                                    <div className="text-sm text-gray-500">EIN</div>
+                                  </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm font-medium text-gray-900">Johnson Web Design</div>
+                                    <div className="text-sm text-gray-500">Freelancer</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">$8,750.00</div>
+                                    <div className="text-sm text-gray-500">1099-NEC</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">456 Creative St</div>
+                                    <div className="text-sm text-gray-500">Los Angeles, CA 90210</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">555-12-3456</div>
+                                    <div className="text-sm text-gray-500">SSN</div>
+                                  </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm font-medium text-gray-900">Tech Consulting Group</div>
+                                    <div className="text-sm text-gray-500">Contractor</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">$15,200.00</div>
+                                    <div className="text-sm text-gray-500">1099-NEC</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">789 Innovation Blvd</div>
+                                    <div className="text-sm text-gray-500">Austin, TX 78701</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">98-7654321</div>
+                                    <div className="text-sm text-gray-500">EIN</div>
+                                  </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm font-medium text-gray-900">Sarah Mitchell</div>
+                                    <div className="text-sm text-gray-500">Freelance Writer</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">$6,800.00</div>
+                                    <div className="text-sm text-gray-500">1099-NEC</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">321 Writer's Lane</div>
+                                    <div className="text-sm text-gray-500">Chicago, IL 60601</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">444-55-6789</div>
+                                    <div className="text-sm text-gray-500">SSN</div>
+                                  </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm font-medium text-gray-900">Digital Solutions LLC</div>
+                                    <div className="text-sm text-gray-500">Contractor</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">$22,400.00</div>
+                                    <div className="text-sm text-gray-500">1099-NEC</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">555 Tech Park Dr</div>
+                                    <div className="text-sm text-gray-500">San Francisco, CA 94105</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">11-2233445</div>
+                                    <div className="text-sm text-gray-500">EIN</div>
+                                  </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm font-medium text-gray-900">Mike Rodriguez</div>
+                                    <div className="text-sm text-gray-500">Graphic Designer</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">$9,300.00</div>
+                                    <div className="text-sm text-gray-500">1099-NEC</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">888 Design Plaza</div>
+                                    <div className="text-sm text-gray-500">Miami, FL 33101</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">333-44-5678</div>
+                                    <div className="text-sm text-gray-500">SSN</div>
+                                  </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm font-medium text-gray-900">Premier Accounting Services</div>
+                                    <div className="text-sm text-gray-500">Professional Services</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">$18,900.00</div>
+                                    <div className="text-sm text-gray-500">1099-NEC</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">111 Finance Row</div>
+                                    <div className="text-sm text-gray-500">Boston, MA 02101</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">77-8899001</div>
+                                    <div className="text-sm text-gray-500">EIN</div>
+                                  </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm font-medium text-gray-900">Jennifer Chen</div>
+                                    <div className="text-sm text-gray-500">Marketing Consultant</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">$11,650.00</div>
+                                    <div className="text-sm text-gray-500">1099-NEC</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">222 Marketing Way</div>
+                                    <div className="text-sm text-gray-500">Seattle, WA 98101</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">222-33-4567</div>
+                                    <div className="text-sm text-gray-500">SSN</div>
+                                  </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50">
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm font-medium text-gray-900">Phoenix IT Solutions</div>
+                                    <div className="text-sm text-gray-500">IT Services</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">$28,750.00</div>
+                                    <div className="text-sm text-gray-500">1099-NEC</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">999 Technology Dr</div>
+                                    <div className="text-sm text-gray-500">Phoenix, AZ 85001</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <div className="text-sm text-gray-900">55-6677889</div>
+                                    <div className="text-sm text-gray-500">EIN</div>
                                   </td>
                                 </tr>
                               </tbody>
