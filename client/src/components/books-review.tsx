@@ -186,15 +186,6 @@ export default function BooksReview() {
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <Button 
-              variant="outline" 
-              size="sm"
-              onClick={() => setShowViewRequests(true)}
-              className="flex items-center space-x-2"
-            >
-              <Mail size={16} />
-              <span>View requests</span>
-            </Button>
             <Button variant="link" className="text-qb-blue hover:underline">
               Accountant-only view
             </Button>
@@ -318,6 +309,15 @@ export default function BooksReview() {
                               </p>
                             </div>
                             <div className="flex items-center space-x-3">
+                              <Button 
+                                variant="outline" 
+                                size="sm"
+                                onClick={() => setShowViewRequests(true)}
+                                className="flex items-center space-x-2"
+                              >
+                                <Mail size={16} />
+                                <span>View requests</span>
+                              </Button>
                               <Button 
                                 variant="outline" 
                                 size="sm" 
