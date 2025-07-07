@@ -1154,11 +1154,21 @@ Thanks for your prompt attention to this matter!"
 
               {/* Info Banner */}
               <div className="bg-blue-50 border-l-4 border-blue-400 p-4">
-                <div className="flex items-start">
-                  <Info className="h-5 w-5 text-blue-400 mt-0.5 mr-3" />
-                  <div className="text-sm text-blue-700">
-                    Use this view to request info about transactions, or to review responses. If you're replying to a request for info, switch to Register view.
+                <div className="flex items-start justify-between">
+                  <div className="flex items-start">
+                    <Info className="h-5 w-5 text-blue-400 mt-0.5 mr-3" />
+                    <div className="text-sm text-blue-700">
+                      Use this view to request info about transactions, or to review responses. If you're replying to a request for info, switch to Register view.
+                    </div>
                   </div>
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    onClick={() => setShowViewRequests(false)}
+                    className="text-blue-700 hover:text-blue-900 ml-4"
+                  >
+                    ← Back to Dashboard
+                  </Button>
                 </div>
               </div>
 
