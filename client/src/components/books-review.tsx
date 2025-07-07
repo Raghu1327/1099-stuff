@@ -7,7 +7,8 @@ import {
   Info, 
   Building,
   AlertCircle,
-  Search
+  Search,
+  X
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 export default function BooksReview() {
   const [activeTab, setActiveTab] = useState("transaction-review");
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
+  const [showIncludeMoreRecipients, setShowIncludeMoreRecipients] = useState(false);
 
   const { data: transactionsNeedingAttention, isLoading } = useQuery({
     queryKey: ['/api/transactions/needs-attention'],
@@ -245,7 +247,7 @@ export default function BooksReview() {
                               <Button variant="link" className="text-qb-blue">
                                 Open Transaction list by Vendor
                               </Button>
-                              <Button variant="link" className="text-qb-blue">
+                              <Button variant="link" className="text-qb-blue" onClick={() => setShowIncludeMoreRecipients(true)}>
                                 Include more recipients
                               </Button>
                             </div>
@@ -593,6 +595,86 @@ export default function BooksReview() {
             </Button>
           </div>
         </div>
+
+        {/* Include More Recipients Side Panel */}
+        {showIncludeMoreRecipients && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div className="bg-white rounded-lg shadow-xl w-full max-w-4xl h-[90vh] flex flex-col">
+              {/* Header */}
+              <div className="flex items-center justify-between p-6 border-b">
+                <h2 className="text-xl font-semibold text-gray-900">Include more recipients</h2>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setShowIncludeMoreRecipients(false)}
+                  className="p-1"
+                >
+                  <X size={20} />
+                </Button>
+              </div>
+
+              {/* Content */}
+              <div className="flex-1 p-6 overflow-y-auto">
+                <p className="text-gray-600 mb-6">
+                  This list includes only vendors paid in 2024 and excludes those paid by credit card.
+                </p>
+
+                {/* Search Bar */}
+                <div className="mb-6">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
+                    <input
+                      type="text"
+                      placeholder="Search"
+                      className="w-80 pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+                </div>
+
+                {/* Table Headers */}
+                <div className="grid grid-cols-3 gap-4 mb-4 pb-2 border-b">
+                  <div className="text-sm font-medium text-gray-700 flex items-center">
+                    Contractor/vendor
+                    <ChevronDown size={14} className="ml-1" />
+                  </div>
+                  <div className="text-sm font-medium text-gray-700 flex items-center">
+                    1099 tracking
+                    <Info size={14} className="ml-1 text-gray-400" />
+                  </div>
+                  <div className="text-sm font-medium text-gray-700">
+                    Recommended for 1099
+                  </div>
+                </div>
+
+                {/* Empty State */}
+                <div className="flex flex-col items-center justify-center py-16">
+                  <div className="w-16 h-16 mb-4 flex items-center justify-center">
+                    <Search size={48} className="text-gray-300" />
+                  </div>
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">No results found</h3>
+                  <p className="text-gray-500">Remove some filters or try a different search</p>
+                </div>
+              </div>
+
+              {/* Footer */}
+              <div className="flex items-center justify-between p-6 border-t">
+                <Button 
+                  variant="ghost" 
+                  onClick={() => setShowIncludeMoreRecipients(false)}
+                  className="text-gray-600"
+                >
+                  Close
+                </Button>
+                <Button 
+                  className="bg-qb-green hover:bg-qb-green/90 text-white"
+                  onClick={() => setShowIncludeMoreRecipients(false)}
+                >
+                  Done
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
