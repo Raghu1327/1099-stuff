@@ -29,6 +29,17 @@ export default function BooksReview() {
     vendors: Array<{ name: string; email: string }>;
   } | null>(null);
   const [showViewRequests, setShowViewRequests] = useState(false);
+  
+  // Sample request data - in a real app, this would come from an API
+  const requestsData = [
+    { id: 1, vendor: 'ABC Marketing Solutions', status: 'pending', sentDate: '2 days ago' },
+    { id: 2, vendor: 'John Smith', status: 'completed', sentDate: '1 week ago' },
+    { id: 3, vendor: 'Tech Consulting Group', status: 'overdue', sentDate: '1 month ago' },
+    { id: 4, vendor: 'Sarah Mitchell', status: 'pending', sentDate: '5 days ago' },
+    { id: 5, vendor: 'Digital Solutions LLC', status: 'pending', sentDate: '3 days ago' },
+  ];
+  
+  const pendingRequestsCount = requestsData.filter(req => req.status === 'pending').length;
 
   // Helper functions for vendor selection
   const handleVendorSelect = (vendorId: string, checked: boolean) => {
@@ -317,6 +328,11 @@ export default function BooksReview() {
                               >
                                 <Mail size={16} />
                                 <span>View requests</span>
+                                {pendingRequestsCount > 0 && (
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800 ml-2">
+                                    {pendingRequestsCount}
+                                  </span>
+                                )}
                               </Button>
                               <Button 
                                 variant="outline" 
@@ -1129,81 +1145,31 @@ Thanks for your prompt attention to this matter!"
               <div className="p-6">
                 <div className="space-y-4">
                   {/* Request Items */}
-                  <div className="border rounded-lg p-4">
-                    <div className="flex items-center justify-between mb-3">
-                      <div>
-                        <h3 className="font-medium text-gray-900">W-9 Request</h3>
-                        <p className="text-sm text-gray-500">Sent to ABC Marketing Solutions</p>
+                  {requestsData.map((request) => (
+                    <div key={request.id} className="border rounded-lg p-4">
+                      <div className="flex items-center justify-between mb-3">
+                        <div>
+                          <h3 className="font-medium text-gray-900">W-9 Request</h3>
+                          <p className="text-sm text-gray-500">Sent to {request.vendor}</p>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                            request.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                            request.status === 'completed' ? 'bg-green-100 text-green-800' :
+                            'bg-red-100 text-red-800'
+                          }`}>
+                            {request.status === 'pending' ? 'Pending' :
+                             request.status === 'completed' ? 'Completed' : 'Overdue'}
+                          </span>
+                          <span className="text-sm text-gray-500">{request.sentDate}</span>
+                        </div>
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                          Pending
-                        </span>
-                        <span className="text-sm text-gray-500">2 days ago</span>
-                      </div>
-                    </div>
-                    <div className="text-sm text-gray-600">
-                      <p><strong>Subject:</strong> Apex Corporation needs your W-9</p>
-                      <p className="mt-2"><strong>Message:</strong> Hi there, We need your W-9 form to complete our tax filing requirements...</p>
-                    </div>
-                  </div>
-
-                  <div className="border rounded-lg p-4">
-                    <div className="flex items-center justify-between mb-3">
-                      <div>
-                        <h3 className="font-medium text-gray-900">W-9 Request</h3>
-                        <p className="text-sm text-gray-500">Sent to John Smith</p>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                          Completed
-                        </span>
-                        <span className="text-sm text-gray-500">1 week ago</span>
+                      <div className="text-sm text-gray-600">
+                        <p><strong>Subject:</strong> Apex Corporation needs your W-9</p>
+                        <p className="mt-2"><strong>Message:</strong> Hi there, We need your W-9 form to complete our tax filing requirements...</p>
                       </div>
                     </div>
-                    <div className="text-sm text-gray-600">
-                      <p><strong>Subject:</strong> Apex Corporation needs your W-9</p>
-                      <p className="mt-2"><strong>Message:</strong> Hi there, We need your W-9 form to complete our tax filing requirements...</p>
-                    </div>
-                  </div>
-
-                  <div className="border rounded-lg p-4">
-                    <div className="flex items-center justify-between mb-3">
-                      <div>
-                        <h3 className="font-medium text-gray-900">W-9 Request</h3>
-                        <p className="text-sm text-gray-500">Sent to Tech Consulting Group</p>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                          Overdue
-                        </span>
-                        <span className="text-sm text-gray-500">1 month ago</span>
-                      </div>
-                    </div>
-                    <div className="text-sm text-gray-600">
-                      <p><strong>Subject:</strong> Apex Corporation needs your W-9</p>
-                      <p className="mt-2"><strong>Message:</strong> Hi there, We need your W-9 form to complete our tax filing requirements...</p>
-                    </div>
-                  </div>
-
-                  <div className="border rounded-lg p-4">
-                    <div className="flex items-center justify-between mb-3">
-                      <div>
-                        <h3 className="font-medium text-gray-900">W-9 Request</h3>
-                        <p className="text-sm text-gray-500">Sent to Sarah Mitchell</p>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                          Pending
-                        </span>
-                        <span className="text-sm text-gray-500">5 days ago</span>
-                      </div>
-                    </div>
-                    <div className="text-sm text-gray-600">
-                      <p><strong>Subject:</strong> Apex Corporation needs your W-9</p>
-                      <p className="mt-2"><strong>Message:</strong> Hi there, We need your W-9 form to complete our tax filing requirements...</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
 
