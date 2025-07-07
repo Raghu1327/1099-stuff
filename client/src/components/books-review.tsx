@@ -1214,6 +1214,9 @@ Thanks for your prompt attention to this matter!"
                         Question
                       </th>
                       <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Chat Thread
+                      </th>
+                      <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                         Actions
                       </th>
                       <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -1241,6 +1244,22 @@ Thanks for your prompt attention to this matter!"
                       <td className="px-3 py-4">
                         <div className="text-sm text-gray-500 max-w-xs">
                           Please provide your completed W-9 form for tax filing purposes. We need this by January 15th.
+                        </div>
+                      </td>
+                      <td className="px-3 py-4">
+                        <div className="space-y-2">
+                          <div className="flex items-center space-x-2">
+                            <div className="w-4 h-4 bg-qb-blue rounded-full flex items-center justify-center">
+                              <span className="text-xs text-white font-medium">A</span>
+                            </div>
+                            <div className="text-xs text-gray-600">
+                              <span className="font-medium">Apex Corp</span>
+                              <span className="text-gray-400 ml-1">2 days ago</span>
+                            </div>
+                          </div>
+                          <div className="text-xs text-gray-500 max-w-xs">
+                            Request sent for W-9 form
+                          </div>
                         </div>
                       </td>
                       <td className="px-3 py-4 whitespace-nowrap">
@@ -1273,6 +1292,22 @@ Thanks for your prompt attention to this matter!"
                           We need your updated business address and EIN for 1099 filing. Please confirm current information.
                         </div>
                       </td>
+                      <td className="px-3 py-4">
+                        <div className="space-y-2">
+                          <div className="flex items-center space-x-2">
+                            <div className="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center">
+                              <span className="text-xs text-white font-medium">T</span>
+                            </div>
+                            <div className="text-xs text-gray-600">
+                              <span className="font-medium">Tech Group</span>
+                              <span className="text-gray-400 ml-1">1 day ago</span>
+                            </div>
+                          </div>
+                          <div className="text-xs text-gray-500 max-w-xs">
+                            "We'll send updated info by Friday"
+                          </div>
+                        </div>
+                      </td>
                       <td className="px-3 py-4 whitespace-nowrap">
                         <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue">
                           Edit
@@ -1303,6 +1338,22 @@ Thanks for your prompt attention to this matter!"
                           Please upload a clear copy of your W-9 form. The previous file was unreadable.
                         </div>
                       </td>
+                      <td className="px-3 py-4">
+                        <div className="space-y-2">
+                          <div className="flex items-center space-x-2">
+                            <div className="w-4 h-4 bg-orange-500 rounded-full flex items-center justify-center">
+                              <span className="text-xs text-white font-medium">S</span>
+                            </div>
+                            <div className="text-xs text-gray-600">
+                              <span className="font-medium">Sarah M.</span>
+                              <span className="text-gray-400 ml-1">5 hours ago</span>
+                            </div>
+                          </div>
+                          <div className="text-xs text-gray-500 max-w-xs">
+                            "Sorry, will resend W-9 today"
+                          </div>
+                        </div>
+                      </td>
                       <td className="px-3 py-4 whitespace-nowrap">
                         <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue">
                           Edit
@@ -1331,6 +1382,22 @@ Thanks for your prompt attention to this matter!"
                       <td className="px-3 py-4">
                         <div className="text-sm text-gray-500 max-w-xs">
                           Missing backup withholding information. Please confirm tax classification on your W-9.
+                        </div>
+                      </td>
+                      <td className="px-3 py-4">
+                        <div className="space-y-2">
+                          <div className="flex items-center space-x-2">
+                            <div className="w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
+                              <span className="text-xs text-white font-medium">D</span>
+                            </div>
+                            <div className="text-xs text-gray-600">
+                              <span className="font-medium">Digital Sol.</span>
+                              <span className="text-gray-400 ml-1">3 days ago</span>
+                            </div>
+                          </div>
+                          <div className="text-xs text-gray-500 max-w-xs">
+                            No response yet
+                          </div>
                         </div>
                       </td>
                       <td className="px-3 py-4 whitespace-nowrap">
