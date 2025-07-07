@@ -278,6 +278,9 @@ export default function BooksReview() {
                                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     TIN/SSN
                                   </th>
+                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    W-9
+                                  </th>
                                 </tr>
                               </thead>
                               <tbody className="bg-white divide-y divide-gray-200">
@@ -308,6 +311,11 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-900">12-3456789</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                                      View W-9
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -331,6 +339,11 @@ export default function BooksReview() {
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">555-12-3456</div>
                                     <div className="text-sm text-gray-500">SSN</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                                      View W-9
+                                    </Button>
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
@@ -356,6 +369,11 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-900">98-7654321</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                                      View W-9
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -379,6 +397,11 @@ export default function BooksReview() {
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">444-55-6789</div>
                                     <div className="text-sm text-gray-500">SSN</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                                      View W-9
+                                    </Button>
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
@@ -404,6 +427,11 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-900">11-2233445</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                                      View W-9
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -427,6 +455,11 @@ export default function BooksReview() {
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">333-44-5678</div>
                                     <div className="text-sm text-gray-500">SSN</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                                      View W-9
+                                    </Button>
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
@@ -452,6 +485,11 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-900">77-8899001</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                                      View W-9
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -476,6 +514,11 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-900">222-33-4567</div>
                                     <div className="text-sm text-gray-500">SSN</div>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                                      View W-9
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -499,6 +542,11 @@ export default function BooksReview() {
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">55-6677889</div>
                                     <div className="text-sm text-gray-500">EIN</div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                                      View W-9
+                                    </Button>
                                   </td>
                                 </tr>
                               </tbody>
