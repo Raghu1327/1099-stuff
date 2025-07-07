@@ -9,7 +9,9 @@ import {
   AlertCircle,
   Search,
   X,
-  RefreshCw
+  RefreshCw,
+  Upload,
+  CheckCircle
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -66,6 +68,17 @@ export default function BooksReview() {
     // Clear selections and refresh data
     setSelectedVendors([]);
     // In a real app, this would trigger a data refresh
+  };
+
+  const handleUploadW9 = (vendorName: string) => {
+    console.log('Uploading W-9 for vendor:', vendorName);
+    // In a real app, this would open a file upload dialog
+    // For now, we'll just show a placeholder action
+  };
+
+  const handleViewW9 = (vendorName: string) => {
+    console.log('Viewing W-9 for vendor:', vendorName);
+    // In a real app, this would open the W-9 document
   };
 
   const { data: transactionsNeedingAttention, isLoading } = useQuery({
@@ -402,9 +415,16 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
-                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
-                                      View W-9
-                                    </Button>
+                                    <div className="flex items-center space-x-2">
+                                      <CheckCircle size={16} className="text-green-500" />
+                                      <Button 
+                                        variant="link" 
+                                        className="text-qb-blue p-0 h-auto font-normal text-sm"
+                                        onClick={() => handleViewW9('ABC Marketing Solutions')}
+                                      >
+                                        View W-9
+                                      </Button>
+                                    </div>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
@@ -436,9 +456,18 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">SSN</div>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
-                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
-                                      View W-9
-                                    </Button>
+                                    <div className="flex items-center space-x-2">
+                                      <AlertCircle size={16} className="text-orange-500" />
+                                      <Button 
+                                        variant="outline" 
+                                        size="sm"
+                                        className="text-orange-600 border-orange-300 hover:bg-orange-50 flex items-center space-x-1"
+                                        onClick={() => handleUploadW9('Johnson Web Design')}
+                                      >
+                                        <Upload size={14} />
+                                        <span>Upload W-9</span>
+                                      </Button>
+                                    </div>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
@@ -472,9 +501,16 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
-                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
-                                      View W-9
-                                    </Button>
+                                    <div className="flex items-center space-x-2">
+                                      <CheckCircle size={16} className="text-green-500" />
+                                      <Button 
+                                        variant="link" 
+                                        className="text-qb-blue p-0 h-auto font-normal text-sm"
+                                        onClick={() => handleViewW9('Tech Consulting Group')}
+                                      >
+                                        View W-9
+                                      </Button>
+                                    </div>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
@@ -508,9 +544,18 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">SSN</div>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
-                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
-                                      View W-9
-                                    </Button>
+                                    <div className="flex items-center space-x-2">
+                                      <AlertCircle size={16} className="text-orange-500" />
+                                      <Button 
+                                        variant="outline" 
+                                        size="sm"
+                                        className="text-orange-600 border-orange-300 hover:bg-orange-50 flex items-center space-x-1"
+                                        onClick={() => handleUploadW9('Sarah Mitchell')}
+                                      >
+                                        <Upload size={14} />
+                                        <span>Upload W-9</span>
+                                      </Button>
+                                    </div>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
@@ -544,9 +589,16 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
-                                    <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
-                                      View W-9
-                                    </Button>
+                                    <div className="flex items-center space-x-2">
+                                      <CheckCircle size={16} className="text-green-500" />
+                                      <Button 
+                                        variant="link" 
+                                        className="text-qb-blue p-0 h-auto font-normal text-sm"
+                                        onClick={() => handleViewW9('Digital Solutions LLC')}
+                                      >
+                                        View W-9
+                                      </Button>
+                                    </div>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
