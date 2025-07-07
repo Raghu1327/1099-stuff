@@ -931,8 +931,16 @@ export default function BooksReview() {
                         </label>
                         <textarea
                           className="w-full p-3 border border-gray-300 rounded-md resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                          rows={3}
-                          defaultValue="Can you please upload/fill your W9?"
+                          rows={6}
+                          defaultValue="Hi there,
+
+We need your W-9 form to complete our tax filing requirements. 
+
+Create a free account to share your details. If you already have an account, just sign in.
+
+This will help us manage your tax forms and get your 1099s ready as soon as possible.
+
+Thanks for your prompt attention to this matter!"
                           placeholder="Enter your message..."
                         />
                       </div>
