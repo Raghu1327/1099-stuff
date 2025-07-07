@@ -439,12 +439,9 @@ export default function BooksReview() {
                           </div>
 
                           {/* Footer */}
-                          <div className="flex justify-between items-center mt-4">
+                          <div className="flex justify-start items-center mt-4">
                             <Button variant="link" className="text-qb-blue">
                               Close
-                            </Button>
-                            <Button className="bg-qb-blue hover:bg-blue-600 text-white">
-                              Done with list
                             </Button>
                           </div>
                         </div>
