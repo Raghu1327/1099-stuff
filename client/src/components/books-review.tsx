@@ -1220,20 +1220,20 @@ Thanks for your prompt attention to this matter!"
                         <input type="checkbox" className="rounded border-gray-300" />
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">Accountant Portal taxes***432</div>
+                        <div className="text-sm text-gray-900">ABC Marketing Solutions</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">Bank of Eden</div>
+                        <div className="text-sm text-gray-500">1099 Vendor</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">2024-07-15</div>
+                        <div className="text-sm text-gray-500">2024-12-15</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">$216.00</div>
+                        <div className="text-sm text-gray-900">$15,420.00</div>
                       </td>
                       <td className="px-6 py-4">
                         <div className="text-sm text-gray-500 max-w-xs">
-                          Can you add some details on what this transaction was for? Was this personal or business?
+                          Please provide your completed W-9 form for tax filing purposes. We need this by January 15th.
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -1248,8 +1248,8 @@ Thanks for your prompt attention to this matter!"
                         </Button>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm font-medium text-gray-900">Accountant Portal taxes***432</div>
-                        <div className="text-sm text-gray-500">$236.00</div>
+                        <div className="text-sm font-medium text-gray-900">ABC Marketing Solutions</div>
+                        <div className="text-sm text-gray-500">$15,420.00</div>
                       </td>
                     </tr>
                     <tr className="hover:bg-gray-50">
@@ -1257,20 +1257,20 @@ Thanks for your prompt attention to this matter!"
                         <input type="checkbox" className="rounded border-gray-300" />
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">Accountant Portal taxes***136</div>
+                        <div className="text-sm text-gray-900">Tech Consulting Group</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">Bank of Eden</div>
+                        <div className="text-sm text-gray-500">1099 Vendor</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">2024-09-02</div>
+                        <div className="text-sm text-gray-500">2024-12-10</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">$216.00</div>
+                        <div className="text-sm text-gray-900">$8,950.00</div>
                       </td>
                       <td className="px-6 py-4">
                         <div className="text-sm text-gray-500 max-w-xs">
-                          Can you add some details on what this transaction was for? Was this personal or business?
+                          We need your updated business address and EIN for 1099 filing. Please confirm current information.
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -1285,7 +1285,7 @@ Thanks for your prompt attention to this matter!"
                         </Button>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">-</div>
+                        <div className="text-sm text-gray-900">High</div>
                       </td>
                     </tr>
                     <tr className="hover:bg-gray-50">
@@ -1293,20 +1293,20 @@ Thanks for your prompt attention to this matter!"
                         <input type="checkbox" className="rounded border-gray-300" />
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">Accountant Portal taxes***184</div>
+                        <div className="text-sm text-gray-900">Sarah Mitchell</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">Bank of Eden</div>
+                        <div className="text-sm text-gray-500">1099 Vendor</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">2024-07-31</div>
+                        <div className="text-sm text-gray-500">2024-12-08</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">$246.50</div>
+                        <div className="text-sm text-gray-900">$12,300.00</div>
                       </td>
                       <td className="px-6 py-4">
                         <div className="text-sm text-gray-500 max-w-xs">
-                          Can you add some details on what this transaction was for? Was this personal or business?
+                          Please upload a clear copy of your W-9 form. The previous file was unreadable.
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -1321,7 +1321,7 @@ Thanks for your prompt attention to this matter!"
                         </Button>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">-</div>
+                        <div className="text-sm text-gray-900">Medium</div>
                       </td>
                     </tr>
                     <tr className="hover:bg-gray-50">
@@ -1329,20 +1329,20 @@ Thanks for your prompt attention to this matter!"
                         <input type="checkbox" className="rounded border-gray-300" />
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">Random card2924.ca</div>
+                        <div className="text-sm text-gray-900">Digital Solutions LLC</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">Bank of Eden</div>
+                        <div className="text-sm text-gray-500">1099 Vendor</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">2025-04-17</div>
+                        <div className="text-sm text-gray-500">2024-12-05</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">$99.05</div>
+                        <div className="text-sm text-gray-900">$6,780.00</div>
                       </td>
                       <td className="px-6 py-4">
                         <div className="text-sm text-gray-500 max-w-xs">
-                          Did you add the receipt?
+                          Missing backup withholding information. Please confirm tax classification on your W-9.
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -1357,7 +1357,7 @@ Thanks for your prompt attention to this matter!"
                         </Button>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">-</div>
+                        <div className="text-sm text-gray-900">Low</div>
                       </td>
                     </tr>
                   </tbody>
@@ -1367,22 +1367,29 @@ Thanks for your prompt attention to this matter!"
               {/* Right Panel */}
               <div className="absolute right-0 top-0 h-full w-80 bg-white border-l border-gray-200 shadow-lg">
                 <div className="p-4 border-b">
-                  <h3 className="font-medium text-gray-900">Accountant Portal taxes***432</h3>
-                  <p className="text-sm text-gray-500 mt-1">$236.00</p>
+                  <h3 className="font-medium text-gray-900">ABC Marketing Solutions</h3>
+                  <p className="text-sm text-gray-500 mt-1">$15,420.00 - 1099 Required</p>
                 </div>
                 <div className="p-4">
                   <div className="space-y-4">
                     <div className="flex items-center space-x-2">
-                      <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
-                        <span className="text-xs text-blue-600">CS</span>
+                      <div className="w-6 h-6 bg-qb-blue rounded-full flex items-center justify-center">
+                        <span className="text-xs text-white">AP</span>
                       </div>
                       <div className="text-sm">
-                        <span className="font-medium">Colin Smith</span>
-                        <span className="text-gray-500 ml-1">3 days ago</span>
+                        <span className="font-medium">Apex Corporation</span>
+                        <span className="text-gray-500 ml-1">2 days ago</span>
                       </div>
                     </div>
                     <div className="text-sm text-gray-600">
-                      Can you add some details on what this transaction was for? Was this personal or business?
+                      Please provide your completed W-9 form for tax filing purposes. We need this by January 15th to issue your 1099-NEC for the 2024 tax year.
+                    </div>
+                    <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-md">
+                      <div className="flex items-center">
+                        <AlertCircle className="h-4 w-4 text-yellow-600 mr-2" />
+                        <span className="text-sm font-medium text-yellow-800">Deadline: January 15, 2025</span>
+                      </div>
+                      <p className="text-sm text-yellow-700 mt-1">W-9 required for 1099 filing</p>
                     </div>
                   </div>
                 </div>
