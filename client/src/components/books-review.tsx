@@ -22,6 +22,11 @@ export default function BooksReview() {
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
   const [showIncludeMoreRecipients, setShowIncludeMoreRecipients] = useState(false);
   const [selectedVendors, setSelectedVendors] = useState<string[]>([]);
+  const [showEmailModal, setShowEmailModal] = useState(false);
+  const [emailModalData, setEmailModalData] = useState<{
+    isBulk: boolean;
+    vendors: Array<{ name: string; email: string }>;
+  } | null>(null);
 
   // Helper functions for vendor selection
   const handleVendorSelect = (vendorId: string, checked: boolean) => {
@@ -52,9 +57,27 @@ export default function BooksReview() {
     }
   };
 
+  // Mock vendor data for email functionality
+  const vendorData = {
+    'ABC Marketing Solutions': { name: 'ABC Marketing Solutions', email: 'contact@abcmarketing.com' },
+    'Johnson Web Design': { name: 'Johnson Web Design', email: 'info@johnsonweb.com' },
+    'Tech Consulting Group': { name: 'Tech Consulting Group', email: 'support@techconsulting.com' },
+    'Sarah Mitchell': { name: 'Sarah Mitchell', email: 'sarah@freelancewriter.com' },
+    'Digital Solutions LLC': { name: 'Digital Solutions LLC', email: 'hello@digitalsolutions.com' }
+  };
+
   const handleBulkEmail = () => {
-    console.log('Bulk emailing vendors:', selectedVendors);
-    // Implementation for bulk email functionality
+    const selectedVendorData = selectedVendors.map(vendorId => vendorData[vendorId]).filter(Boolean);
+    setEmailModalData({ isBulk: true, vendors: selectedVendorData });
+    setShowEmailModal(true);
+  };
+
+  const handleSingleEmail = (vendorName: string) => {
+    const vendor = vendorData[vendorName];
+    if (vendor) {
+      setEmailModalData({ isBulk: false, vendors: [vendor] });
+      setShowEmailModal(true);
+    }
   };
 
   const handleRemoveVendors = () => {
@@ -435,7 +458,12 @@ export default function BooksReview() {
                                     </span>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
-                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                                      onClick={() => handleSingleEmail('ABC Marketing Solutions')}
+                                    >
                                       Email vendor
                                     </Button>
                                   </td>
@@ -483,7 +511,12 @@ export default function BooksReview() {
                                     </span>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
-                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                                      onClick={() => handleSingleEmail('Johnson Web Design')}
+                                    >
                                       Email vendor
                                     </Button>
                                   </td>
@@ -531,7 +564,12 @@ export default function BooksReview() {
                                     </span>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
-                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                                      onClick={() => handleSingleEmail('Tech Consulting Group')}
+                                    >
                                       Email vendor
                                     </Button>
                                   </td>
@@ -581,7 +619,12 @@ export default function BooksReview() {
                                     </span>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
-                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                                      onClick={() => handleSingleEmail('Sarah Mitchell')}
+                                    >
                                       Email vendor
                                     </Button>
                                   </td>
@@ -629,7 +672,12 @@ export default function BooksReview() {
                                     </span>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
-                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                                      onClick={() => handleSingleEmail('Digital Solutions LLC')}
+                                    >
                                       Email vendor
                                     </Button>
                                   </td>
@@ -806,6 +854,128 @@ export default function BooksReview() {
 
 
 
+
+        {/* Email Modal */}
+        {showEmailModal && emailModalData && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+              {/* Header */}
+              <div className="flex items-center justify-between p-6 border-b">
+                <h2 className="text-xl font-semibold text-gray-900">
+                  {emailModalData.isBulk ? 'Email Multiple Vendors' : 'Email Vendor'}
+                </h2>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setShowEmailModal(false)}
+                  className="p-1"
+                >
+                  <X size={20} />
+                </Button>
+              </div>
+
+              {/* Content */}
+              <div className="p-6 space-y-6">
+                {emailModalData.vendors.map((vendor, index) => (
+                  <div key={index} className={index > 0 ? 'border-t pt-6' : ''}>
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                          Vendor name
+                        </label>
+                        <div className="text-lg text-gray-900">{vendor.name}</div>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                          Vendor email
+                        </label>
+                        <div className="text-lg text-gray-600">{vendor.email}</div>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Vendor request
+                        </label>
+                        <textarea
+                          className="w-full p-3 border border-gray-300 rounded-md resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          rows={3}
+                          defaultValue="Can you please upload/fill your W9?"
+                          placeholder="Enter your message..."
+                        />
+                      </div>
+
+                      <div className="space-y-3">
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id={`email-vendor-${index}`}
+                            className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                            defaultChecked
+                          />
+                          <label htmlFor={`email-vendor-${index}`} className="text-sm text-gray-700">
+                            Email vendor
+                          </label>
+                        </div>
+
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id={`cc-client-${index}`}
+                            className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                            defaultChecked
+                          />
+                          <label htmlFor={`cc-client-${index}`} className="text-sm text-gray-700">
+                            CC client
+                          </label>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Contacts to CC
+                        </label>
+                        <div className="border border-gray-300 rounded-md p-3 min-h-[100px] space-y-2">
+                          <div className="inline-flex items-center bg-gray-100 rounded-full px-3 py-1 text-sm">
+                            <span>Andrew Jacobs (andrew@apex.co)</span>
+                            <button className="ml-2 text-gray-500 hover:text-gray-700">
+                              <X size={14} />
+                            </button>
+                          </div>
+                          <div className="inline-flex items-center bg-gray-100 rounded-full px-3 py-1 text-sm ml-2">
+                            <span>Laura Greene (laura@apex.co)</span>
+                            <button className="ml-2 text-gray-500 hover:text-gray-700">
+                              <X size={14} />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Footer */}
+              <div className="flex items-center justify-end space-x-3 p-6 border-t">
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowEmailModal(false)}
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  className="bg-blue-600 hover:bg-blue-700 text-white"
+                  onClick={() => {
+                    console.log('Sending email request');
+                    setShowEmailModal(false);
+                  }}
+                >
+                  Add request
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Include More Recipients Side Panel */}
         {showIncludeMoreRecipients && (
