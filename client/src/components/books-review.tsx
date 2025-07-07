@@ -283,6 +283,9 @@ export default function BooksReview() {
                                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     W-9
                                   </th>
+                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Ask vendor
+                                  </th>
                                 </tr>
                               </thead>
                               <tbody className="bg-white divide-y divide-gray-200">
@@ -318,6 +321,11 @@ export default function BooksReview() {
                                       View W-9
                                     </Button>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                      Email vendor
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -345,6 +353,11 @@ export default function BooksReview() {
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
                                       View W-9
+                                    </Button>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                      Email vendor
                                     </Button>
                                   </td>
                                 </tr>
@@ -376,6 +389,11 @@ export default function BooksReview() {
                                       View W-9
                                     </Button>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                      Email vendor
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -403,6 +421,11 @@ export default function BooksReview() {
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
                                       View W-9
+                                    </Button>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                      Email vendor
                                     </Button>
                                   </td>
                                 </tr>
@@ -434,6 +457,11 @@ export default function BooksReview() {
                                       View W-9
                                     </Button>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                      Email vendor
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -461,6 +489,11 @@ export default function BooksReview() {
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
                                       View W-9
+                                    </Button>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                      Email vendor
                                     </Button>
                                   </td>
                                 </tr>
@@ -492,6 +525,11 @@ export default function BooksReview() {
                                       View W-9
                                     </Button>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                      Email vendor
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -521,6 +559,11 @@ export default function BooksReview() {
                                       View W-9
                                     </Button>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                      Email vendor
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -548,6 +591,11 @@ export default function BooksReview() {
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
                                       View W-9
+                                    </Button>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                      Email vendor
                                     </Button>
                                   </td>
                                 </tr>
