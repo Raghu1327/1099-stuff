@@ -1127,60 +1127,265 @@ Thanks for your prompt attention to this matter!"
         {/* View Requests Modal */}
         {showViewRequests && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div className="bg-white rounded-lg shadow-xl w-full max-w-7xl max-h-[90vh] overflow-hidden flex flex-col">
               {/* Header */}
-              <div className="flex items-center justify-between p-6 border-b">
-                <h2 className="text-xl font-semibold text-gray-900">Vendor Requests</h2>
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  onClick={() => setShowViewRequests(false)}
-                  className="p-1"
-                >
-                  <X size={20} />
-                </Button>
-              </div>
-
-              {/* Content */}
-              <div className="p-6">
-                <div className="space-y-4">
-                  {/* Request Items */}
-                  {requestsData.map((request) => (
-                    <div key={request.id} className="border rounded-lg p-4">
-                      <div className="flex items-center justify-between mb-3">
-                        <div>
-                          <h3 className="font-medium text-gray-900">W-9 Request</h3>
-                          <p className="text-sm text-gray-500">Sent to {request.vendor}</p>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                            request.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                            request.status === 'completed' ? 'bg-green-100 text-green-800' :
-                            'bg-red-100 text-red-800'
-                          }`}>
-                            {request.status === 'pending' ? 'Pending' :
-                             request.status === 'completed' ? 'Completed' : 'Overdue'}
-                          </span>
-                          <span className="text-sm text-gray-500">{request.sentDate}</span>
-                        </div>
-                      </div>
-                      <div className="text-sm text-gray-600">
-                        <p><strong>Subject:</strong> Apex Corporation needs your W-9</p>
-                        <p className="mt-2"><strong>Message:</strong> Hi there, We need your W-9 form to complete our tax filing requirements...</p>
-                      </div>
-                    </div>
-                  ))}
+              <div className="flex items-center justify-between p-4 border-b bg-gray-50">
+                <div className="flex items-center space-x-4">
+                  <h2 className="text-lg font-semibold text-gray-900">Requests for Info</h2>
+                  <span className="bg-qb-green text-white text-xs px-2 py-1 rounded">
+                    NEW
+                  </span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Button variant="ghost" size="sm" className="text-gray-500">
+                    Requests view
+                    <ChevronDown size={14} className="ml-1" />
+                  </Button>
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    onClick={() => setShowViewRequests(false)}
+                    className="p-1"
+                  >
+                    <X size={20} />
+                  </Button>
                 </div>
               </div>
 
-              {/* Footer */}
-              <div className="flex items-center justify-end p-6 border-t">
-                <Button 
-                  variant="outline" 
-                  onClick={() => setShowViewRequests(false)}
-                >
-                  Close
-                </Button>
+              {/* Info Banner */}
+              <div className="bg-blue-50 border-l-4 border-blue-400 p-4">
+                <div className="flex items-start">
+                  <Info className="h-5 w-5 text-blue-400 mt-0.5 mr-3" />
+                  <div className="text-sm text-blue-700">
+                    Use this view to request info about transactions, or to review responses. If you're replying to a request for info, switch to Register view.
+                  </div>
+                </div>
+              </div>
+
+              {/* Tabs */}
+              <div className="border-b border-gray-200 bg-white">
+                <nav className="flex space-x-8 px-6">
+                  <button className="py-3 text-sm font-medium text-qb-blue border-b-2 border-qb-blue">
+                    New (4)
+                  </button>
+                  <button className="py-3 text-sm font-medium text-gray-500 hover:text-gray-700">
+                    In progress (0)
+                  </button>
+                  <button className="py-3 text-sm font-medium text-gray-500 hover:text-gray-700">
+                    Complete (1)
+                  </button>
+                  <button className="py-3 text-sm font-medium text-gray-500 hover:text-gray-700">
+                    All (5)
+                  </button>
+                </nav>
+              </div>
+
+              {/* Table */}
+              <div className="flex-1 overflow-auto">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50 sticky top-0">
+                    <tr>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-8">
+                        <input type="checkbox" className="rounded border-gray-300" />
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Description
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Account
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Date
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Amount
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Question
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Note
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Actions
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Priority
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    <tr className="hover:bg-gray-50">
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <input type="checkbox" className="rounded border-gray-300" />
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">Accountant Portal taxes***432</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-500">Bank of Eden</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-500">2024-07-15</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">$216.00</div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="text-sm text-gray-500 max-w-xs">
+                          Can you add some details on what this transaction was for? Was this personal or business?
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue">
+                          Edit
+                        </Button>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <Button variant="ghost" size="sm" className="text-gray-500">
+                          Resolve
+                          <ChevronDown size={14} className="ml-1" />
+                        </Button>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm font-medium text-gray-900">Accountant Portal taxes***432</div>
+                        <div className="text-sm text-gray-500">$236.00</div>
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <input type="checkbox" className="rounded border-gray-300" />
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">Accountant Portal taxes***136</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-500">Bank of Eden</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-500">2024-09-02</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">$216.00</div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="text-sm text-gray-500 max-w-xs">
+                          Can you add some details on what this transaction was for? Was this personal or business?
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue">
+                          Edit
+                        </Button>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <Button variant="ghost" size="sm" className="text-gray-500">
+                          Resolve
+                          <ChevronDown size={14} className="ml-1" />
+                        </Button>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">-</div>
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <input type="checkbox" className="rounded border-gray-300" />
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">Accountant Portal taxes***184</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-500">Bank of Eden</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-500">2024-07-31</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">$246.50</div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="text-sm text-gray-500 max-w-xs">
+                          Can you add some details on what this transaction was for? Was this personal or business?
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue">
+                          Edit
+                        </Button>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <Button variant="ghost" size="sm" className="text-gray-500">
+                          Resolve
+                          <ChevronDown size={14} className="ml-1" />
+                        </Button>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">-</div>
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <input type="checkbox" className="rounded border-gray-300" />
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">Random card2924.ca</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-500">Bank of Eden</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-500">2025-04-17</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">$99.05</div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="text-sm text-gray-500 max-w-xs">
+                          Did you add the receipt?
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue">
+                          Edit
+                        </Button>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <Button variant="ghost" size="sm" className="text-gray-500">
+                          Resolve
+                          <ChevronDown size={14} className="ml-1" />
+                        </Button>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">-</div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Right Panel */}
+              <div className="absolute right-0 top-0 h-full w-80 bg-white border-l border-gray-200 shadow-lg">
+                <div className="p-4 border-b">
+                  <h3 className="font-medium text-gray-900">Accountant Portal taxes***432</h3>
+                  <p className="text-sm text-gray-500 mt-1">$236.00</p>
+                </div>
+                <div className="p-4">
+                  <div className="space-y-4">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
+                        <span className="text-xs text-blue-600">CS</span>
+                      </div>
+                      <div className="text-sm">
+                        <span className="font-medium">Colin Smith</span>
+                        <span className="text-gray-500 ml-1">3 days ago</span>
+                      </div>
+                    </div>
+                    <div className="text-sm text-gray-600">
+                      Can you add some details on what this transaction was for? Was this personal or business?
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
