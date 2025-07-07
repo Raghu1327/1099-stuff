@@ -274,11 +274,10 @@ export default function BooksReview() {
                               <Button 
                                 variant="outline" 
                                 size="sm" 
-                                className="flex items-center space-x-2 text-gray-600 border-gray-300 hover:bg-gray-50"
+                                className="text-gray-600 border-gray-300 hover:bg-gray-50"
                                 onClick={handleRefresh1099Report}
                               >
                                 <RefreshCw size={16} />
-                                <span>Refresh</span>
                               </Button>
                               <Button variant="outline" size="sm" className="flex items-center space-x-2">
                                 <span>Export as CSV</span>
