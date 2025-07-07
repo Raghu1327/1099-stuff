@@ -383,6 +383,9 @@ export default function BooksReview() {
                                     W-9
                                   </th>
                                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Status
+                                  </th>
+                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Ask vendor
                                   </th>
                                 </tr>
@@ -425,6 +428,11 @@ export default function BooksReview() {
                                         View W-9
                                       </Button>
                                     </div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                      Ready for filing
+                                    </span>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
@@ -470,6 +478,11 @@ export default function BooksReview() {
                                     </div>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
+                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+                                      Waiting on vendor
+                                    </span>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
                                       Email vendor
                                     </Button>
@@ -511,6 +524,11 @@ export default function BooksReview() {
                                         View W-9
                                       </Button>
                                     </div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                      Reached out
+                                    </span>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
@@ -558,6 +576,11 @@ export default function BooksReview() {
                                     </div>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
+                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                      In progress
+                                    </span>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
                                       Email vendor
                                     </Button>
@@ -599,6 +622,11 @@ export default function BooksReview() {
                                         View W-9
                                       </Button>
                                     </div>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                      Needs attention
+                                    </span>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
