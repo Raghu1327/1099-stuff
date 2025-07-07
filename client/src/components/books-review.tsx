@@ -711,6 +711,11 @@ export default function BooksReview() {
                                     </Button>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
+                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                      Pending review
+                                    </span>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
                                       Email vendor
                                     </Button>
@@ -743,6 +748,11 @@ export default function BooksReview() {
                                     <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
                                       View W-9
                                     </Button>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                      Ready for filing
+                                    </span>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
@@ -779,6 +789,11 @@ export default function BooksReview() {
                                     </Button>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
+                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+                                      Waiting on vendor
+                                    </span>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
                                       Email vendor
                                     </Button>
@@ -811,6 +826,11 @@ export default function BooksReview() {
                                     <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
                                       View W-9
                                     </Button>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                      Reached out
+                                    </span>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
