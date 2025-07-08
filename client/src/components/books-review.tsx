@@ -1503,7 +1503,7 @@ export default function BooksReview() {
 
 We need your W-9 form to complete our tax filing requirements. 
 
-Create a free account to share your details. If you already have an account, just sign in.
+Please upload or create your W-9 at this secure link below.
 
 This will help us manage your tax forms and get your 1099s ready as soon as possible.
 
@@ -1942,7 +1942,7 @@ Thanks for your prompt attention to this matter!"
                     <p className="text-sm text-gray-900">
                       Hi there,<br/><br/>
                       We need your W-9 form to complete our tax filing requirements.<br/><br/>
-                      Create a free account to share your details. If you already have an account, just sign in.<br/><br/>
+                      Please upload or create your W-9 at this secure link below.<br/><br/>
                       This will help us manage your tax forms and get your 1099s ready as soon as possible.<br/><br/>
                       Thanks for your prompt attention to this matter!
                     </p>
