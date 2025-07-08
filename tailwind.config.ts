@@ -44,6 +44,8 @@ export default {
         border: "var(--border)",
         input: "var(--input)",
         ring: "var(--ring)",
+        "qb-blue": "var(--qb-blue)",
+        "qb-green": "var(--qb-green)",
         chart: {
           "1": "var(--chart-1)",
           "2": "var(--chart-2)",
