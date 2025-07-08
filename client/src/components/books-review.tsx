@@ -78,9 +78,17 @@ export default function BooksReview() {
   // Helper functions for vendor selection
   const handleVendorSelect = (vendorId: string, checked: boolean) => {
     if (checked) {
-      setSelectedVendors(prev => [...prev, vendorId]);
+      setSelectedVendors(prev => {
+        const newSelected = [...prev, vendorId];
+        console.log('Selected vendors:', newSelected);
+        return newSelected;
+      });
     } else {
-      setSelectedVendors(prev => prev.filter(id => id !== vendorId));
+      setSelectedVendors(prev => {
+        const newSelected = prev.filter(id => id !== vendorId);
+        console.log('Selected vendors:', newSelected);
+        return newSelected;
+      });
     }
   };
 
