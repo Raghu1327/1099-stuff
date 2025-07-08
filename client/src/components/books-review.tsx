@@ -490,6 +490,13 @@ export default function BooksReview() {
                         variant="outline" 
                         size="sm" 
                         className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'ABC Marketing Solutions', email: 'abc.marketing.solutions@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
                       >
                         Ask client
                       </Button>
@@ -588,6 +595,13 @@ export default function BooksReview() {
                         variant="outline" 
                         size="sm" 
                         className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Johnson Web Design', email: 'johnson.web.design@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
                       >
                         Ask client
                       </Button>
@@ -686,6 +700,13 @@ export default function BooksReview() {
                         variant="outline" 
                         size="sm" 
                         className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Tech Consulting Group', email: 'tech.consulting.group@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
                       >
                         Ask client
                       </Button>
@@ -789,6 +810,13 @@ export default function BooksReview() {
                         variant="outline" 
                         size="sm" 
                         className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Sarah Mitchell', email: 'sarah.mitchell@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
                       >
                         Ask client
                       </Button>
@@ -887,6 +915,13 @@ export default function BooksReview() {
                         variant="outline" 
                         size="sm" 
                         className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Digital Solutions LLC', email: 'digital.solutions.llc@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
                       >
                         Ask client
                       </Button>
@@ -985,6 +1020,13 @@ export default function BooksReview() {
                         variant="outline" 
                         size="sm" 
                         className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Mike Rodriguez', email: 'mike.rodriguez@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
                       >
                         Ask client
                       </Button>
@@ -1083,6 +1125,13 @@ export default function BooksReview() {
                         variant="outline" 
                         size="sm" 
                         className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Premier Accounting Services', email: 'premier.accounting.services@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
                       >
                         Ask client
                       </Button>
@@ -1181,6 +1230,13 @@ export default function BooksReview() {
                         variant="outline" 
                         size="sm" 
                         className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Jennifer Chen', email: 'jennifer.chen@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
                       >
                         Ask client
                       </Button>
@@ -1279,6 +1335,13 @@ export default function BooksReview() {
                         variant="outline" 
                         size="sm" 
                         className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Phoenix IT Solutions', email: 'phoenix.it.solutions@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
                       >
                         Ask client
                       </Button>
