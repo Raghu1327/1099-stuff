@@ -65,15 +65,28 @@ export default function BooksReview() {
   };
   
   // Sample request data - in a real app, this would come from an API
-  const requestsData = [
+  const [requestsData, setRequestsData] = useState([
     { id: 1, vendor: 'ABC Marketing Solutions', status: 'pending', sentDate: '2 days ago' },
     { id: 2, vendor: 'John Smith', status: 'completed', sentDate: '1 week ago' },
     { id: 3, vendor: 'Tech Consulting Group', status: 'overdue', sentDate: '1 month ago' },
     { id: 4, vendor: 'Sarah Mitchell', status: 'pending', sentDate: '5 days ago' },
     { id: 5, vendor: 'Digital Solutions LLC', status: 'pending', sentDate: '3 days ago' },
-  ];
+  ]);
   
   const pendingRequestsCount = requestsData.filter(req => req.status === 'pending').length;
+  
+  // Helper functions for request management
+  const updateRequestStatus = (requestId: number, newStatus: string) => {
+    setRequestsData(prev => 
+      prev.map(req => 
+        req.id === requestId ? { ...req, status: newStatus } : req
+      )
+    );
+  };
+
+  const markRequestAsCompleted = (requestId: number) => {
+    updateRequestStatus(requestId, 'completed');
+  };
 
   // Helper functions for vendor selection
   const handleVendorSelect = (vendorId: string, checked: boolean) => {
@@ -1231,16 +1244,16 @@ Thanks for your prompt attention to this matter!"
               <div className="border-b border-gray-200 bg-white">
                 <nav className="flex space-x-8 px-6">
                   <button className="py-3 text-sm font-medium text-qb-blue border-b-2 border-qb-blue">
-                    New (4)
+                    New ({requestsData.filter(req => req.status === 'pending').length})
                   </button>
                   <button className="py-3 text-sm font-medium text-gray-500 hover:text-gray-700">
-                    In progress (0)
+                    In progress ({requestsData.filter(req => req.status === 'in_progress').length})
                   </button>
                   <button className="py-3 text-sm font-medium text-gray-500 hover:text-gray-700">
-                    Complete (1)
+                    Complete ({requestsData.filter(req => req.status === 'completed').length})
                   </button>
                   <button className="py-3 text-sm font-medium text-gray-500 hover:text-gray-700">
-                    All (5)
+                    All ({requestsData.length})
                   </button>
                 </nav>
               </div>
@@ -1419,9 +1432,19 @@ Thanks for your prompt attention to this matter!"
                         </div>
                       </td>
                       <td className="px-3 py-4 whitespace-nowrap">
-                        <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue">
-                          Edit
-                        </Button>
+                        <div className="flex items-center space-x-2">
+                          <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue">
+                            Edit
+                          </Button>
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="text-green-600 border-green-300 hover:bg-green-50"
+                            onClick={() => markRequestAsCompleted(1)}
+                          >
+                            Mark as completed
+                          </Button>
+                        </div>
                       </td>
                       <td className="px-3 py-4 whitespace-nowrap">
                         <div className="text-sm text-gray-900">Medium</div>
