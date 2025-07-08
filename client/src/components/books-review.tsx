@@ -489,11 +489,11 @@ export default function BooksReview() {
                           </div>
 
                           {/* Table */}
-                          <div className="border border-gray-200 rounded-lg">
-                            <table className="w-full">
+                          <div className="border border-gray-200 rounded-lg overflow-x-auto">
+                            <table className="min-w-full">
                               <thead className="bg-gray-50">
                                 <tr>
-                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-12">
+                                  <th className="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-8">
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
@@ -501,28 +501,28 @@ export default function BooksReview() {
                                       onChange={(e) => handleSelectAll(e.target.checked)}
                                     />
                                   </th>
-                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                  <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider min-w-0">
                                     Recipient
                                   </th>
-                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                  <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
                                     1099 tracking <Info className="inline ml-1" size={12} />
                                   </th>
-                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                  <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-32">
                                     Address
                                   </th>
-                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                  <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
                                     TIN/SSN
                                   </th>
-                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                  <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-16">
                                     W-9
                                   </th>
-                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                  <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-28">
                                     Status
                                   </th>
-                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                  <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
                                     Ask vendor
                                   </th>
-                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                  <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
                                     Ask client
                                   </th>
                                 </tr>
@@ -530,7 +530,7 @@ export default function BooksReview() {
                               <tbody className="bg-white divide-y divide-gray-200">
                                 {/* Sample 1099 Recipients */}
                                 <tr className="hover:bg-gray-50">
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-2 py-4 whitespace-nowrap">
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
@@ -538,23 +538,23 @@ export default function BooksReview() {
                                       onChange={(e) => handleVendorSelect('ABC Marketing Solutions', e.target.checked)}
                                     />
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">ABC Marketing Solutions</div>
                                     <div className="text-sm text-gray-500">Contractor</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">$12,500.00</div>
                                     <div className="text-sm text-gray-500">1099-NEC</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">123 Business Ave</div>
                                     <div className="text-sm text-gray-500">New York, NY 10001</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">12-3456789</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="flex items-center space-x-2">
                                       <CheckCircle size={16} className="text-green-500" />
                                       <Button 
@@ -566,12 +566,12 @@ export default function BooksReview() {
                                       </Button>
                                     </div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
                                       Ready for filing
                                     </span>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
@@ -581,7 +581,7 @@ export default function BooksReview() {
                                       Email vendor
                                     </Button>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
@@ -593,7 +593,7 @@ export default function BooksReview() {
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
@@ -601,23 +601,23 @@ export default function BooksReview() {
                                       onChange={(e) => handleVendorSelect('Johnson Web Design', e.target.checked)}
                                     />
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Johnson Web Design</div>
                                     <div className="text-sm text-gray-500">Freelancer</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">$8,750.00</div>
                                     <div className="text-sm text-gray-500">1099-NEC</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">456 Creative St</div>
                                     <div className="text-sm text-gray-500">Los Angeles, CA 90210</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">555-12-3456</div>
                                     <div className="text-sm text-gray-500">SSN</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="flex items-center space-x-2">
                                       <AlertCircle size={16} className="text-orange-500" />
                                       <Button 
@@ -631,12 +631,12 @@ export default function BooksReview() {
                                       </Button>
                                     </div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
                                       Waiting on vendor
                                     </span>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
@@ -646,7 +646,7 @@ export default function BooksReview() {
                                       Email vendor
                                     </Button>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
@@ -658,7 +658,7 @@ export default function BooksReview() {
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
@@ -666,23 +666,23 @@ export default function BooksReview() {
                                       onChange={(e) => handleVendorSelect('Tech Consulting Group', e.target.checked)}
                                     />
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Tech Consulting Group</div>
                                     <div className="text-sm text-gray-500">Contractor</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">$15,200.00</div>
                                     <div className="text-sm text-gray-500">1099-NEC</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">789 Innovation Blvd</div>
                                     <div className="text-sm text-gray-500">Austin, TX 78701</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">98-7654321</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="flex items-center space-x-2">
                                       <CheckCircle size={16} className="text-green-500" />
                                       <Button 
@@ -694,12 +694,12 @@ export default function BooksReview() {
                                       </Button>
                                     </div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
                                       Reached out
                                     </span>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
@@ -709,7 +709,7 @@ export default function BooksReview() {
                                       Email vendor
                                     </Button>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
@@ -721,7 +721,7 @@ export default function BooksReview() {
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
@@ -729,23 +729,23 @@ export default function BooksReview() {
                                       onChange={(e) => handleVendorSelect('Sarah Mitchell', e.target.checked)}
                                     />
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Sarah Mitchell</div>
                                     <div className="text-sm text-gray-500">Freelance Writer</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">$6,800.00</div>
                                     <div className="text-sm text-gray-500">1099-NEC</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">321 Writer's Lane</div>
                                     <div className="text-sm text-gray-500">Chicago, IL 60601</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">444-55-6789</div>
                                     <div className="text-sm text-gray-500">SSN</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="flex items-center space-x-2">
                                       <AlertCircle size={16} className="text-orange-500" />
                                       <Button 
@@ -759,12 +759,12 @@ export default function BooksReview() {
                                       </Button>
                                     </div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
                                       In progress
                                     </span>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
@@ -774,7 +774,7 @@ export default function BooksReview() {
                                       Email vendor
                                     </Button>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
@@ -786,7 +786,7 @@ export default function BooksReview() {
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
@@ -794,23 +794,23 @@ export default function BooksReview() {
                                       onChange={(e) => handleVendorSelect('Digital Solutions LLC', e.target.checked)}
                                     />
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Digital Solutions LLC</div>
                                     <div className="text-sm text-gray-500">Contractor</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">$22,400.00</div>
                                     <div className="text-sm text-gray-500">1099-NEC</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">555 Tech Park Dr</div>
                                     <div className="text-sm text-gray-500">San Francisco, CA 94105</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">11-2233445</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="flex items-center space-x-2">
                                       <CheckCircle size={16} className="text-green-500" />
                                       <Button 
@@ -822,12 +822,12 @@ export default function BooksReview() {
                                       </Button>
                                     </div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
                                       Needs attention
                                     </span>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
@@ -837,7 +837,7 @@ export default function BooksReview() {
                                       Email vendor
                                     </Button>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
@@ -849,7 +849,7 @@ export default function BooksReview() {
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
@@ -857,33 +857,33 @@ export default function BooksReview() {
                                       onChange={(e) => handleVendorSelect('Mike Rodriguez', e.target.checked)}
                                     />
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Mike Rodriguez</div>
                                     <div className="text-sm text-gray-500">Graphic Designer</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">$9,300.00</div>
                                     <div className="text-sm text-gray-500">1099-NEC</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">888 Design Plaza</div>
                                     <div className="text-sm text-gray-500">Miami, FL 33101</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">333-44-5678</div>
                                     <div className="text-sm text-gray-500">SSN</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
                                       View W-9
                                     </Button>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
                                       Pending review
                                     </span>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
@@ -893,7 +893,7 @@ export default function BooksReview() {
                                       Email vendor
                                     </Button>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
@@ -905,7 +905,7 @@ export default function BooksReview() {
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
@@ -913,77 +913,77 @@ export default function BooksReview() {
                                       onChange={(e) => handleVendorSelect('Premier Accounting Services', e.target.checked)}
                                     />
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Premier Accounting Services</div>
                                     <div className="text-sm text-gray-500">Professional Services</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">$18,900.00</div>
                                     <div className="text-sm text-gray-500">1099-NEC</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">111 Finance Row</div>
                                     <div className="text-sm text-gray-500">Boston, MA 02101</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">77-8899001</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
                                       View W-9
                                     </Button>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
                                       Ready for filing
                                     </span>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
                                       Email vendor
                                     </Button>
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
                                     />
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Jennifer Chen</div>
                                     <div className="text-sm text-gray-500">Marketing Consultant</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">$11,650.00</div>
                                     <div className="text-sm text-gray-500">1099-NEC</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">222 Marketing Way</div>
                                     <div className="text-sm text-gray-500">Seattle, WA 98101</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">222-33-4567</div>
                                     <div className="text-sm text-gray-500">SSN</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
                                       View W-9
                                     </Button>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
                                       Waiting on vendor
                                     </span>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
                                       Email vendor
                                     </Button>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
@@ -995,44 +995,44 @@ export default function BooksReview() {
                                   </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
                                     />
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm font-medium text-gray-900">Phoenix IT Solutions</div>
                                     <div className="text-sm text-gray-500">IT Services</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">$28,750.00</div>
                                     <div className="text-sm text-gray-500">1099-NEC</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">999 Technology Dr</div>
                                     <div className="text-sm text-gray-500">Phoenix, AZ 85001</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <div className="text-sm text-gray-900">55-6677889</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
                                       View W-9
                                     </Button>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
                                       Reached out
                                     </span>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
                                       Email vendor
                                     </Button>
                                   </td>
-                                  <td className="px-4 py-4 whitespace-nowrap">
+                                  <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
                                       variant="outline" 
                                       size="sm" 
