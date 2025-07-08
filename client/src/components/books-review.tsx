@@ -351,21 +351,7 @@ export default function BooksReview() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center space-x-3">
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="text-blue-600 border-blue-300 hover:bg-blue-50"
-                      onClick={() => {
-                        // Scroll to the vendor table
-                        const vendorTable = document.querySelector('[data-testid="vendor-table"]');
-                        if (vendorTable) {
-                          vendorTable.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        }
-                      }}
-                    >
-                      Review Vendors
-                    </Button>
+                  <div className="flex items-center">
                     <Button 
                       variant="ghost" 
                       size="sm" 
