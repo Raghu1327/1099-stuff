@@ -390,14 +390,16 @@ export default function BooksReview() {
                                   {selectedVendors.length} vendor{selectedVendors.length !== 1 ? 's' : ''} selected
                                 </span>
                                 <div className="flex items-center space-x-3">
-                                  <Button 
-                                    variant="outline" 
-                                    size="sm" 
-                                    className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
-                                    onClick={handleBulkEmail}
-                                  >
-                                    Bulk email selected vendors
-                                  </Button>
+                                  {selectedVendors.length > 1 && (
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                                      onClick={handleBulkEmail}
+                                    >
+                                      Bulk email selected vendors
+                                    </Button>
+                                  )}
                                   <Button 
                                     variant="outline" 
                                     size="sm" 
