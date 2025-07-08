@@ -17,6 +17,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function BooksReview() {
   const [activeTab, setActiveTab] = useState("transaction-review");
@@ -33,6 +34,19 @@ export default function BooksReview() {
   const [selectedVendor, setSelectedVendor] = useState<string | null>(null);
   const [activeRequestTab, setActiveRequestTab] = useState<'pending' | 'completed' | 'all'>('pending');
   const [requestType, setRequestType] = useState<'vendor' | 'client'>('vendor');
+  
+  // Status tracking for each vendor
+  const [vendorStatuses, setVendorStatuses] = useState<Record<string, string>>({
+    'ABC Marketing Solutions': 'completed',
+    'Johnson Web Design': 'pending-review',
+    'Tech Consulting Group': 'reached-out',
+    'Sarah Mitchell': 'in-progress',
+    'Digital Solutions LLC': 'needs-attention',
+    'Mike Rodriguez': 'pending-review',
+    'Premier Accounting Services': 'waiting-on-vendor',
+    'Jennifer Chen': 'reached-out',
+    'Phoenix IT Solutions': 'reached-out'
+  });
 
   // Chat history data for each vendor
   const chatHistoryData = {
@@ -91,6 +105,31 @@ export default function BooksReview() {
 
   const markRequestAsCompleted = (requestId: number) => {
     updateRequestStatus(requestId, 'completed');
+  };
+
+  // Status options for the dropdown
+  const statusOptions = [
+    { value: 'completed', label: 'Completed', color: 'bg-green-100 text-green-800' },
+    { value: 'pending-review', label: 'Pending review', color: 'bg-yellow-100 text-yellow-800' },
+    { value: 'reached-out', label: 'Reached out', color: 'bg-blue-100 text-blue-800' },
+    { value: 'in-progress', label: 'In progress', color: 'bg-indigo-100 text-indigo-800' },
+    { value: 'needs-attention', label: 'Needs attention', color: 'bg-red-100 text-red-800' },
+    { value: 'waiting-on-vendor', label: 'Waiting on vendor', color: 'bg-orange-100 text-orange-800' },
+    { value: 'not-required', label: 'Not required', color: 'bg-gray-100 text-gray-800' }
+  ];
+
+  // Handle status change for a vendor
+  const handleStatusChange = (vendorName: string, newStatus: string) => {
+    setVendorStatuses(prev => ({
+      ...prev,
+      [vendorName]: newStatus
+    }));
+  };
+
+  // Get status display info
+  const getStatusInfo = (status: string) => {
+    const statusOption = statusOptions.find(opt => opt.value === status);
+    return statusOption || { value: status, label: status, color: 'bg-gray-100 text-gray-800' };
   };
 
   // Filter requests based on active tab and request type
@@ -567,9 +606,27 @@ export default function BooksReview() {
                                     </div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
-                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                      Ready for filing
-                                    </span>
+                                    <Select
+                                      value={vendorStatuses['ABC Marketing Solutions']}
+                                      onValueChange={(value) => handleStatusChange('ABC Marketing Solutions', value)}
+                                    >
+                                      <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
+                                        <SelectValue>
+                                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusInfo(vendorStatuses['ABC Marketing Solutions']).color}`}>
+                                            {getStatusInfo(vendorStatuses['ABC Marketing Solutions']).label}
+                                          </span>
+                                        </SelectValue>
+                                      </SelectTrigger>
+                                      <SelectContent>
+                                        {statusOptions.map((option) => (
+                                          <SelectItem key={option.value} value={option.value}>
+                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+                                              {option.label}
+                                            </span>
+                                          </SelectItem>
+                                        ))}
+                                      </SelectContent>
+                                    </Select>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
@@ -632,9 +689,27 @@ export default function BooksReview() {
                                     </div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
-                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
-                                      Waiting on vendor
-                                    </span>
+                                    <Select
+                                      value={vendorStatuses['Johnson Web Design']}
+                                      onValueChange={(value) => handleStatusChange('Johnson Web Design', value)}
+                                    >
+                                      <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
+                                        <SelectValue>
+                                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusInfo(vendorStatuses['Johnson Web Design']).color}`}>
+                                            {getStatusInfo(vendorStatuses['Johnson Web Design']).label}
+                                          </span>
+                                        </SelectValue>
+                                      </SelectTrigger>
+                                      <SelectContent>
+                                        {statusOptions.map((option) => (
+                                          <SelectItem key={option.value} value={option.value}>
+                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+                                              {option.label}
+                                            </span>
+                                          </SelectItem>
+                                        ))}
+                                      </SelectContent>
+                                    </Select>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
@@ -695,9 +770,27 @@ export default function BooksReview() {
                                     </div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
-                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                      Reached out
-                                    </span>
+                                    <Select
+                                      value={vendorStatuses['Tech Consulting Group']}
+                                      onValueChange={(value) => handleStatusChange('Tech Consulting Group', value)}
+                                    >
+                                      <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
+                                        <SelectValue>
+                                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusInfo(vendorStatuses['Tech Consulting Group']).color}`}>
+                                            {getStatusInfo(vendorStatuses['Tech Consulting Group']).label}
+                                          </span>
+                                        </SelectValue>
+                                      </SelectTrigger>
+                                      <SelectContent>
+                                        {statusOptions.map((option) => (
+                                          <SelectItem key={option.value} value={option.value}>
+                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+                                              {option.label}
+                                            </span>
+                                          </SelectItem>
+                                        ))}
+                                      </SelectContent>
+                                    </Select>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
                                     <Button 
