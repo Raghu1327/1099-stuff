@@ -132,21 +132,7 @@ export default function BooksReview() {
           <p className="text-sm text-gray-600 mt-1">Review all closing procedures for the period</p>
         </div>
         <div className="flex items-center space-x-3">
-          <Button variant="outline" size="sm" className="flex items-center space-x-2">
-            <RefreshCw size={16} />
-            <span>Refresh</span>
-          </Button>
-          <Button variant="outline" size="sm" className="flex items-center space-x-2">
-            <Upload size={16} />
-            <span>Upload</span>
-          </Button>
-          <div className="flex items-center space-x-2">
-            <span className="text-sm text-gray-600">Period:</span>
-            <Button variant="outline" size="sm" className="flex items-center space-x-2">
-              <span>All of 2024</span>
-              <ChevronDown size={16} />
-            </Button>
-          </div>
+          {/* Removed upload button and moved refresh/period to 1099 management section */}
         </div>
       </div>
 
@@ -283,6 +269,25 @@ export default function BooksReview() {
                 <p className="text-sm text-gray-500 mt-1">Review vendors who may need 1099 forms and manage your 1099 compliance</p>
               </div>
               <div className="flex items-center space-x-4">
+                <div className="flex items-center space-x-2">
+                  <span className="text-sm text-gray-600">Period:</span>
+                  <Button variant="outline" size="sm" className="flex items-center space-x-2">
+                    <span>All of 2024</span>
+                    <ChevronDown size={16} />
+                  </Button>
+                </div>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="flex items-center space-x-2"
+                  onClick={() => {
+                    // Handle refresh logic here
+                    console.log('Refreshing 1099 data...');
+                  }}
+                >
+                  <RefreshCw size={16} />
+                  <span>Refresh</span>
+                </Button>
                 <Button 
                   variant="outline" 
                   size="sm"
