@@ -1443,6 +1443,37 @@ Thanks for your prompt attention to this matter!"
 
             {/* Content Area */}
             <div className="flex-1 overflow-hidden">
+              {/* Type Toggle */}
+              <div className="border-b border-gray-200 bg-white px-6 py-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <span className="text-sm font-medium text-gray-700">Show requests for:</span>
+                    <div className="flex items-center space-x-2">
+                      <button
+                        onClick={() => setRequestType('vendor')}
+                        className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
+                          requestType === 'vendor'
+                            ? 'bg-qb-blue text-white'
+                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        }`}
+                      >
+                        Vendors
+                      </button>
+                      <button
+                        onClick={() => setRequestType('client')}
+                        className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
+                          requestType === 'client'
+                            ? 'bg-qb-blue text-white'
+                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        }`}
+                      >
+                        Clients
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               {/* Tabs */}
               <div className="border-b border-gray-200 bg-white">
                 <nav className="flex space-x-8 px-6">
@@ -1454,7 +1485,7 @@ Thanks for your prompt attention to this matter!"
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    Pending ({requestsData.filter(req => req.status === 'pending').length})
+                    Pending ({requestsData.filter(req => req.status === 'pending' && req.type === requestType).length})
                   </button>
                   <button 
                     onClick={() => setActiveRequestTab('completed')}
@@ -1464,7 +1495,7 @@ Thanks for your prompt attention to this matter!"
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    Completed ({requestsData.filter(req => req.status === 'completed').length})
+                    Completed ({requestsData.filter(req => req.status === 'completed' && req.type === requestType).length})
                   </button>
                   <button 
                     onClick={() => setActiveRequestTab('all')}
@@ -1474,7 +1505,7 @@ Thanks for your prompt attention to this matter!"
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    All ({requestsData.length})
+                    All ({requestsData.filter(req => req.type === requestType).length})
                   </button>
                 </nav>
               </div>
@@ -1513,6 +1544,10 @@ Thanks for your prompt attention to this matter!"
                   <tbody className="bg-white divide-y divide-gray-200">
                     {requestsData
                       .filter(req => {
+                        // First filter by type (vendor or client)
+                        if (req.type !== requestType) return false;
+                        
+                        // Then filter by tab
                         if (activeRequestTab === 'all') return true;
                         return req.status === activeRequestTab;
                       })
