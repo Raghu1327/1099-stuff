@@ -32,6 +32,7 @@ export default function BooksReview() {
   const [showChatHistory, setShowChatHistory] = useState(false);
   const [selectedVendor, setSelectedVendor] = useState<string | null>(null);
   const [activeRequestTab, setActiveRequestTab] = useState<'pending' | 'completed' | 'all'>('pending');
+  const [requestType, setRequestType] = useState<'vendor' | 'client'>('vendor');
 
   // Chat history data for each vendor
   const chatHistoryData = {
@@ -67,14 +68,17 @@ export default function BooksReview() {
   
   // Sample request data - in a real app, this would come from an API
   const [requestsData, setRequestsData] = useState([
-    { id: 1, vendor: 'ABC Marketing Solutions', status: 'pending', sentDate: '2 days ago' },
-    { id: 2, vendor: 'John Smith', status: 'completed', sentDate: '1 week ago' },
-    { id: 3, vendor: 'Tech Consulting Group', status: 'pending', sentDate: '1 month ago' },
-    { id: 4, vendor: 'Sarah Mitchell', status: 'pending', sentDate: '5 days ago' },
-    { id: 5, vendor: 'Digital Solutions LLC', status: 'completed', sentDate: '3 days ago' },
+    { id: 1, vendor: 'ABC Marketing Solutions', status: 'pending', sentDate: '2 days ago', type: 'vendor' },
+    { id: 2, vendor: 'John Smith', status: 'completed', sentDate: '1 week ago', type: 'vendor' },
+    { id: 3, vendor: 'Tech Consulting Group', status: 'pending', sentDate: '1 month ago', type: 'vendor' },
+    { id: 4, vendor: 'Sarah Mitchell', status: 'pending', sentDate: '5 days ago', type: 'vendor' },
+    { id: 5, vendor: 'Digital Solutions LLC', status: 'completed', sentDate: '3 days ago', type: 'vendor' },
+    { id: 6, vendor: 'Acme Corp Client', status: 'pending', sentDate: '1 day ago', type: 'client' },
+    { id: 7, vendor: 'Global Industries', status: 'completed', sentDate: '4 days ago', type: 'client' },
+    { id: 8, vendor: 'Beta Solutions', status: 'pending', sentDate: '6 days ago', type: 'client' },
   ]);
   
-  const pendingRequestsCount = requestsData.filter(req => req.status === 'pending').length;
+  const pendingRequestsCount = requestsData.filter(req => req.status === 'pending' && req.type === 'vendor').length;
   
   // Helper functions for request management
   const updateRequestStatus = (requestId: number, newStatus: string) => {
@@ -89,10 +93,12 @@ export default function BooksReview() {
     updateRequestStatus(requestId, 'completed');
   };
 
-  // Filter requests based on active tab
-  const filteredRequests = activeRequestTab === 'all' 
-    ? requestsData 
-    : requestsData.filter(req => req.status === activeRequestTab);
+  // Filter requests based on active tab and request type
+  const filteredRequests = requestsData.filter(req => {
+    const matchesType = req.type === requestType;
+    const matchesStatus = activeRequestTab === 'all' || req.status === activeRequestTab;
+    return matchesType && matchesStatus;
+  });
 
   // Helper functions for vendor selection
   const handleVendorSelect = (vendorId: string, checked: boolean) => {
@@ -152,6 +158,21 @@ export default function BooksReview() {
       setEmailModalData({ isBulk: false, vendors: [vendor] });
       setShowEmailModal(true);
     }
+  };
+
+  const handleClientRequest = (vendorName: string) => {
+    // Add a new client request to the requests data
+    const newRequest = {
+      id: Date.now(), // Simple ID generation
+      vendor: vendorName,
+      status: 'pending',
+      sentDate: 'Just now',
+      type: 'client' as const
+    };
+    setRequestsData(prev => [...prev, newRequest]);
+    
+    // Show success message or notification
+    console.log(`Client request sent for ${vendorName}`);
   };
 
   const handleRemoveVendors = () => {
@@ -501,6 +522,9 @@ export default function BooksReview() {
                                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Ask vendor
                                   </th>
+                                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Ask client
+                                  </th>
                                 </tr>
                               </thead>
                               <tbody className="bg-white divide-y divide-gray-200">
@@ -555,6 +579,16 @@ export default function BooksReview() {
                                       onClick={() => handleSingleEmail('ABC Marketing Solutions')}
                                     >
                                       Email vendor
+                                    </Button>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                                      onClick={() => handleClientRequest('ABC Marketing Solutions')}
+                                    >
+                                      Ask client
                                     </Button>
                                   </td>
                                 </tr>
@@ -612,6 +646,16 @@ export default function BooksReview() {
                                       Email vendor
                                     </Button>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                                      onClick={() => handleClientRequest('Johnson Web Design')}
+                                    >
+                                      Ask client
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -663,6 +707,16 @@ export default function BooksReview() {
                                       onClick={() => handleSingleEmail('Tech Consulting Group')}
                                     >
                                       Email vendor
+                                    </Button>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                                      onClick={() => handleClientRequest('Tech Consulting Group')}
+                                    >
+                                      Ask client
                                     </Button>
                                   </td>
                                 </tr>
@@ -720,6 +774,16 @@ export default function BooksReview() {
                                       Email vendor
                                     </Button>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                                      onClick={() => handleClientRequest('Sarah Mitchell')}
+                                    >
+                                      Ask client
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -773,6 +837,16 @@ export default function BooksReview() {
                                       Email vendor
                                     </Button>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                                      onClick={() => handleClientRequest('Digital Solutions LLC')}
+                                    >
+                                      Ask client
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -817,6 +891,16 @@ export default function BooksReview() {
                                       onClick={() => handleSingleEmail('Mike Rodriguez')}
                                     >
                                       Email vendor
+                                    </Button>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                                      onClick={() => handleClientRequest('Mike Rodriguez')}
+                                    >
+                                      Ask client
                                     </Button>
                                   </td>
                                 </tr>
@@ -899,6 +983,16 @@ export default function BooksReview() {
                                       Email vendor
                                     </Button>
                                   </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                                      onClick={() => handleClientRequest('Premier Accounting Services')}
+                                    >
+                                      Ask client
+                                    </Button>
+                                  </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50">
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -936,6 +1030,16 @@ export default function BooksReview() {
                                   <td className="px-4 py-4 whitespace-nowrap">
                                     <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
                                       Email vendor
+                                    </Button>
+                                  </td>
+                                  <td className="px-4 py-4 whitespace-nowrap">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                                      onClick={() => handleClientRequest('Phoenix IT Solutions')}
+                                    >
+                                      Ask client
                                     </Button>
                                   </td>
                                 </tr>
@@ -1246,6 +1350,35 @@ Thanks for your prompt attention to this matter!"
                 </div>
               </div>
 
+              {/* Request Type Toggle */}
+              <div className="bg-gray-50 px-6 py-4 border-b border-gray-200">
+                <div className="flex items-center space-x-4">
+                  <span className="text-sm font-medium text-gray-700">Request Type:</span>
+                  <div className="flex items-center space-x-2">
+                    <button 
+                      onClick={() => setRequestType('vendor')}
+                      className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
+                        requestType === 'vendor' 
+                          ? 'bg-qb-blue text-white' 
+                          : 'bg-white text-gray-700 hover:bg-gray-100'
+                      }`}
+                    >
+                      Vendor Requests
+                    </button>
+                    <button 
+                      onClick={() => setRequestType('client')}
+                      className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
+                        requestType === 'client' 
+                          ? 'bg-qb-blue text-white' 
+                          : 'bg-white text-gray-700 hover:bg-gray-100'
+                      }`}
+                    >
+                      Client Requests
+                    </button>
+                  </div>
+                </div>
+              </div>
+
               {/* Tabs */}
               <div className="border-b border-gray-200 bg-white">
                 <nav className="flex space-x-8 px-6">
@@ -1257,7 +1390,7 @@ Thanks for your prompt attention to this matter!"
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    Pending ({requestsData.filter(req => req.status === 'pending').length})
+                    Pending ({requestsData.filter(req => req.status === 'pending' && req.type === requestType).length})
                   </button>
                   <button 
                     onClick={() => setActiveRequestTab('completed')}
@@ -1267,7 +1400,7 @@ Thanks for your prompt attention to this matter!"
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    Completed ({requestsData.filter(req => req.status === 'completed').length})
+                    Completed ({requestsData.filter(req => req.status === 'completed' && req.type === requestType).length})
                   </button>
                   <button 
                     onClick={() => setActiveRequestTab('all')}
@@ -1277,7 +1410,7 @@ Thanks for your prompt attention to this matter!"
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    All ({requestsData.length})
+                    All ({requestsData.filter(req => req.type === requestType).length})
                   </button>
                 </nav>
               </div>
