@@ -544,6 +544,8 @@ export default function BooksReview() {
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                      checked={selectedVendors.includes('Johnson Web Design')}
+                                      onChange={(e) => handleVendorSelect('Johnson Web Design', e.target.checked)}
                                     />
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
