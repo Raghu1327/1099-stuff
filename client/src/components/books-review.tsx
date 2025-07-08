@@ -92,7 +92,7 @@ export default function BooksReview() {
     { id: 8, vendor: 'Beta Solutions', status: 'pending', sentDate: '6 days ago', type: 'client' },
   ]);
   
-  const pendingRequestsCount = requestsData.filter(req => req.status === 'pending' && req.type === 'vendor').length;
+  const pendingRequestsCount = requestsData.filter(req => req.status === 'pending').length;
   
   // Helper functions for request management
   const updateRequestStatus = (requestId: number, newStatus: string) => {
