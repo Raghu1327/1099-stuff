@@ -35,6 +35,79 @@ export default function BooksReview() {
   const [showViewRequests, setShowViewRequests] = useState(false);
   const [showChatHistory, setShowChatHistory] = useState(false);
   const [selectedVendor, setSelectedVendor] = useState<string | null>(null);
+  
+  // Sample conversation data for requests
+  const requestsData = [
+    {
+      vendor: 'ABC Marketing Solutions',
+      status: 'pending',
+      conversation: [
+        { sender: 'You', message: 'Hi there, We need your W-9 form to complete our tax filing requirements. Please upload or create your W-9 at this secure link below.', timestamp: '2 hours ago' },
+        { sender: 'ABC Marketing Solutions', message: 'Thank you for reaching out. I\'ll get that to you by end of day.', timestamp: '1 hour ago' }
+      ]
+    },
+    {
+      vendor: 'Johnson Web Design',
+      status: 'completed',
+      conversation: [
+        { sender: 'You', message: 'Please provide your W-9 form for tax filing purposes. Please upload or create your W-9 at this secure link below.', timestamp: '1 day ago' },
+        { sender: 'Johnson Web Design', message: 'W-9 form has been uploaded to your secure portal. Thank you for the secure link!', timestamp: '23 hours ago' }
+      ]
+    },
+    {
+      vendor: 'Tech Consulting Group',
+      status: 'pending',
+      conversation: [
+        { sender: 'You', message: 'We need your completed W-9 form for our records. Please upload or create your W-9 at this secure link below.', timestamp: '3 hours ago' }
+      ]
+    },
+    {
+      vendor: 'Sarah Mitchell',
+      status: 'pending',
+      conversation: [
+        { sender: 'You', message: 'Hi Sarah, We need your W-9 form to complete our tax filing requirements. Please upload or create your W-9 at this secure link below.', timestamp: '5 hours ago' },
+        { sender: 'Sarah Mitchell', message: 'I\'ll work on this today and get it back to you.', timestamp: '4 hours ago' }
+      ]
+    },
+    {
+      vendor: 'Digital Solutions LLC',
+      status: 'completed',
+      conversation: [
+        { sender: 'You', message: 'Please provide your completed W-9 form for tax compliance. Please upload or create your W-9 at this secure link below.', timestamp: '2 days ago' },
+        { sender: 'Digital Solutions LLC', message: 'Completed W-9 form has been submitted through your secure portal. Please confirm receipt.', timestamp: '1 day ago' }
+      ]
+    },
+    {
+      vendor: 'Mike Rodriguez',
+      status: 'pending',
+      conversation: [
+        { sender: 'You', message: 'Hi Mike, We need your W-9 form for tax filing purposes. Please upload or create your W-9 at this secure link below.', timestamp: '6 hours ago' }
+      ]
+    },
+    {
+      vendor: 'Premier Accounting Services',
+      status: 'completed',
+      conversation: [
+        { sender: 'You', message: 'Please provide your W-9 form for our tax records. Please upload or create your W-9 at this secure link below.', timestamp: '3 days ago' },
+        { sender: 'Premier Accounting Services', message: 'W-9 form completed and uploaded. Thank you for the secure process.', timestamp: '2 days ago' }
+      ]
+    },
+    {
+      vendor: 'Jennifer Chen',
+      status: 'pending',
+      conversation: [
+        { sender: 'You', message: 'Hi Jennifer, We need your completed W-9 form for tax filing. Please upload or create your W-9 at this secure link below.', timestamp: '4 hours ago' },
+        { sender: 'Jennifer Chen', message: 'Working on it now, should have it to you shortly.', timestamp: '3 hours ago' }
+      ]
+    },
+    {
+      vendor: 'Phoenix IT Solutions',
+      status: 'pending',
+      conversation: [
+        { sender: 'You', message: 'Please provide your W-9 form for tax compliance purposes. Please upload or create your W-9 at this secure link below.', timestamp: '7 hours ago' }
+      ]
+    }
+  ];
   const [activeRequestTab, setActiveRequestTab] = useState<'pending' | 'completed' | 'all'>('pending');
   const [requestType, setRequestType] = useState<'vendor' | 'client'>('vendor');
   
@@ -1929,50 +2002,42 @@ Thanks for your prompt attention to this matter!"
 
             {/* Chat Messages */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
-              <div className="flex items-start space-x-3">
-                <div className="w-8 h-8 bg-qb-blue rounded-full flex items-center justify-center">
-                  <span className="text-white text-sm font-medium">A</span>
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center space-x-2 mb-1">
-                    <span className="font-medium text-gray-900">Andrew (You)</span>
-                    <span className="text-xs text-gray-500">2 days ago</span>
-                  </div>
-                  <div className="bg-gray-100 rounded-lg p-3">
-                    <p className="text-sm text-gray-900">
-                      Hi there,<br/><br/>
-                      We need your W-9 form to complete our tax filing requirements.<br/><br/>
-                      Please upload or create your W-9 at this secure link below.<br/><br/>
-                      This will help us manage your tax forms and get your 1099s ready as soon as possible.<br/><br/>
-                      Thanks for your prompt attention to this matter!
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Response message if completed */}
-              {requestsData.find(r => r.vendor === selectedVendor)?.status === 'completed' && (
-                <div className="flex items-start space-x-3">
-                  <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                    <span className="text-white text-sm font-medium">V</span>
+              {/* Display conversation messages */}
+              {requestsData.find(r => r.vendor === selectedVendor)?.conversation.map((message, index) => (
+                <div key={index} className="flex items-start space-x-3">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    message.sender === 'You' ? 'bg-qb-blue' : 'bg-green-500'
+                  }`}>
+                    <span className="text-white text-sm font-medium">
+                      {message.sender === 'You' ? 'Y' : 'V'}
+                    </span>
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center space-x-2 mb-1">
-                      <span className="font-medium text-gray-900">{selectedVendor}</span>
-                      <span className="text-xs text-gray-500">1 day ago</span>
+                      <span className="font-medium text-gray-900">{message.sender}</span>
+                      <span className="text-xs text-gray-500">{message.timestamp}</span>
                     </div>
-                    <div className="bg-blue-50 rounded-lg p-3">
+                    <div className={`rounded-lg p-3 ${
+                      message.sender === 'You' ? 'bg-gray-100' : 'bg-blue-50'
+                    }`}>
                       <p className="text-sm text-gray-900">
-                        Thank you for reaching out. I've attached my completed W-9 form. Please let me know if you need any additional information.
+                        {message.message}
                       </p>
-                      <div className="mt-2 flex items-center space-x-2">
-                        <div className="flex items-center space-x-1 text-xs text-gray-500">
-                          <span>📎</span>
-                          <span>W-9_Form_2024.pdf</span>
+                      {/* Show attachment for completed requests */}
+                      {message.sender !== 'You' && requestsData.find(r => r.vendor === selectedVendor)?.status === 'completed' && index === requestsData.find(r => r.vendor === selectedVendor)?.conversation.length - 1 && (
+                        <div className="mt-2 flex items-center space-x-2">
+                          <div className="flex items-center space-x-1 text-xs text-gray-500">
+                            <span>📎</span>
+                            <span>W-9_Form_2024.pdf</span>
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                   </div>
+                </div>
+              )) || (
+                <div className="text-center text-gray-500 py-8">
+                  No conversation history found for this vendor.
                 </div>
               )}
             </div>
