@@ -8,10 +8,12 @@ import {
   Building,
   AlertCircle,
   Search,
+  Check,
+  CheckCircle,
+  MessageCircle,
   X,
   RefreshCw,
   Upload,
-  CheckCircle,
   Mail
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -1541,16 +1543,17 @@ Thanks for your prompt attention to this matter!"
                           </td>
                           <td className="px-3 py-4">
                             <button 
-                              className="text-qb-blue hover:text-qb-blue/80 text-sm font-medium"
+                              className="text-qb-blue hover:text-qb-blue/80 hover:bg-blue-50 p-2 rounded-full transition-colors"
                               onClick={() => setSelectedVendor(request.vendor)}
+                              title="View conversation"
                             >
-                              View conversation
+                              <MessageCircle size={16} />
                             </button>
                           </td>
                           <td className="px-3 py-4">
                             {request.status === 'pending' ? (
                               <button 
-                                className="text-green-600 hover:text-green-800 text-sm font-medium"
+                                className="text-green-600 hover:text-green-800 hover:bg-green-50 p-2 rounded-full transition-colors"
                                 onClick={() => {
                                   setRequestsData(prev => 
                                     prev.map(req => 
@@ -1560,11 +1563,14 @@ Thanks for your prompt attention to this matter!"
                                     )
                                   );
                                 }}
+                                title="Mark complete"
                               >
-                                Mark complete
+                                <Check size={16} />
                               </button>
                             ) : (
-                              <span className="text-sm text-gray-500">Completed</span>
+                              <div className="text-green-600 p-2" title="Completed">
+                                <CheckCircle size={16} />
+                              </div>
                             )}
                           </td>
                         </tr>
