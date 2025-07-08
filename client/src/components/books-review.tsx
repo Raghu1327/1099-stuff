@@ -1441,222 +1441,113 @@ Thanks for your prompt attention to this matter!"
 
             {/* Content Area */}
             <div className="flex-1 overflow-hidden">
-              <div className="h-full flex">
-                {/* Left Panel - Requests List */}
-                <div className="w-1/2 border-r border-gray-200 flex flex-col">
-                  {/* Tabs */}
-                  <div className="border-b border-gray-200 bg-white">
-                    <nav className="flex space-x-8 px-6">
-                      <button 
-                        onClick={() => setActiveRequestTab('pending')}
-                        className={`py-3 text-sm font-medium ${
-                          activeRequestTab === 'pending' 
-                            ? 'text-qb-blue border-b-2 border-qb-blue' 
-                            : 'text-gray-500 hover:text-gray-700'
-                        }`}
-                      >
-                        Pending ({requestsData.filter(req => req.status === 'pending').length})
-                      </button>
-                      <button 
-                        onClick={() => setActiveRequestTab('completed')}
-                        className={`py-3 text-sm font-medium ${
-                          activeRequestTab === 'completed' 
-                            ? 'text-qb-blue border-b-2 border-qb-blue' 
-                            : 'text-gray-500 hover:text-gray-700'
-                        }`}
-                      >
-                        Completed ({requestsData.filter(req => req.status === 'completed').length})
-                      </button>
-                      <button 
-                        onClick={() => setActiveRequestTab('all')}
-                        className={`py-3 text-sm font-medium ${
-                          activeRequestTab === 'all' 
-                            ? 'text-qb-blue border-b-2 border-qb-blue' 
-                            : 'text-gray-500 hover:text-gray-700'
-                        }`}
-                      >
-                        All ({requestsData.length})
-                      </button>
-                    </nav>
-                  </div>
+              {/* Tabs */}
+              <div className="border-b border-gray-200 bg-white">
+                <nav className="flex space-x-8 px-6">
+                  <button 
+                    onClick={() => setActiveRequestTab('pending')}
+                    className={`py-3 text-sm font-medium ${
+                      activeRequestTab === 'pending' 
+                        ? 'text-qb-blue border-b-2 border-qb-blue' 
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
+                    Pending ({requestsData.filter(req => req.status === 'pending').length})
+                  </button>
+                  <button 
+                    onClick={() => setActiveRequestTab('completed')}
+                    className={`py-3 text-sm font-medium ${
+                      activeRequestTab === 'completed' 
+                        ? 'text-qb-blue border-b-2 border-qb-blue' 
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
+                    Completed ({requestsData.filter(req => req.status === 'completed').length})
+                  </button>
+                  <button 
+                    onClick={() => setActiveRequestTab('all')}
+                    className={`py-3 text-sm font-medium ${
+                      activeRequestTab === 'all' 
+                        ? 'text-qb-blue border-b-2 border-qb-blue' 
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
+                    All ({requestsData.length})
+                  </button>
+                </nav>
+              </div>
 
-                  {/* Requests Table */}
-                  <div className="flex-1 overflow-y-auto">
-                    <table className="w-full">
-                      <thead className="bg-gray-50 sticky top-0">
-                        <tr>
-                          <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              {/* Requests Table */}
+              <div className="flex-1 overflow-y-auto">
+                <table className="w-full">
+                  <thead className="bg-gray-50 sticky top-0">
+                    <tr>
+                      <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <input type="checkbox" className="rounded border-gray-300" />
+                      </th>
+                      <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Vendor/Client
+                      </th>
+                      <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Category
+                      </th>
+                      <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Sent
+                      </th>
+                      <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Amount
+                      </th>
+                      <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Request
+                      </th>
+                      <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Conversation
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {requestsData
+                      .filter(req => {
+                        if (activeRequestTab === 'all') return true;
+                        return req.status === activeRequestTab;
+                      })
+                      .map((request) => (
+                        <tr 
+                          key={request.id} 
+                          className="hover:bg-gray-50"
+                        >
+                          <td className="px-3 py-4 whitespace-nowrap">
                             <input type="checkbox" className="rounded border-gray-300" />
-                          </th>
-                          <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                            Vendor/Client
-                          </th>
-                          <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                            Category
-                          </th>
-                          <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                            Sent
-                          </th>
-                          <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                            Amount
-                          </th>
-                          <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                            Request
-                          </th>
-                          <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                            Conversation
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody className="bg-white divide-y divide-gray-200">
-                        {requestsData
-                          .filter(req => {
-                            if (activeRequestTab === 'all') return true;
-                            return req.status === activeRequestTab;
-                          })
-                          .map((request) => (
-                            <tr 
-                              key={request.id} 
-                              className={`hover:bg-gray-50 ${
-                                selectedVendor === request.vendor ? 'bg-blue-50' : ''
-                              }`}
+                          </td>
+                          <td className="px-3 py-4 whitespace-nowrap">
+                            <div className="text-sm text-gray-900">{request.vendor}</div>
+                          </td>
+                          <td className="px-3 py-4 whitespace-nowrap">
+                            <div className="text-sm text-gray-500">{request.type === 'vendor' ? '1099 Vendor' : 'Client'}</div>
+                          </td>
+                          <td className="px-3 py-4 whitespace-nowrap">
+                            <div className="text-sm text-gray-500">{request.sentDate}</div>
+                          </td>
+                          <td className="px-3 py-4 whitespace-nowrap">
+                            <div className="text-sm text-gray-900">$15,420.00</div>
+                          </td>
+                          <td className="px-3 py-4">
+                            <div className="text-sm text-gray-500 max-w-xs">
+                              Please provide your completed W-9 form for tax filing purposes.
+                            </div>
+                          </td>
+                          <td className="px-3 py-4">
+                            <button 
+                              className="text-qb-blue hover:text-qb-blue/80 text-sm font-medium"
+                              onClick={() => setSelectedVendor(request.vendor)}
                             >
-                              <td className="px-3 py-4 whitespace-nowrap">
-                                <input type="checkbox" className="rounded border-gray-300" />
-                              </td>
-                              <td className="px-3 py-4 whitespace-nowrap">
-                                <div className="text-sm text-gray-900">{request.vendor}</div>
-                              </td>
-                              <td className="px-3 py-4 whitespace-nowrap">
-                                <div className="text-sm text-gray-500">{request.type === 'vendor' ? '1099 Vendor' : 'Client'}</div>
-                              </td>
-                              <td className="px-3 py-4 whitespace-nowrap">
-                                <div className="text-sm text-gray-500">{request.sentDate}</div>
-                              </td>
-                              <td className="px-3 py-4 whitespace-nowrap">
-                                <div className="text-sm text-gray-900">$15,420.00</div>
-                              </td>
-                              <td className="px-3 py-4">
-                                <div className="text-sm text-gray-500 max-w-xs">
-                                  Please provide your completed W-9 form for tax filing purposes.
-                                </div>
-                              </td>
-                              <td className="px-3 py-4">
-                                <button 
-                                  className="text-qb-blue hover:text-qb-blue/80 text-sm font-medium"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setSelectedVendor(request.vendor);
-                                  }}
-                                >
-                                  View conversation
-                                </button>
-                              </td>
-                            </tr>
-                          ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                {/* Right Panel - Chat/Details */}
-                <div className="w-1/2 flex flex-col">
-                  {selectedVendor ? (
-                    <>
-                      {/* Chat Header */}
-                      <div className="p-4 border-b bg-gray-50">
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <h3 className="font-medium text-gray-900">{selectedVendor}</h3>
-                            <p className="text-sm text-gray-500">1099 Vendor • Sent 2 days ago</p>
-                          </div>
-                          <div className="flex items-center space-x-2">
-                            <Button variant="outline" size="sm">
-                              Mark complete
-                            </Button>
-                            <Button variant="outline" size="sm">
-                              Reply
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Chat Messages */}
-                      <div className="flex-1 overflow-y-auto p-4 space-y-4">
-                        <div className="flex items-start space-x-3">
-                          <div className="w-8 h-8 bg-qb-blue rounded-full flex items-center justify-center">
-                            <span className="text-white text-sm font-medium">A</span>
-                          </div>
-                          <div className="flex-1">
-                            <div className="flex items-center space-x-2 mb-1">
-                              <span className="font-medium text-gray-900">Andrew (You)</span>
-                              <span className="text-xs text-gray-500">2 days ago</span>
-                            </div>
-                            <div className="bg-gray-100 rounded-lg p-3">
-                              <p className="text-sm text-gray-900">
-                                Hi there,<br/><br/>
-                                We need your W-9 form to complete our tax filing requirements.<br/><br/>
-                                Create a free account to share your details. If you already have an account, just sign in.<br/><br/>
-                                This will help us manage your tax forms and get your 1099s ready as soon as possible.<br/><br/>
-                                Thanks for your prompt attention to this matter!
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Response message if completed */}
-                        {requestsData.find(r => r.vendor === selectedVendor)?.status === 'completed' && (
-                          <div className="flex items-start space-x-3">
-                            <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                              <span className="text-white text-sm font-medium">V</span>
-                            </div>
-                            <div className="flex-1">
-                              <div className="flex items-center space-x-2 mb-1">
-                                <span className="font-medium text-gray-900">{selectedVendor}</span>
-                                <span className="text-xs text-gray-500">1 day ago</span>
-                              </div>
-                              <div className="bg-blue-50 rounded-lg p-3">
-                                <p className="text-sm text-gray-900">
-                                  Thank you for reaching out. I've attached my completed W-9 form. Please let me know if you need any additional information.
-                                </p>
-                                <div className="mt-2 flex items-center space-x-2">
-                                  <div className="flex items-center space-x-1 text-xs text-gray-500">
-                                    <span>📎</span>
-                                    <span>W-9_Form_2024.pdf</span>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Chat Input */}
-                      <div className="p-4 border-t">
-                        <div className="flex items-center space-x-3">
-                          <input
-                            type="text"
-                            placeholder="Type a message..."
-                            className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-qb-blue focus:border-transparent"
-                          />
-                          <Button size="sm" className="bg-qb-blue hover:bg-qb-blue/90">
-                            Send
-                          </Button>
-                        </div>
-                      </div>
-                    </>
-                  ) : (
-                    <div className="flex-1 flex items-center justify-center">
-                      <div className="text-center">
-                        <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                          <Mail className="w-8 h-8 text-gray-400" />
-                        </div>
-                        <h3 className="text-lg font-medium text-gray-900 mb-2">Select a request</h3>
-                        <p className="text-gray-500">Choose a request from the list to view details and chat history</p>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                              View conversation
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>
@@ -1774,6 +1665,101 @@ Thanks for your prompt attention to this matter!"
               >
                 Include Selected
               </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Chat Overlay */}
+      {selectedVendor && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-60 p-4">
+          <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl h-[80vh] flex flex-col">
+            {/* Chat Header */}
+            <div className="flex items-center justify-between p-4 border-b bg-gray-50">
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900">{selectedVendor}</h3>
+                <p className="text-sm text-gray-500">1099 Vendor • Sent 2 days ago</p>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Button variant="outline" size="sm">
+                  Mark complete
+                </Button>
+                <Button variant="outline" size="sm">
+                  Reply
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setSelectedVendor(null)}
+                  className="p-1"
+                >
+                  <X size={20} />
+                </Button>
+              </div>
+            </div>
+
+            {/* Chat Messages */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              <div className="flex items-start space-x-3">
+                <div className="w-8 h-8 bg-qb-blue rounded-full flex items-center justify-center">
+                  <span className="text-white text-sm font-medium">A</span>
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center space-x-2 mb-1">
+                    <span className="font-medium text-gray-900">Andrew (You)</span>
+                    <span className="text-xs text-gray-500">2 days ago</span>
+                  </div>
+                  <div className="bg-gray-100 rounded-lg p-3">
+                    <p className="text-sm text-gray-900">
+                      Hi there,<br/><br/>
+                      We need your W-9 form to complete our tax filing requirements.<br/><br/>
+                      Create a free account to share your details. If you already have an account, just sign in.<br/><br/>
+                      This will help us manage your tax forms and get your 1099s ready as soon as possible.<br/><br/>
+                      Thanks for your prompt attention to this matter!
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Response message if completed */}
+              {requestsData.find(r => r.vendor === selectedVendor)?.status === 'completed' && (
+                <div className="flex items-start space-x-3">
+                  <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                    <span className="text-white text-sm font-medium">V</span>
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center space-x-2 mb-1">
+                      <span className="font-medium text-gray-900">{selectedVendor}</span>
+                      <span className="text-xs text-gray-500">1 day ago</span>
+                    </div>
+                    <div className="bg-blue-50 rounded-lg p-3">
+                      <p className="text-sm text-gray-900">
+                        Thank you for reaching out. I've attached my completed W-9 form. Please let me know if you need any additional information.
+                      </p>
+                      <div className="mt-2 flex items-center space-x-2">
+                        <div className="flex items-center space-x-1 text-xs text-gray-500">
+                          <span>📎</span>
+                          <span>W-9_Form_2024.pdf</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Chat Input */}
+            <div className="p-4 border-t">
+              <div className="flex items-center space-x-3">
+                <input
+                  type="text"
+                  placeholder="Type a message..."
+                  className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-qb-blue focus:border-transparent"
+                />
+                <Button size="sm" className="bg-qb-blue hover:bg-qb-blue/90">
+                  Send
+                </Button>
+              </div>
             </div>
           </div>
         </div>
