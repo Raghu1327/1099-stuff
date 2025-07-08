@@ -1566,8 +1566,8 @@ export default function BooksReview() {
             <div className="flex items-center justify-between p-6 border-b">
               <h2 className="text-xl font-semibold text-gray-900">
                 {emailModalData.isBulk ? 
-                  (emailModalData.type === 'client' ? 'Ask Multiple Clients' : 'Email Multiple Vendors') : 
-                  (emailModalData.type === 'client' ? 'Ask Client' : 'Email Vendor')
+                  (emailModalData.type === 'client' ? 'Ask Multiple Clients' : 'Ask Multiple Vendors') : 
+                  (emailModalData.type === 'client' ? 'Ask Client' : 'Ask Vendor')
                 }
               </h2>
               <Button 
