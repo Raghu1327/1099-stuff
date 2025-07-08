@@ -39,15 +39,15 @@ export default function BooksReview() {
   
   // Status tracking for each vendor
   const [vendorStatuses, setVendorStatuses] = useState<Record<string, string>>({
-    'ABC Marketing Solutions': 'completed',
-    'Johnson Web Design': 'pending-review',
-    'Tech Consulting Group': 'reached-out',
-    'Sarah Mitchell': 'in-progress',
-    'Digital Solutions LLC': 'needs-attention',
-    'Mike Rodriguez': 'pending-review',
-    'Premier Accounting Services': 'waiting-on-vendor',
-    'Jennifer Chen': 'reached-out',
-    'Phoenix IT Solutions': 'reached-out'
+    'ABC Marketing Solutions': 'ready-to-file',
+    'Johnson Web Design': 'waiting-on-w9',
+    'Tech Consulting Group': '1099-sent',
+    'Sarah Mitchell': 'waiting-on-w9',
+    'Digital Solutions LLC': 'waiting-on-w9',
+    'Mike Rodriguez': 'ready-to-file',
+    'Premier Accounting Services': 'ready-to-file',
+    'Jennifer Chen': '1099-sent',
+    'Phoenix IT Solutions': 'waiting-on-w9'
   });
 
   // Sample request data
@@ -446,24 +446,24 @@ export default function BooksReview() {
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Completed
+                              Ready to file
                             </span>
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="completed">
+                          <SelectItem value="ready-to-file">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Completed
+                              Ready to file
                             </span>
                           </SelectItem>
-                          <SelectItem value="pending-review">
+                          <SelectItem value="waiting-on-w9">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Pending Review
+                              Waiting on W-9
                             </span>
                           </SelectItem>
-                          <SelectItem value="needs-attention">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                              Needs Attention
+                          <SelectItem value="1099-sent">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                              1099 sent
                             </span>
                           </SelectItem>
                         </SelectContent>
@@ -544,24 +544,24 @@ export default function BooksReview() {
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Pending Review
+                              Waiting on W-9
                             </span>
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="completed">
+                          <SelectItem value="ready-to-file">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Completed
+                              Ready to file
                             </span>
                           </SelectItem>
-                          <SelectItem value="pending-review">
+                          <SelectItem value="waiting-on-w9">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Pending Review
+                              Waiting on W-9
                             </span>
                           </SelectItem>
-                          <SelectItem value="needs-attention">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                              Needs Attention
+                          <SelectItem value="1099-sent">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                              1099 sent
                             </span>
                           </SelectItem>
                         </SelectContent>
@@ -642,24 +642,24 @@ export default function BooksReview() {
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                              Reached Out
+                              1099 sent
                             </span>
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="completed">
+                          <SelectItem value="ready-to-file">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Completed
+                              Ready to file
                             </span>
                           </SelectItem>
-                          <SelectItem value="pending-review">
+                          <SelectItem value="waiting-on-w9">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Pending Review
+                              Waiting on W-9
                             </span>
                           </SelectItem>
-                          <SelectItem value="reached-out">
+                          <SelectItem value="1099-sent">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                              Reached Out
+                              1099 sent
                             </span>
                           </SelectItem>
                         </SelectContent>
@@ -744,25 +744,25 @@ export default function BooksReview() {
                       >
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
-                              In Progress
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                              Waiting on W-9
                             </span>
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="completed">
+                          <SelectItem value="ready-to-file">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Completed
+                              Ready to file
                             </span>
                           </SelectItem>
-                          <SelectItem value="in-progress">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
-                              In Progress
+                          <SelectItem value="waiting-on-w9">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                              Waiting on W-9
                             </span>
                           </SelectItem>
-                          <SelectItem value="needs-attention">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                              Needs Attention
+                          <SelectItem value="1099-sent">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                              1099 sent
                             </span>
                           </SelectItem>
                         </SelectContent>
@@ -842,25 +842,25 @@ export default function BooksReview() {
                       >
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                              Needs Attention
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                              Waiting on W-9
                             </span>
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="completed">
+                          <SelectItem value="ready-to-file">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Completed
+                              Ready to file
                             </span>
                           </SelectItem>
-                          <SelectItem value="needs-attention">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                              Needs Attention
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="pending-review">
+                          <SelectItem value="waiting-on-w9">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Pending Review
+                              Waiting on W-9
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="1099-sent">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                              1099 sent
                             </span>
                           </SelectItem>
                         </SelectContent>
