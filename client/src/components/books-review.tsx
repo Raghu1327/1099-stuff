@@ -1391,7 +1391,10 @@ export default function BooksReview() {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b">
               <h2 className="text-xl font-semibold text-gray-900">
-                {emailModalData.isBulk ? 'Email Multiple Vendors' : 'Email Vendor'}
+                {emailModalData.isBulk ? 
+                  (emailModalData.type === 'client' ? 'Ask Multiple Clients' : 'Email Multiple Vendors') : 
+                  (emailModalData.type === 'client' ? 'Ask Client' : 'Email Vendor')
+                }
               </h2>
               <Button 
                 variant="ghost" 
@@ -1407,16 +1410,19 @@ export default function BooksReview() {
               {emailModalData.vendors.map((vendor, index) => (
                 <div key={index} className={index > 0 ? 'border-t pt-6' : ''}>
                   <div className="space-y-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Vendor name
-                      </label>
-                      <div className="text-lg text-gray-900">{vendor.name}</div>
-                    </div>
+                    {/* Only show vendor name for vendor emails, not for client emails */}
+                    {emailModalData.type === 'vendor' && (
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                          Vendor name
+                        </label>
+                        <div className="text-lg text-gray-900">{vendor.name}</div>
+                      </div>
+                    )}
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Vendor email
+                        {emailModalData.type === 'client' ? 'Client email' : 'Vendor email'}
                       </label>
                       <div className="text-lg text-gray-600">{vendor.email}</div>
                     </div>
@@ -1428,14 +1434,14 @@ export default function BooksReview() {
                       <input
                         type="text"
                         className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        defaultValue="Apex Corporation needs your W-9"
+                        defaultValue={emailModalData.type === 'client' ? 'Can you please provide W9 for this vendor?' : 'Apex Corporation needs your W-9'}
                         placeholder="Enter email subject..."
                       />
                     </div>
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Vendor request
+                        {emailModalData.type === 'client' ? 'Client request' : 'Vendor request'}
                       </label>
                       <textarea
                         className="w-full p-3 border border-gray-300 rounded-md resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
