@@ -590,7 +590,7 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">New York, NY 10001</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
-                                    <div className="text-sm text-gray-900">12-3456789</div>
+                                    <div className="text-sm text-gray-900">***-***6789</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
@@ -671,7 +671,7 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">Los Angeles, CA 90210</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
-                                    <div className="text-sm text-gray-900">555-12-3456</div>
+                                    <div className="text-sm text-gray-900">***-**-3456</div>
                                     <div className="text-sm text-gray-500">SSN</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
@@ -754,7 +754,7 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">Austin, TX 78701</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
-                                    <div className="text-sm text-gray-900">98-7654321</div>
+                                    <div className="text-sm text-gray-900">***-***4321</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
@@ -835,7 +835,7 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">Chicago, IL 60601</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
-                                    <div className="text-sm text-gray-900">444-55-6789</div>
+                                    <div className="text-sm text-gray-900">***-**-6789</div>
                                     <div className="text-sm text-gray-500">SSN</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
@@ -900,7 +900,7 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">San Francisco, CA 94105</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
-                                    <div className="text-sm text-gray-900">11-2233445</div>
+                                    <div className="text-sm text-gray-900">***-***3445</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
@@ -963,7 +963,7 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">Miami, FL 33101</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
-                                    <div className="text-sm text-gray-900">333-44-5678</div>
+                                    <div className="text-sm text-gray-900">***-**-5678</div>
                                     <div className="text-sm text-gray-500">SSN</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
@@ -1019,7 +1019,7 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">Boston, MA 02101</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
-                                    <div className="text-sm text-gray-900">77-8899001</div>
+                                    <div className="text-sm text-gray-900">***-***9001</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
@@ -1058,7 +1058,7 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">Seattle, WA 98101</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
-                                    <div className="text-sm text-gray-900">222-33-4567</div>
+                                    <div className="text-sm text-gray-900">***-**-4567</div>
                                     <div className="text-sm text-gray-500">SSN</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
@@ -1107,7 +1107,7 @@ export default function BooksReview() {
                                     <div className="text-sm text-gray-500">Phoenix, AZ 85001</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
-                                    <div className="text-sm text-gray-900">55-6677889</div>
+                                    <div className="text-sm text-gray-900">***-***7889</div>
                                     <div className="text-sm text-gray-500">EIN</div>
                                   </td>
                                   <td className="px-3 py-4 whitespace-nowrap">
