@@ -672,7 +672,7 @@ export default function BooksReview() {
                           setShowEmailModal(true);
                         }}
                       >
-                        Email vendor
+                        Ask vendor
                       </Button>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -777,7 +777,7 @@ export default function BooksReview() {
                           setShowEmailModal(true);
                         }}
                       >
-                        Email vendor
+                        Ask vendor
                       </Button>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -882,7 +882,7 @@ export default function BooksReview() {
                           setShowEmailModal(true);
                         }}
                       >
-                        Email vendor
+                        Ask vendor
                       </Button>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -992,7 +992,7 @@ export default function BooksReview() {
                           setShowEmailModal(true);
                         }}
                       >
-                        Email vendor
+                        Ask vendor
                       </Button>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -1097,7 +1097,7 @@ export default function BooksReview() {
                           setShowEmailModal(true);
                         }}
                       >
-                        Email vendor
+                        Ask vendor
                       </Button>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -1202,7 +1202,7 @@ export default function BooksReview() {
                           setShowEmailModal(true);
                         }}
                       >
-                        Email vendor
+                        Ask vendor
                       </Button>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -1307,7 +1307,7 @@ export default function BooksReview() {
                           setShowEmailModal(true);
                         }}
                       >
-                        Email vendor
+                        Ask vendor
                       </Button>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -1412,7 +1412,7 @@ export default function BooksReview() {
                           setShowEmailModal(true);
                         }}
                       >
-                        Email vendor
+                        Ask vendor
                       </Button>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -1517,7 +1517,7 @@ export default function BooksReview() {
                           setShowEmailModal(true);
                         }}
                       >
-                        Email vendor
+                        Ask vendor
                       </Button>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -1826,7 +1826,7 @@ Thanks for your prompt attention to this matter!"
                     {emailedVendors.length === 0 ? (
                       <tr>
                         <td colSpan={8} className="px-3 py-8 text-center text-gray-500">
-                          No vendors or clients have been emailed yet. Click "Email vendor" or "Ask client" buttons to start tracking communications.
+                          No vendors or clients have been emailed yet. Click "Ask vendor" or "Ask client" buttons to start tracking communications.
                         </td>
                       </tr>
                     ) : (
