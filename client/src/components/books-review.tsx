@@ -30,6 +30,7 @@ export default function BooksReview() {
   const [emailModalData, setEmailModalData] = useState<{
     isBulk: boolean;
     vendors: Array<{ name: string; email: string }>;
+    type: 'vendor' | 'client';
   } | null>(null);
   const [showViewRequests, setShowViewRequests] = useState(false);
   const [showChatHistory, setShowChatHistory] = useState(false);
@@ -50,19 +51,17 @@ export default function BooksReview() {
     'Phoenix IT Solutions': 'waiting-on-w9'
   });
 
-  // Sample request data
-  const [requestsData, setRequestsData] = useState([
-    { id: 1, vendor: 'ABC Marketing Solutions', status: 'pending', sentDate: '2 days ago', type: 'vendor' },
-    { id: 2, vendor: 'John Smith', status: 'completed', sentDate: '1 week ago', type: 'vendor' },
-    { id: 3, vendor: 'Tech Consulting Group', status: 'pending', sentDate: '1 month ago', type: 'vendor' },
-    { id: 4, vendor: 'Sarah Mitchell', status: 'pending', sentDate: '5 days ago', type: 'vendor' },
-    { id: 5, vendor: 'Digital Solutions LLC', status: 'completed', sentDate: '3 days ago', type: 'vendor' },
-    { id: 6, vendor: 'Acme Corp Client', status: 'pending', sentDate: '1 day ago', type: 'client' },
-    { id: 7, vendor: 'Global Industries', status: 'completed', sentDate: '4 days ago', type: 'client' },
-    { id: 8, vendor: 'Beta Solutions', status: 'pending', sentDate: '6 days ago', type: 'client' },
-  ]);
+  // Track emailed vendors and clients - starts empty
+  const [emailedVendors, setEmailedVendors] = useState<Array<{
+    id: number;
+    name: string;
+    email: string;
+    type: 'vendor' | 'client';
+    emailedAt: Date;
+    status: 'pending' | 'completed';
+  }>>([]);
   
-  const pendingRequestsCount = requestsData.filter(req => req.status === 'pending').length;
+  const pendingRequestsCount = emailedVendors.filter(vendor => vendor.status === 'pending').length;
 
   const tabs = [
     { id: "transaction-review", label: "Transaction review" },
@@ -332,7 +331,7 @@ export default function BooksReview() {
                             name,
                             email: `${name.toLowerCase().replace(/\s+/g, '.')}@email.com`
                           }));
-                          setEmailModalData({ isBulk: true, vendors: vendorEmails });
+                          setEmailModalData({ isBulk: true, vendors: vendorEmails, type: 'vendor' });
                           setShowEmailModal(true);
                         }}
                       >
@@ -477,7 +476,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'ABC Marketing Solutions', email: 'abc.marketing.solutions@email.com' }] 
+                            vendors: [{ name: 'ABC Marketing Solutions', email: 'abc.marketing.solutions@email.com' }],
+                            type: 'vendor'
                           });
                           setShowEmailModal(true);
                         }}
@@ -493,7 +493,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'ABC Marketing Solutions', email: 'abc.marketing.solutions@email.com' }] 
+                            vendors: [{ name: 'ABC Marketing Solutions', email: 'abc.marketing.solutions@email.com' }],
+                            type: 'client'
                           });
                           setShowEmailModal(true);
                         }}
@@ -582,7 +583,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Johnson Web Design', email: 'johnson.web.design@email.com' }] 
+                            vendors: [{ name: 'Johnson Web Design', email: 'johnson.web.design@email.com' }],
+                            type: 'vendor'
                           });
                           setShowEmailModal(true);
                         }}
@@ -598,7 +600,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Johnson Web Design', email: 'johnson.web.design@email.com' }] 
+                            vendors: [{ name: 'Johnson Web Design', email: 'johnson.web.design@email.com' }],
+                            type: 'client'
                           });
                           setShowEmailModal(true);
                         }}
@@ -687,7 +690,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Tech Consulting Group', email: 'tech.consulting.group@email.com' }] 
+                            vendors: [{ name: 'Tech Consulting Group', email: 'tech.consulting.group@email.com' }],
+                            type: 'vendor'
                           });
                           setShowEmailModal(true);
                         }}
@@ -703,7 +707,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Tech Consulting Group', email: 'tech.consulting.group@email.com' }] 
+                            vendors: [{ name: 'Tech Consulting Group', email: 'tech.consulting.group@email.com' }],
+                            type: 'client'
                           });
                           setShowEmailModal(true);
                         }}
@@ -797,7 +802,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Sarah Mitchell', email: 'sarah.mitchell@email.com' }] 
+                            vendors: [{ name: 'Sarah Mitchell', email: 'sarah.mitchell@email.com' }],
+                            type: 'vendor'
                           });
                           setShowEmailModal(true);
                         }}
@@ -813,7 +819,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Sarah Mitchell', email: 'sarah.mitchell@email.com' }] 
+                            vendors: [{ name: 'Sarah Mitchell', email: 'sarah.mitchell@email.com' }],
+                            type: 'client'
                           });
                           setShowEmailModal(true);
                         }}
@@ -902,7 +909,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Digital Solutions LLC', email: 'digital.solutions.llc@email.com' }] 
+                            vendors: [{ name: 'Digital Solutions LLC', email: 'digital.solutions.llc@email.com' }],
+                            type: 'vendor'
                           });
                           setShowEmailModal(true);
                         }}
@@ -918,7 +926,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Digital Solutions LLC', email: 'digital.solutions.llc@email.com' }] 
+                            vendors: [{ name: 'Digital Solutions LLC', email: 'digital.solutions.llc@email.com' }],
+                            type: 'client'
                           });
                           setShowEmailModal(true);
                         }}
@@ -1007,7 +1016,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Mike Rodriguez', email: 'mike.rodriguez@email.com' }] 
+                            vendors: [{ name: 'Mike Rodriguez', email: 'mike.rodriguez@email.com' }],
+                            type: 'vendor'
                           });
                           setShowEmailModal(true);
                         }}
@@ -1023,7 +1033,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Mike Rodriguez', email: 'mike.rodriguez@email.com' }] 
+                            vendors: [{ name: 'Mike Rodriguez', email: 'mike.rodriguez@email.com' }],
+                            type: 'client'
                           });
                           setShowEmailModal(true);
                         }}
@@ -1112,7 +1123,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Premier Accounting Services', email: 'premier.accounting.services@email.com' }] 
+                            vendors: [{ name: 'Premier Accounting Services', email: 'premier.accounting.services@email.com' }],
+                            type: 'vendor'
                           });
                           setShowEmailModal(true);
                         }}
@@ -1128,7 +1140,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Premier Accounting Services', email: 'premier.accounting.services@email.com' }] 
+                            vendors: [{ name: 'Premier Accounting Services', email: 'premier.accounting.services@email.com' }],
+                            type: 'client'
                           });
                           setShowEmailModal(true);
                         }}
@@ -1217,7 +1230,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Jennifer Chen', email: 'jennifer.chen@email.com' }] 
+                            vendors: [{ name: 'Jennifer Chen', email: 'jennifer.chen@email.com' }],
+                            type: 'vendor'
                           });
                           setShowEmailModal(true);
                         }}
@@ -1233,7 +1247,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Jennifer Chen', email: 'jennifer.chen@email.com' }] 
+                            vendors: [{ name: 'Jennifer Chen', email: 'jennifer.chen@email.com' }],
+                            type: 'client'
                           });
                           setShowEmailModal(true);
                         }}
@@ -1322,7 +1337,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Phoenix IT Solutions', email: 'phoenix.it.solutions@email.com' }] 
+                            vendors: [{ name: 'Phoenix IT Solutions', email: 'phoenix.it.solutions@email.com' }],
+                            type: 'vendor'
                           });
                           setShowEmailModal(true);
                         }}
@@ -1338,7 +1354,8 @@ export default function BooksReview() {
                         onClick={() => {
                           setEmailModalData({ 
                             isBulk: false, 
-                            vendors: [{ name: 'Phoenix IT Solutions', email: 'phoenix.it.solutions@email.com' }] 
+                            vendors: [{ name: 'Phoenix IT Solutions', email: 'phoenix.it.solutions@email.com' }],
+                            type: 'client'
                           });
                           setShowEmailModal(true);
                         }}
@@ -1450,8 +1467,24 @@ Thanks for your prompt attention to this matter!"
               <Button 
                 className="bg-qb-blue hover:bg-qb-blue/90"
                 onClick={() => {
+                  if (emailModalData) {
+                    // Add each vendor to the emailed vendors list
+                    emailModalData.vendors.forEach(vendor => {
+                      // Check if vendor is already in the list to avoid duplicates
+                      const isAlreadyAdded = emailedVendors.some(v => v.name === vendor.name && v.email === vendor.email);
+                      if (!isAlreadyAdded) {
+                        setEmailedVendors(prev => [...prev, {
+                          id: Date.now() + Math.random(), // Simple unique ID
+                          name: vendor.name,
+                          email: vendor.email,
+                          type: emailModalData.type,
+                          emailedAt: new Date(),
+                          status: 'pending'
+                        }]);
+                      }
+                    });
+                  }
                   setShowEmailModal(false);
-                  // Handle email sending logic here
                 }}
               >
                 Send Email
@@ -1553,7 +1586,7 @@ Thanks for your prompt attention to this matter!"
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    Pending ({requestsData.filter(req => req.status === 'pending' && req.type === requestType).length})
+                    Pending ({emailedVendors.filter(vendor => vendor.status === 'pending' && vendor.type === requestType).length})
                   </button>
                   <button 
                     onClick={() => setActiveRequestTab('completed')}
@@ -1563,7 +1596,7 @@ Thanks for your prompt attention to this matter!"
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    Completed ({requestsData.filter(req => req.status === 'completed' && req.type === requestType).length})
+                    Completed ({emailedVendors.filter(vendor => vendor.status === 'completed' && vendor.type === requestType).length})
                   </button>
                   <button 
                     onClick={() => setActiveRequestTab('all')}
@@ -1573,7 +1606,7 @@ Thanks for your prompt attention to this matter!"
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    All ({requestsData.filter(req => req.type === requestType).length})
+                    All ({emailedVendors.filter(vendor => vendor.type === requestType).length})
                   </button>
                 </nav>
               </div>
@@ -1610,74 +1643,82 @@ Thanks for your prompt attention to this matter!"
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
-                    {requestsData
-                      .filter(req => {
-                        // First filter by type (vendor or client)
-                        if (req.type !== requestType) return false;
-                        
-                        // Then filter by tab
-                        if (activeRequestTab === 'all') return true;
-                        return req.status === activeRequestTab;
-                      })
-                      .map((request) => (
-                        <tr 
-                          key={request.id} 
-                          className="hover:bg-gray-50"
-                        >
-                          <td className="px-3 py-4 whitespace-nowrap">
-                            <input type="checkbox" className="rounded border-gray-300" />
-                          </td>
-                          <td className="px-3 py-4 whitespace-nowrap">
-                            <div className="text-sm text-gray-900">{request.vendor}</div>
-                          </td>
-                          <td className="px-3 py-4 whitespace-nowrap">
-                            <div className="text-sm text-gray-500">{request.type === 'vendor' ? '1099 Vendor' : 'Client'}</div>
-                          </td>
-                          <td className="px-3 py-4 whitespace-nowrap">
-                            <div className="text-sm text-gray-500">{request.sentDate}</div>
-                          </td>
-                          <td className="px-3 py-4 whitespace-nowrap">
-                            <div className="text-sm text-gray-900">$15,420.00</div>
-                          </td>
-                          <td className="px-3 py-4">
-                            <div className="text-sm text-gray-500 max-w-xs">
-                              Please provide your completed W-9 form for tax filing purposes.
-                            </div>
-                          </td>
-                          <td className="px-3 py-4">
-                            <button 
-                              className="text-qb-blue hover:text-qb-blue/80 hover:bg-blue-50 p-2 rounded-full transition-colors"
-                              onClick={() => setSelectedVendor(request.vendor)}
-                              title="View conversation"
-                            >
-                              <MessageCircle size={16} />
-                            </button>
-                          </td>
-                          <td className="px-3 py-4">
-                            {request.status === 'pending' ? (
-                              <button 
-                                className="text-green-600 hover:text-green-800 hover:bg-green-50 p-2 rounded-full transition-colors"
-                                onClick={() => {
-                                  setRequestsData(prev => 
-                                    prev.map(req => 
-                                      req.id === request.id 
-                                        ? { ...req, status: 'completed' }
-                                        : req
-                                    )
-                                  );
-                                }}
-                                title="Mark complete"
-                              >
-                                <Check size={16} />
-                              </button>
-                            ) : (
-                              <div className="text-green-600 p-2" title="Completed">
-                                <CheckCircle size={16} />
+                    {emailedVendors.length === 0 ? (
+                      <tr>
+                        <td colSpan={8} className="px-3 py-8 text-center text-gray-500">
+                          No vendors or clients have been emailed yet. Click "Email vendor" or "Ask client" buttons to start tracking communications.
+                        </td>
+                      </tr>
+                    ) : (
+                      emailedVendors
+                        .filter(vendor => {
+                          // First filter by type (vendor or client)
+                          if (vendor.type !== requestType) return false;
+                          
+                          // Then filter by tab
+                          if (activeRequestTab === 'all') return true;
+                          return vendor.status === activeRequestTab;
+                        })
+                        .map((vendor) => (
+                          <tr 
+                            key={vendor.id} 
+                            className="hover:bg-gray-50"
+                          >
+                            <td className="px-3 py-4 whitespace-nowrap">
+                              <input type="checkbox" className="rounded border-gray-300" />
+                            </td>
+                            <td className="px-3 py-4 whitespace-nowrap">
+                              <div className="text-sm text-gray-900">{vendor.name}</div>
+                            </td>
+                            <td className="px-3 py-4 whitespace-nowrap">
+                              <div className="text-sm text-gray-500">{vendor.type === 'vendor' ? '1099 Vendor' : 'Client'}</div>
+                            </td>
+                            <td className="px-3 py-4 whitespace-nowrap">
+                              <div className="text-sm text-gray-500">{vendor.emailedAt.toLocaleDateString()}</div>
+                            </td>
+                            <td className="px-3 py-4 whitespace-nowrap">
+                              <div className="text-sm text-gray-900">$15,420.00</div>
+                            </td>
+                            <td className="px-3 py-4">
+                              <div className="text-sm text-gray-500 max-w-xs">
+                                Please provide your completed W-9 form for tax filing purposes.
                               </div>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
+                            </td>
+                            <td className="px-3 py-4">
+                              <button 
+                                className="text-qb-blue hover:text-qb-blue/80 hover:bg-blue-50 p-2 rounded-full transition-colors"
+                                onClick={() => setSelectedVendor(vendor.name)}
+                                title="View conversation"
+                              >
+                                <MessageCircle size={16} />
+                              </button>
+                            </td>
+                            <td className="px-3 py-4">
+                              {vendor.status === 'pending' ? (
+                                <button 
+                                  className="text-green-600 hover:text-green-800 hover:bg-green-50 p-2 rounded-full transition-colors"
+                                  onClick={() => {
+                                    setEmailedVendors(prev => 
+                                      prev.map(v => 
+                                        v.id === vendor.id 
+                                          ? { ...v, status: 'completed' }
+                                          : v
+                                      )
+                                    );
+                                  }}
+                                  title="Mark complete"
+                                >
+                                  <Check size={16} />
+                                </button>
+                              ) : (
+                                <div className="text-green-600 p-2" title="Completed">
+                                  <CheckCircle size={16} />
+                                </div>
+                              )}
+                            </td>
+                          </tr>
+                        ))
+                    )}
                   </tbody>
                 </table>
               </div>
