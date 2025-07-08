@@ -748,6 +748,8 @@ export default function BooksReview() {
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                      checked={selectedVendors.includes('Mike Rodriguez')}
+                                      onChange={(e) => handleVendorSelect('Mike Rodriguez', e.target.checked)}
                                     />
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
@@ -777,7 +779,12 @@ export default function BooksReview() {
                                     </span>
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
-                                    <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white">
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm" 
+                                      className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                                      onClick={() => handleSingleEmail('Mike Rodriguez')}
+                                    >
                                       Email vendor
                                     </Button>
                                   </td>
@@ -787,6 +794,8 @@ export default function BooksReview() {
                                     <input
                                       type="checkbox"
                                       className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                                      checked={selectedVendors.includes('Premier Accounting Services')}
+                                      onChange={(e) => handleVendorSelect('Premier Accounting Services', e.target.checked)}
                                     />
                                   </td>
                                   <td className="px-4 py-4 whitespace-nowrap">
