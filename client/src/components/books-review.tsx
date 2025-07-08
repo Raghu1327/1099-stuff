@@ -14,7 +14,8 @@ import {
   X,
   RefreshCw,
   Upload,
-  Mail
+  Mail,
+  User
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -262,55 +263,72 @@ export default function BooksReview() {
 
       {activeTab === "1099-management" && (
         <div className="space-y-6">
-          <div className="bg-white rounded-lg border border-gray-200 p-6">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h3 className="text-lg font-medium text-gray-900">1099 management</h3>
-                <p className="text-sm text-gray-500 mt-1">Review vendors who may need 1099 forms and manage your 1099 compliance</p>
+          {/* New Vendors Banner */}
+          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                  <User className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-medium text-gray-900">We detected 9 new 1099 eligible vendors</h3>
+                  <p className="text-sm text-gray-600">Review them now to ensure compliance</p>
+                </div>
               </div>
-              <div className="flex items-center space-x-4">
-                <div className="flex items-center space-x-2">
-                  <span className="text-sm text-gray-600">Period:</span>
-                  <Button variant="outline" size="sm" className="flex items-center space-x-2">
-                    <span>All of 2024</span>
-                    <ChevronDown size={16} />
+              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+                Review now
+              </Button>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg border border-gray-200">
+            {/* Clean Header */}
+            <div className="border-b border-gray-100 p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-xl font-semibold text-gray-900">1099 Management</h3>
+                  <p className="text-sm text-gray-500 mt-1">Manage tax forms and vendor compliance</p>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="flex items-center space-x-2 text-sm text-gray-600">
+                    <span>Period:</span>
+                    <Button variant="outline" size="sm" className="h-8">
+                      All of 2024
+                      <ChevronDown size={14} className="ml-1" />
+                    </Button>
+                  </div>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="h-8"
+                    onClick={() => console.log('Refreshing 1099 data...')}
+                  >
+                    <RefreshCw size={14} />
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="h-8"
+                    onClick={() => setShowViewRequests(true)}
+                  >
+                    <Mail size={14} />
+                    <span>Requests</span>
+                    {pendingRequestsCount > 0 && (
+                      <span className="ml-1 px-1.5 py-0.5 bg-orange-100 text-orange-800 text-xs rounded-full">
+                        {pendingRequestsCount}
+                      </span>
+                    )}
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="h-8"
+                    onClick={() => setShowIncludeMoreRecipients(true)}
+                  >
+                    <Building size={14} />
+                    <span>More recipients</span>
                   </Button>
                 </div>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="flex items-center space-x-2"
-                  onClick={() => {
-                    // Handle refresh logic here
-                    console.log('Refreshing 1099 data...');
-                  }}
-                >
-                  <RefreshCw size={16} />
-                  <span>Refresh</span>
-                </Button>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  onClick={() => setShowViewRequests(true)}
-                  className="flex items-center space-x-2"
-                >
-                  <Mail size={16} />
-                  <span>View requests</span>
-                  {pendingRequestsCount > 0 && (
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800 ml-2">
-                      {pendingRequestsCount}
-                    </span>
-                  )}
-                </Button>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  onClick={() => setShowIncludeMoreRecipients(true)}
-                  className="flex items-center space-x-2"
-                >
-                  <Building size={16} />
-                  <span>Include more recipients</span>
-                </Button>
               </div>
             </div>
 
@@ -353,51 +371,52 @@ export default function BooksReview() {
             )}
 
             {/* 1099 Recipients Table */}
-            <div className="border border-gray-200 rounded-lg overflow-x-auto">
-              <table className="min-w-full">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-8">
-                      <input
-                        type="checkbox"
-                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
-                        checked={selectedVendors.length > 0 && selectedVendors.length === 9}
-                        onChange={(e) => {
-                          if (e.target.checked) {
-                            setSelectedVendors(['ABC Marketing Solutions', 'Johnson Web Design', 'Tech Consulting Group', 'Sarah Mitchell', 'Digital Solutions LLC', 'Mike Rodriguez', 'Premier Accounting Services', 'Jennifer Chen', 'Phoenix IT Solutions']);
-                          } else {
-                            setSelectedVendors([]);
-                          }
-                        }}
-                      />
-                    </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider min-w-0">
-                      Recipient
-                    </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
-                      1099 tracking <Info className="inline ml-1" size={12} />
-                    </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-32">
-                      Address
-                    </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
-                      TIN/SSN
-                    </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-16">
-                      W-9
-                    </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-28">
-                      Status
-                    </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
-                      Ask vendor
-                    </th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
-                      Ask client
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+            <div className="p-6">
+              <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="px-3 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-8">
+                        <input
+                          type="checkbox"
+                          className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                          checked={selectedVendors.length > 0 && selectedVendors.length === 9}
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              setSelectedVendors(['ABC Marketing Solutions', 'Johnson Web Design', 'Tech Consulting Group', 'Sarah Mitchell', 'Digital Solutions LLC', 'Mike Rodriguez', 'Premier Accounting Services', 'Jennifer Chen', 'Phoenix IT Solutions']);
+                            } else {
+                              setSelectedVendors([]);
+                            }
+                          }}
+                        />
+                      </th>
+                      <th className="px-4 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider min-w-0">
+                        Recipient
+                      </th>
+                      <th className="px-4 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-28">
+                        1099 tracking <Info className="inline ml-1" size={12} />
+                      </th>
+                      <th className="px-4 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-36">
+                        Address
+                      </th>
+                      <th className="px-4 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-28">
+                        TIN/SSN
+                      </th>
+                      <th className="px-4 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-20">
+                        W-9
+                      </th>
+                      <th className="px-4 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-32">
+                        Status
+                      </th>
+                      <th className="px-4 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-28">
+                        Ask vendor
+                      </th>
+                      <th className="px-4 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-28">
+                        Ask client
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
                   {/* Vendor rows */}
                   <tr className="hover:bg-gray-50">
                     <td className="px-2 py-4 whitespace-nowrap">
