@@ -60,6 +60,23 @@ export default function BooksReview() {
     emailedAt: Date;
     status: 'pending' | 'completed';
   }>>([]);
+
+  // Track newly detected 1099-eligible vendors
+  const [bannerDismissed, setBannerDismissed] = useState(false);
+  const newVendors = [
+    'ABC Marketing Solutions',
+    'Johnson Web Design', 
+    'Tech Consulting Group',
+    'Sarah Mitchell',
+    'Digital Solutions LLC',
+    'Mike Rodriguez',
+    'Premier Accounting Services',
+    'Jennifer Chen',
+    'Phoenix IT Solutions'
+  ];
+
+  const newVendorsCount = newVendors.length;
+  const showBanner = newVendorsCount > 0 && !bannerDismissed;
   
   const pendingRequestsCount = emailedVendors.filter(vendor => vendor.status === 'pending').length;
 
@@ -313,6 +330,56 @@ export default function BooksReview() {
               </div>
             </div>
 
+            {/* New Vendors Detection Banner */}
+            {showBanner && (
+              <div className="mb-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div className="flex-shrink-0">
+                      <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                        <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-900">
+                        We detected {newVendorsCount} new 1099-eligible vendors. Please review them now.
+                      </h3>
+                      <p className="text-xs text-gray-600 mt-1">
+                        Review vendor information and W-9 status below
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="text-blue-600 border-blue-300 hover:bg-blue-50"
+                      onClick={() => {
+                        // Scroll to the vendor table
+                        const vendorTable = document.querySelector('[data-testid="vendor-table"]');
+                        if (vendorTable) {
+                          vendorTable.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                      }}
+                    >
+                      Review Vendors
+                    </Button>
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      className="text-gray-400 hover:text-gray-600"
+                      onClick={() => setBannerDismissed(true)}
+                      title="Dismiss notification"
+                    >
+                      <X size={16} />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Bulk Actions - Show when vendors are selected */}
             {selectedVendors.length > 0 && (
               <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-md">
@@ -352,7 +419,7 @@ export default function BooksReview() {
             )}
 
             {/* 1099 Recipients Table */}
-            <div className="border border-gray-200 rounded-lg overflow-x-auto">
+            <div className="border border-gray-200 rounded-lg overflow-x-auto" data-testid="vendor-table">
               <table className="min-w-full">
                 <thead className="bg-gray-50">
                   <tr>
