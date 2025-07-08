@@ -69,9 +69,9 @@ export default function BooksReview() {
   const [requestsData, setRequestsData] = useState([
     { id: 1, vendor: 'ABC Marketing Solutions', status: 'pending', sentDate: '2 days ago' },
     { id: 2, vendor: 'John Smith', status: 'completed', sentDate: '1 week ago' },
-    { id: 3, vendor: 'Tech Consulting Group', status: 'overdue', sentDate: '1 month ago' },
+    { id: 3, vendor: 'Tech Consulting Group', status: 'pending', sentDate: '1 month ago' },
     { id: 4, vendor: 'Sarah Mitchell', status: 'pending', sentDate: '5 days ago' },
-    { id: 5, vendor: 'Digital Solutions LLC', status: 'pending', sentDate: '3 days ago' },
+    { id: 5, vendor: 'Digital Solutions LLC', status: 'completed', sentDate: '3 days ago' },
   ]);
   
   const pendingRequestsCount = requestsData.filter(req => req.status === 'pending').length;
@@ -1317,163 +1317,7 @@ Thanks for your prompt attention to this matter!"
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
-                    <tr className="hover:bg-gray-50">
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <input type="checkbox" className="rounded border-gray-300" />
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">ABC Marketing Solutions</div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">1099 Vendor</div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">2024-12-15</div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">$15,420.00</div>
-                      </td>
-                      <td className="px-3 py-4">
-                        <div className="text-sm text-gray-500 max-w-xs">
-                          Please provide your completed W-9 form for tax filing purposes. We need this by January 15th.
-                        </div>
-                      </td>
-                      <td className="px-3 py-4">
-                        <div 
-                          className="space-y-2 cursor-pointer hover:bg-blue-50 p-2 rounded-md transition-colors"
-                          onClick={() => handleChatThreadClick("ABC Marketing Solutions")}
-                        >
-                          <div className="flex items-center space-x-2">
-                            <div className="w-4 h-4 bg-qb-blue rounded-full flex items-center justify-center">
-                              <span className="text-xs text-white font-medium">A</span>
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              <span className="font-medium">Apex Corp</span>
-                              <span className="text-gray-400 ml-1">2 days ago</span>
-                            </div>
-                          </div>
-                          <div className="text-xs text-gray-500 max-w-xs">
-                            Request sent for W-9 form
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue">
-                          Edit
-                        </Button>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">High</div>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-gray-50">
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <input type="checkbox" className="rounded border-gray-300" />
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">Tech Consulting Group</div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">1099 Vendor</div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">2024-12-10</div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">$8,950.00</div>
-                      </td>
-                      <td className="px-3 py-4">
-                        <div className="text-sm text-gray-500 max-w-xs">
-                          We need your updated business address and EIN for 1099 filing. Please confirm current information.
-                        </div>
-                      </td>
-                      <td className="px-3 py-4">
-                        <div 
-                          className="space-y-2 cursor-pointer hover:bg-blue-50 p-2 rounded-md transition-colors"
-                          onClick={() => handleChatThreadClick("Tech Consulting Group")}
-                        >
-                          <div className="flex items-center space-x-2">
-                            <div className="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center">
-                              <span className="text-xs text-white font-medium">T</span>
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              <span className="font-medium">Tech Group</span>
-                              <span className="text-gray-400 ml-1">1 day ago</span>
-                            </div>
-                          </div>
-                          <div className="text-xs text-gray-500 max-w-xs">
-                            "We'll send updated info by Friday"
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue">
-                          Edit
-                        </Button>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">High</div>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-gray-50">
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <input type="checkbox" className="rounded border-gray-300" />
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">Sarah Mitchell</div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">1099 Vendor</div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">2024-12-08</div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">$12,300.00</div>
-                      </td>
-                      <td className="px-3 py-4">
-                        <div className="text-sm text-gray-500 max-w-xs">
-                          Please upload a clear copy of your W-9 form. The previous file was unreadable.
-                        </div>
-                      </td>
-                      <td className="px-3 py-4">
-                        <div 
-                          className="space-y-2 cursor-pointer hover:bg-blue-50 p-2 rounded-md transition-colors"
-                          onClick={() => handleChatThreadClick("Sarah Mitchell")}
-                        >
-                          <div className="flex items-center space-x-2">
-                            <div className="w-4 h-4 bg-orange-500 rounded-full flex items-center justify-center">
-                              <span className="text-xs text-white font-medium">S</span>
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              <span className="font-medium">Sarah M.</span>
-                              <span className="text-gray-400 ml-1">5 hours ago</span>
-                            </div>
-                          </div>
-                          <div className="text-xs text-gray-500 max-w-xs">
-                            "Sorry, will resend W-9 today"
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="flex items-center space-x-2">
-                          <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue">
-                            Edit
-                          </Button>
-                          <Button 
-                            variant="outline" 
-                            size="sm" 
-                            className="text-green-600 border-green-300 hover:bg-green-50"
-                            onClick={() => markRequestAsCompleted(1)}
-                          >
-                            Mark as completed
-                          </Button>
-                        </div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">Medium</div>
-                      </td>
-                    </tr>
+
                     {filteredRequests.map((request) => (
                       <tr key={request.id} className="hover:bg-gray-50">
                         <td className="px-3 py-4 whitespace-nowrap">
