@@ -1503,6 +1503,9 @@ Thanks for your prompt attention to this matter!"
                           <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                             Request
                           </th>
+                          <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Conversation
+                          </th>
                         </tr>
                       </thead>
                       <tbody className="bg-white divide-y divide-gray-200">
@@ -1514,10 +1517,9 @@ Thanks for your prompt attention to this matter!"
                           .map((request) => (
                             <tr 
                               key={request.id} 
-                              className={`hover:bg-gray-50 cursor-pointer ${
+                              className={`hover:bg-gray-50 ${
                                 selectedVendor === request.vendor ? 'bg-blue-50' : ''
                               }`}
-                              onClick={() => setSelectedVendor(request.vendor)}
                             >
                               <td className="px-3 py-4 whitespace-nowrap">
                                 <input type="checkbox" className="rounded border-gray-300" />
@@ -1538,6 +1540,17 @@ Thanks for your prompt attention to this matter!"
                                 <div className="text-sm text-gray-500 max-w-xs">
                                   Please provide your completed W-9 form for tax filing purposes.
                                 </div>
+                              </td>
+                              <td className="px-3 py-4">
+                                <button 
+                                  className="text-qb-blue hover:text-qb-blue/80 text-sm font-medium"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setSelectedVendor(request.vendor);
+                                  }}
+                                >
+                                  View conversation
+                                </button>
                               </td>
                             </tr>
                           ))}
