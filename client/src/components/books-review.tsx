@@ -1503,6 +1503,9 @@ Thanks for your prompt attention to this matter!"
                       <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                         Conversation
                       </th>
+                      <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Action
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
@@ -1543,6 +1546,26 @@ Thanks for your prompt attention to this matter!"
                             >
                               View conversation
                             </button>
+                          </td>
+                          <td className="px-3 py-4">
+                            {request.status === 'pending' ? (
+                              <button 
+                                className="text-green-600 hover:text-green-800 text-sm font-medium"
+                                onClick={() => {
+                                  setRequestsData(prev => 
+                                    prev.map(req => 
+                                      req.id === request.id 
+                                        ? { ...req, status: 'completed' }
+                                        : req
+                                    )
+                                  );
+                                }}
+                              >
+                                Mark complete
+                              </button>
+                            ) : (
+                              <span className="text-sm text-gray-500">Completed</span>
+                            )}
                           </td>
                         </tr>
                       ))}
@@ -1681,9 +1704,6 @@ Thanks for your prompt attention to this matter!"
                 <p className="text-sm text-gray-500">1099 Vendor • Sent 2 days ago</p>
               </div>
               <div className="flex items-center space-x-2">
-                <Button variant="outline" size="sm">
-                  Mark complete
-                </Button>
                 <Button variant="outline" size="sm">
                   Reply
                 </Button>
