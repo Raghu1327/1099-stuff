@@ -307,14 +307,385 @@ export default function BooksReview() {
               </div>
             </div>
 
-            <div className="text-center py-12">
-              <h4 className="text-lg font-medium text-gray-900 mb-2">1099 Management</h4>
-              <p className="text-gray-600">
-                Complete 1099 management interface with full vendor table and functionality would be displayed here.
-              </p>
-              <p className="text-sm text-gray-500 mt-2">
-                This section now has the full screen real estate as a dedicated tab.
-              </p>
+            {/* Bulk Actions - Show when vendors are selected */}
+            {selectedVendors.length > 0 && (
+              <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-md">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-700">
+                    {selectedVendors.length} vendor{selectedVendors.length !== 1 ? 's' : ''} selected
+                  </span>
+                  <div className="flex items-center space-x-3">
+                    {selectedVendors.length > 1 && (
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                        onClick={() => {
+                          const vendorEmails = selectedVendors.map(name => ({
+                            name,
+                            email: `${name.toLowerCase().replace(/\s+/g, '.')}@email.com`
+                          }));
+                          setEmailModalData({ isBulk: true, vendors: vendorEmails });
+                          setShowEmailModal(true);
+                        }}
+                      >
+                        Bulk email selected vendors
+                      </Button>
+                    )}
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="text-red-600 border-red-300 hover:bg-red-50"
+                      onClick={() => setSelectedVendors([])}
+                    >
+                      Remove selected
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 1099 Recipients Table */}
+            <div className="border border-gray-200 rounded-lg overflow-x-auto">
+              <table className="min-w-full">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-8">
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                        checked={selectedVendors.length > 0 && selectedVendors.length === 9}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedVendors(['ABC Marketing Solutions', 'Johnson Web Design', 'Tech Consulting Group', 'Sarah Mitchell', 'Digital Solutions LLC', 'Mike Rodriguez', 'Premier Accounting Services', 'Jennifer Chen', 'Phoenix IT Solutions']);
+                          } else {
+                            setSelectedVendors([]);
+                          }
+                        }}
+                      />
+                    </th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider min-w-0">
+                      Recipient
+                    </th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
+                      1099 tracking <Info className="inline ml-1" size={12} />
+                    </th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-32">
+                      Address
+                    </th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
+                      TIN/SSN
+                    </th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-16">
+                      W-9
+                    </th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-28">
+                      Status
+                    </th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
+                      Ask vendor
+                    </th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
+                      Ask client
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  {/* Vendor rows */}
+                  <tr className="hover:bg-gray-50">
+                    <td className="px-2 py-4 whitespace-nowrap">
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                        checked={selectedVendors.includes('ABC Marketing Solutions')}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedVendors(prev => [...prev, 'ABC Marketing Solutions']);
+                          } else {
+                            setSelectedVendors(prev => prev.filter(v => v !== 'ABC Marketing Solutions'));
+                          }
+                        }}
+                      />
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm font-medium text-gray-900">ABC Marketing Solutions</div>
+                      <div className="text-sm text-gray-500">Contractor</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">$12,500.00</div>
+                      <div className="text-sm text-gray-500">1099-NEC</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">123 Business Ave</div>
+                      <div className="text-sm text-gray-500">New York, NY 10001</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">***-***3456</div>
+                      <div className="text-sm text-gray-500">EIN</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle size={16} className="text-green-500" />
+                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                          View W-9
+                        </Button>
+                      </div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Select
+                        value={vendorStatuses['ABC Marketing Solutions']}
+                        onValueChange={(value) => setVendorStatuses(prev => ({ ...prev, 'ABC Marketing Solutions': value }))}
+                      >
+                        <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
+                          <SelectValue>
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                              Completed
+                            </span>
+                          </SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="completed">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                              Completed
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="pending-review">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                              Pending Review
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="needs-attention">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                              Needs Attention
+                            </span>
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'ABC Marketing Solutions', email: 'abc.marketing.solutions@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
+                      >
+                        Email vendor
+                      </Button>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                      >
+                        Ask client
+                      </Button>
+                    </td>
+                  </tr>
+                  
+                  {/* Johnson Web Design */}
+                  <tr className="hover:bg-gray-50">
+                    <td className="px-2 py-4 whitespace-nowrap">
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                        checked={selectedVendors.includes('Johnson Web Design')}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedVendors(prev => [...prev, 'Johnson Web Design']);
+                          } else {
+                            setSelectedVendors(prev => prev.filter(v => v !== 'Johnson Web Design'));
+                          }
+                        }}
+                      />
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm font-medium text-gray-900">Johnson Web Design</div>
+                      <div className="text-sm text-gray-500">Freelancer</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">$8,750.00</div>
+                      <div className="text-sm text-gray-500">1099-NEC</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">456 Design St</div>
+                      <div className="text-sm text-gray-500">Los Angeles, CA 90210</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">***-**-6789</div>
+                      <div className="text-sm text-gray-500">SSN</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-2">
+                        <AlertCircle size={16} className="text-red-500" />
+                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                          Request W-9
+                        </Button>
+                      </div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Select
+                        value={vendorStatuses['Johnson Web Design']}
+                        onValueChange={(value) => setVendorStatuses(prev => ({ ...prev, 'Johnson Web Design': value }))}
+                      >
+                        <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
+                          <SelectValue>
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                              Pending Review
+                            </span>
+                          </SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="completed">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                              Completed
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="pending-review">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                              Pending Review
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="needs-attention">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                              Needs Attention
+                            </span>
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Johnson Web Design', email: 'johnson.web.design@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
+                      >
+                        Email vendor
+                      </Button>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                      >
+                        Ask client
+                      </Button>
+                    </td>
+                  </tr>
+
+                  {/* Tech Consulting Group */}
+                  <tr className="hover:bg-gray-50">
+                    <td className="px-2 py-4 whitespace-nowrap">
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                        checked={selectedVendors.includes('Tech Consulting Group')}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedVendors(prev => [...prev, 'Tech Consulting Group']);
+                          } else {
+                            setSelectedVendors(prev => prev.filter(v => v !== 'Tech Consulting Group'));
+                          }
+                        }}
+                      />
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm font-medium text-gray-900">Tech Consulting Group</div>
+                      <div className="text-sm text-gray-500">Corporation</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">$15,200.00</div>
+                      <div className="text-sm text-gray-500">1099-NEC</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">555 Tech Park Dr</div>
+                      <div className="text-sm text-gray-500">San Francisco, CA 94105</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">***-***3445</div>
+                      <div className="text-sm text-gray-500">EIN</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle size={16} className="text-green-500" />
+                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                          View W-9
+                        </Button>
+                      </div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Select
+                        value={vendorStatuses['Tech Consulting Group']}
+                        onValueChange={(value) => setVendorStatuses(prev => ({ ...prev, 'Tech Consulting Group': value }))}
+                      >
+                        <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
+                          <SelectValue>
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                              Reached Out
+                            </span>
+                          </SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="completed">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                              Completed
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="pending-review">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                              Pending Review
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="reached-out">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                              Reached Out
+                            </span>
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Tech Consulting Group', email: 'tech.consulting.group@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
+                      >
+                        Email vendor
+                      </Button>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                      >
+                        Ask client
+                      </Button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -331,6 +702,202 @@ export default function BooksReview() {
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <h3 className="text-lg font-medium text-gray-900 mb-4">Wrap-up</h3>
           <p className="text-gray-600">Wrap-up content will be displayed here.</p>
+        </div>
+      )}
+
+      {/* Email Modal */}
+      {showEmailModal && emailModalData && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between p-6 border-b">
+              <h2 className="text-xl font-semibold text-gray-900">
+                {emailModalData.isBulk ? 'Email Multiple Vendors' : 'Email Vendor'}
+              </h2>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => setShowEmailModal(false)}
+                className="p-1"
+              >
+                <X size={20} />
+              </Button>
+            </div>
+
+            <div className="p-6 space-y-6">
+              {emailModalData.vendors.map((vendor, index) => (
+                <div key={index} className={index > 0 ? 'border-t pt-6' : ''}>
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                        Vendor name
+                      </label>
+                      <div className="text-lg text-gray-900">{vendor.name}</div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                        Vendor email
+                      </label>
+                      <div className="text-lg text-gray-600">{vendor.email}</div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Subject
+                      </label>
+                      <input
+                        type="text"
+                        className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        defaultValue="Apex Corporation needs your W-9"
+                        placeholder="Enter email subject..."
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Vendor request
+                      </label>
+                      <textarea
+                        className="w-full p-3 border border-gray-300 rounded-md resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        rows={6}
+                        defaultValue="Hi there,
+
+We need your W-9 form to complete our tax filing requirements. 
+
+Create a free account to share your details. If you already have an account, just sign in.
+
+This will help us manage your tax forms and get your 1099s ready as soon as possible.
+
+Thanks for your prompt attention to this matter!"
+                        placeholder="Enter your message..."
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex justify-end space-x-3 p-6 border-t bg-gray-50">
+              <Button 
+                variant="outline" 
+                onClick={() => setShowEmailModal(false)}
+              >
+                Cancel
+              </Button>
+              <Button 
+                className="bg-qb-blue hover:bg-qb-blue/90"
+                onClick={() => {
+                  setShowEmailModal(false);
+                  // Handle email sending logic here
+                }}
+              >
+                Send Email
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* View Requests Modal */}
+      {showViewRequests && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between p-6 border-b">
+              <h2 className="text-xl font-semibold text-gray-900">View Requests</h2>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => setShowViewRequests(false)}
+                className="p-1"
+              >
+                <X size={20} />
+              </Button>
+            </div>
+
+            <div className="p-6">
+              <div className="flex items-center space-x-4 mb-6">
+                <div className="flex items-center space-x-2">
+                  <span className="text-sm text-gray-600">Show:</span>
+                  <Select value={requestType} onValueChange={setRequestType}>
+                    <SelectTrigger className="w-32">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="vendor">Vendor</SelectItem>
+                      <SelectItem value="client">Client</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="border-b border-gray-200 bg-white">
+                <nav className="flex space-x-8 px-6">
+                  <button 
+                    onClick={() => setActiveRequestTab('pending')}
+                    className={`py-3 text-sm font-medium ${
+                      activeRequestTab === 'pending' 
+                        ? 'text-qb-blue border-b-2 border-qb-blue' 
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
+                    Pending ({requestsData.filter(req => req.status === 'pending' && req.type === requestType).length})
+                  </button>
+                  <button 
+                    onClick={() => setActiveRequestTab('completed')}
+                    className={`py-3 text-sm font-medium ${
+                      activeRequestTab === 'completed' 
+                        ? 'text-qb-blue border-b-2 border-qb-blue' 
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
+                    Completed ({requestsData.filter(req => req.status === 'completed' && req.type === requestType).length})
+                  </button>
+                  <button 
+                    onClick={() => setActiveRequestTab('all')}
+                    className={`py-3 text-sm font-medium ${
+                      activeRequestTab === 'all' 
+                        ? 'text-qb-blue border-b-2 border-qb-blue' 
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
+                    All ({requestsData.filter(req => req.type === requestType).length})
+                  </button>
+                </nav>
+              </div>
+
+              <div className="mt-6">
+                <div className="space-y-4">
+                  {requestsData
+                    .filter(req => {
+                      if (activeRequestTab === 'all') return req.type === requestType;
+                      return req.status === activeRequestTab && req.type === requestType;
+                    })
+                    .map((request) => (
+                      <div key={request.id} className="border border-gray-200 rounded-lg p-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <h4 className="font-medium text-gray-900">{request.vendor}</h4>
+                            <p className="text-sm text-gray-500">Sent {request.sentDate}</p>
+                          </div>
+                          <div className="flex items-center space-x-3">
+                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                              request.status === 'pending' 
+                                ? 'bg-yellow-100 text-yellow-800' 
+                                : 'bg-green-100 text-green-800'
+                            }`}>
+                              {request.status}
+                            </span>
+                            <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                              View thread
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </div>
