@@ -29,6 +29,40 @@ export default function BooksReview() {
     vendors: Array<{ name: string; email: string }>;
   } | null>(null);
   const [showViewRequests, setShowViewRequests] = useState(false);
+  const [showChatHistory, setShowChatHistory] = useState(false);
+  const [selectedVendor, setSelectedVendor] = useState<string | null>(null);
+
+  // Chat history data for each vendor
+  const chatHistoryData = {
+    "ABC Marketing Solutions": [
+      { sender: "Apex Corp", message: "Please provide your completed W-9 form for tax filing purposes. We need this by January 15th.", timestamp: "Dec 15, 2024 2:30 PM", isUser: false },
+      { sender: "ABC Marketing", message: "Hi, I received your request. I'll need to check with our accounting department.", timestamp: "Dec 15, 2024 3:45 PM", isUser: true },
+      { sender: "Apex Corp", message: "Thank you for the quick response. Please let us know if you need any clarification on the form.", timestamp: "Dec 15, 2024 4:00 PM", isUser: false },
+      { sender: "ABC Marketing", message: "One question - do you need the 2024 version of the W-9 or is the 2023 version acceptable?", timestamp: "Dec 16, 2024 9:15 AM", isUser: true },
+      { sender: "Apex Corp", message: "Please use the current 2024 version. You can download it from the IRS website.", timestamp: "Dec 16, 2024 9:30 AM", isUser: false }
+    ],
+    "Tech Consulting Group": [
+      { sender: "Apex Corp", message: "We need your updated business address and EIN for 1099 filing. Please confirm current information.", timestamp: "Dec 10, 2024 1:15 PM", isUser: false },
+      { sender: "Tech Group", message: "Our address has changed recently. Let me get you the updated information.", timestamp: "Dec 11, 2024 10:30 AM", isUser: true },
+      { sender: "Apex Corp", message: "Great, please provide the new address and confirm your EIN hasn't changed.", timestamp: "Dec 11, 2024 11:00 AM", isUser: false },
+      { sender: "Tech Group", message: "We'll send updated info by Friday. EIN remains the same.", timestamp: "Dec 12, 2024 2:20 PM", isUser: true }
+    ],
+    "Sarah Mitchell": [
+      { sender: "Apex Corp", message: "Please upload a clear copy of your W-9 form. The previous file was unreadable.", timestamp: "Dec 8, 2024 11:00 AM", isUser: false },
+      { sender: "Sarah Mitchell", message: "Oh no! I'm sorry about that. Let me scan it again with better quality.", timestamp: "Dec 8, 2024 11:30 AM", isUser: true },
+      { sender: "Apex Corp", message: "No problem at all. Please make sure the scan is clear and all fields are visible.", timestamp: "Dec 8, 2024 11:45 AM", isUser: false },
+      { sender: "Sarah Mitchell", message: "Sorry, will resend W-9 today. Had some scanner issues.", timestamp: "Dec 12, 2024 7:00 PM", isUser: true }
+    ],
+    "Digital Solutions LLC": [
+      { sender: "Apex Corp", message: "Missing backup withholding information. Please confirm tax classification on your W-9.", timestamp: "Dec 5, 2024 3:00 PM", isUser: false },
+      { sender: "Apex Corp", message: "Follow up: We still need the backup withholding information for your 1099 filing.", timestamp: "Dec 8, 2024 10:00 AM", isUser: false }
+    ]
+  };
+
+  const handleChatThreadClick = (vendorName: string) => {
+    setSelectedVendor(vendorName);
+    setShowChatHistory(true);
+  };
   
   // Sample request data - in a real app, this would come from an API
   const requestsData = [
@@ -1247,7 +1281,10 @@ Thanks for your prompt attention to this matter!"
                         </div>
                       </td>
                       <td className="px-3 py-4">
-                        <div className="space-y-2">
+                        <div 
+                          className="space-y-2 cursor-pointer hover:bg-blue-50 p-2 rounded-md transition-colors"
+                          onClick={() => handleChatThreadClick("ABC Marketing Solutions")}
+                        >
                           <div className="flex items-center space-x-2">
                             <div className="w-4 h-4 bg-qb-blue rounded-full flex items-center justify-center">
                               <span className="text-xs text-white font-medium">A</span>
@@ -1293,7 +1330,10 @@ Thanks for your prompt attention to this matter!"
                         </div>
                       </td>
                       <td className="px-3 py-4">
-                        <div className="space-y-2">
+                        <div 
+                          className="space-y-2 cursor-pointer hover:bg-blue-50 p-2 rounded-md transition-colors"
+                          onClick={() => handleChatThreadClick("Tech Consulting Group")}
+                        >
                           <div className="flex items-center space-x-2">
                             <div className="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center">
                               <span className="text-xs text-white font-medium">T</span>
@@ -1339,7 +1379,10 @@ Thanks for your prompt attention to this matter!"
                         </div>
                       </td>
                       <td className="px-3 py-4">
-                        <div className="space-y-2">
+                        <div 
+                          className="space-y-2 cursor-pointer hover:bg-blue-50 p-2 rounded-md transition-colors"
+                          onClick={() => handleChatThreadClick("Sarah Mitchell")}
+                        >
                           <div className="flex items-center space-x-2">
                             <div className="w-4 h-4 bg-orange-500 rounded-full flex items-center justify-center">
                               <span className="text-xs text-white font-medium">S</span>
@@ -1385,7 +1428,10 @@ Thanks for your prompt attention to this matter!"
                         </div>
                       </td>
                       <td className="px-3 py-4">
-                        <div className="space-y-2">
+                        <div 
+                          className="space-y-2 cursor-pointer hover:bg-blue-50 p-2 rounded-md transition-colors"
+                          onClick={() => handleChatThreadClick("Digital Solutions LLC")}
+                        >
                           <div className="flex items-center space-x-2">
                             <div className="w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
                               <span className="text-xs text-white font-medium">D</span>
@@ -1411,6 +1457,76 @@ Thanks for your prompt attention to this matter!"
                     </tr>
                   </tbody>
                 </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Chat History Modal */}
+        {showChatHistory && selectedVendor && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl h-[80vh] overflow-hidden flex flex-col">
+              {/* Header */}
+              <div className="flex items-center justify-between p-4 border-b bg-gray-50">
+                <h3 className="text-lg font-semibold text-gray-900">
+                  Chat History - {selectedVendor}
+                </h3>
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => setShowChatHistory(false)}
+                  className="text-gray-500 hover:text-gray-700"
+                >
+                  <X size={20} />
+                </Button>
+              </div>
+
+              {/* Chat Messages */}
+              <div className="flex-1 overflow-y-auto p-4 space-y-4">
+                {chatHistoryData[selectedVendor as keyof typeof chatHistoryData]?.map((message, index) => (
+                  <div key={index} className={`flex ${message.isUser ? 'justify-end' : 'justify-start'}`}>
+                    <div className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
+                      message.isUser 
+                        ? 'bg-blue-500 text-white' 
+                        : 'bg-gray-100 text-gray-900'
+                    }`}>
+                      <div className="flex items-center space-x-2 mb-1">
+                        <div className={`w-5 h-5 rounded-full flex items-center justify-center ${
+                          message.isUser ? 'bg-blue-600' : 'bg-gray-300'
+                        }`}>
+                          <span className="text-xs font-medium text-white">
+                            {message.sender.charAt(0)}
+                          </span>
+                        </div>
+                        <span className={`text-xs font-medium ${
+                          message.isUser ? 'text-blue-100' : 'text-gray-600'
+                        }`}>
+                          {message.sender}
+                        </span>
+                      </div>
+                      <p className="text-sm">{message.message}</p>
+                      <p className={`text-xs mt-1 ${
+                        message.isUser ? 'text-blue-100' : 'text-gray-500'
+                      }`}>
+                        {message.timestamp}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Message Input */}
+              <div className="border-t p-4">
+                <div className="flex space-x-2">
+                  <input
+                    type="text"
+                    placeholder="Type your message..."
+                    className="flex-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-qb-blue focus:border-transparent"
+                  />
+                  <Button size="sm" className="bg-qb-blue hover:bg-qb-blue/90">
+                    Send
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
