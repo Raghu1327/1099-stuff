@@ -1244,13 +1244,10 @@ Thanks for your prompt attention to this matter!"
               <div className="border-b border-gray-200 bg-white">
                 <nav className="flex space-x-8 px-6">
                   <button className="py-3 text-sm font-medium text-qb-blue border-b-2 border-qb-blue">
-                    New ({requestsData.filter(req => req.status === 'pending').length})
+                    Pending ({requestsData.filter(req => req.status === 'pending').length})
                   </button>
                   <button className="py-3 text-sm font-medium text-gray-500 hover:text-gray-700">
-                    In progress ({requestsData.filter(req => req.status === 'in_progress').length})
-                  </button>
-                  <button className="py-3 text-sm font-medium text-gray-500 hover:text-gray-700">
-                    Complete ({requestsData.filter(req => req.status === 'completed').length})
+                    Completed ({requestsData.filter(req => req.status === 'completed').length})
                   </button>
                   <button className="py-3 text-sm font-medium text-gray-500 hover:text-gray-700">
                     All ({requestsData.length})
