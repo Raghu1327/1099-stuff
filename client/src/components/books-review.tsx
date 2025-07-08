@@ -684,6 +684,599 @@ export default function BooksReview() {
                       </Button>
                     </td>
                   </tr>
+
+                  {/* Sarah Mitchell */}
+                  <tr className="hover:bg-gray-50">
+                    <td className="px-2 py-4 whitespace-nowrap">
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                        checked={selectedVendors.includes('Sarah Mitchell')}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedVendors(prev => [...prev, 'Sarah Mitchell']);
+                          } else {
+                            setSelectedVendors(prev => prev.filter(v => v !== 'Sarah Mitchell'));
+                          }
+                        }}
+                      />
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm font-medium text-gray-900">Sarah Mitchell</div>
+                      <div className="text-sm text-gray-500">Individual</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">$5,850.00</div>
+                      <div className="text-sm text-gray-500">1099-NEC</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">789 Maple Ave</div>
+                      <div className="text-sm text-gray-500">Chicago, IL 60601</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">***-**-5432</div>
+                      <div className="text-sm text-gray-500">SSN</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-2">
+                        <AlertCircle size={16} className="text-orange-500" />
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          className="text-orange-600 border-orange-300 hover:bg-orange-50 flex items-center space-x-1"
+                        >
+                          <Upload size={14} />
+                          <span>Upload W-9</span>
+                        </Button>
+                      </div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Select
+                        value={vendorStatuses['Sarah Mitchell']}
+                        onValueChange={(value) => setVendorStatuses(prev => ({ ...prev, 'Sarah Mitchell': value }))}
+                      >
+                        <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
+                          <SelectValue>
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+                              In Progress
+                            </span>
+                          </SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="completed">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                              Completed
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="in-progress">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+                              In Progress
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="needs-attention">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                              Needs Attention
+                            </span>
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Sarah Mitchell', email: 'sarah.mitchell@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
+                      >
+                        Email vendor
+                      </Button>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                      >
+                        Ask client
+                      </Button>
+                    </td>
+                  </tr>
+
+                  {/* Digital Solutions LLC */}
+                  <tr className="hover:bg-gray-50">
+                    <td className="px-2 py-4 whitespace-nowrap">
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                        checked={selectedVendors.includes('Digital Solutions LLC')}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedVendors(prev => [...prev, 'Digital Solutions LLC']);
+                          } else {
+                            setSelectedVendors(prev => prev.filter(v => v !== 'Digital Solutions LLC'));
+                          }
+                        }}
+                      />
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm font-medium text-gray-900">Digital Solutions LLC</div>
+                      <div className="text-sm text-gray-500">LLC</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">$22,800.00</div>
+                      <div className="text-sm text-gray-500">1099-NEC</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">321 Innovation Way</div>
+                      <div className="text-sm text-gray-500">Austin, TX 78701</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">***-***7890</div>
+                      <div className="text-sm text-gray-500">EIN</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-2">
+                        <AlertCircle size={16} className="text-red-500" />
+                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                          Request W-9
+                        </Button>
+                      </div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Select
+                        value={vendorStatuses['Digital Solutions LLC']}
+                        onValueChange={(value) => setVendorStatuses(prev => ({ ...prev, 'Digital Solutions LLC': value }))}
+                      >
+                        <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
+                          <SelectValue>
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                              Needs Attention
+                            </span>
+                          </SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="completed">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                              Completed
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="needs-attention">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                              Needs Attention
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="pending-review">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                              Pending Review
+                            </span>
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Digital Solutions LLC', email: 'digital.solutions.llc@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
+                      >
+                        Email vendor
+                      </Button>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                      >
+                        Ask client
+                      </Button>
+                    </td>
+                  </tr>
+
+                  {/* Mike Rodriguez */}
+                  <tr className="hover:bg-gray-50">
+                    <td className="px-2 py-4 whitespace-nowrap">
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                        checked={selectedVendors.includes('Mike Rodriguez')}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedVendors(prev => [...prev, 'Mike Rodriguez']);
+                          } else {
+                            setSelectedVendors(prev => prev.filter(v => v !== 'Mike Rodriguez'));
+                          }
+                        }}
+                      />
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm font-medium text-gray-900">Mike Rodriguez</div>
+                      <div className="text-sm text-gray-500">Individual</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">$4,200.00</div>
+                      <div className="text-sm text-gray-500">1099-NEC</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">654 Oak Street</div>
+                      <div className="text-sm text-gray-500">Miami, FL 33101</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">***-**-9876</div>
+                      <div className="text-sm text-gray-500">SSN</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle size={16} className="text-green-500" />
+                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                          View W-9
+                        </Button>
+                      </div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Select
+                        value={vendorStatuses['Mike Rodriguez']}
+                        onValueChange={(value) => setVendorStatuses(prev => ({ ...prev, 'Mike Rodriguez': value }))}
+                      >
+                        <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
+                          <SelectValue>
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                              Pending Review
+                            </span>
+                          </SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="completed">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                              Completed
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="pending-review">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                              Pending Review
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="needs-attention">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                              Needs Attention
+                            </span>
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Mike Rodriguez', email: 'mike.rodriguez@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
+                      >
+                        Email vendor
+                      </Button>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                      >
+                        Ask client
+                      </Button>
+                    </td>
+                  </tr>
+
+                  {/* Premier Accounting Services */}
+                  <tr className="hover:bg-gray-50">
+                    <td className="px-2 py-4 whitespace-nowrap">
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                        checked={selectedVendors.includes('Premier Accounting Services')}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedVendors(prev => [...prev, 'Premier Accounting Services']);
+                          } else {
+                            setSelectedVendors(prev => prev.filter(v => v !== 'Premier Accounting Services'));
+                          }
+                        }}
+                      />
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm font-medium text-gray-900">Premier Accounting Services</div>
+                      <div className="text-sm text-gray-500">Corporation</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">$18,500.00</div>
+                      <div className="text-sm text-gray-500">1099-NEC</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">987 Financial Blvd</div>
+                      <div className="text-sm text-gray-500">Boston, MA 02101</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">***-***1234</div>
+                      <div className="text-sm text-gray-500">EIN</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-2">
+                        <AlertCircle size={16} className="text-yellow-500" />
+                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                          Pending
+                        </Button>
+                      </div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Select
+                        value={vendorStatuses['Premier Accounting Services']}
+                        onValueChange={(value) => setVendorStatuses(prev => ({ ...prev, 'Premier Accounting Services': value }))}
+                      >
+                        <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
+                          <SelectValue>
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                              Waiting on Vendor
+                            </span>
+                          </SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="completed">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                              Completed
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="waiting-on-vendor">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                              Waiting on Vendor
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="needs-attention">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                              Needs Attention
+                            </span>
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Premier Accounting Services', email: 'premier.accounting.services@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
+                      >
+                        Email vendor
+                      </Button>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                      >
+                        Ask client
+                      </Button>
+                    </td>
+                  </tr>
+
+                  {/* Jennifer Chen */}
+                  <tr className="hover:bg-gray-50">
+                    <td className="px-2 py-4 whitespace-nowrap">
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                        checked={selectedVendors.includes('Jennifer Chen')}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedVendors(prev => [...prev, 'Jennifer Chen']);
+                          } else {
+                            setSelectedVendors(prev => prev.filter(v => v !== 'Jennifer Chen'));
+                          }
+                        }}
+                      />
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm font-medium text-gray-900">Jennifer Chen</div>
+                      <div className="text-sm text-gray-500">Individual</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">$7,300.00</div>
+                      <div className="text-sm text-gray-500">1099-NEC</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">147 Pine Street</div>
+                      <div className="text-sm text-gray-500">Seattle, WA 98101</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">***-**-4567</div>
+                      <div className="text-sm text-gray-500">SSN</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle size={16} className="text-green-500" />
+                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                          View W-9
+                        </Button>
+                      </div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Select
+                        value={vendorStatuses['Jennifer Chen']}
+                        onValueChange={(value) => setVendorStatuses(prev => ({ ...prev, 'Jennifer Chen': value }))}
+                      >
+                        <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
+                          <SelectValue>
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                              Reached Out
+                            </span>
+                          </SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="completed">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                              Completed
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="reached-out">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                              Reached Out
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="needs-attention">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                              Needs Attention
+                            </span>
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Jennifer Chen', email: 'jennifer.chen@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
+                      >
+                        Email vendor
+                      </Button>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                      >
+                        Ask client
+                      </Button>
+                    </td>
+                  </tr>
+
+                  {/* Phoenix IT Solutions */}
+                  <tr className="hover:bg-gray-50">
+                    <td className="px-2 py-4 whitespace-nowrap">
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                        checked={selectedVendors.includes('Phoenix IT Solutions')}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedVendors(prev => [...prev, 'Phoenix IT Solutions']);
+                          } else {
+                            setSelectedVendors(prev => prev.filter(v => v !== 'Phoenix IT Solutions'));
+                          }
+                        }}
+                      />
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm font-medium text-gray-900">Phoenix IT Solutions</div>
+                      <div className="text-sm text-gray-500">Corporation</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">$11,200.00</div>
+                      <div className="text-sm text-gray-500">1099-NEC</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">852 Desert View</div>
+                      <div className="text-sm text-gray-500">Phoenix, AZ 85001</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">***-***5678</div>
+                      <div className="text-sm text-gray-500">EIN</div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle size={16} className="text-green-500" />
+                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                          View W-9
+                        </Button>
+                      </div>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Select
+                        value={vendorStatuses['Phoenix IT Solutions']}
+                        onValueChange={(value) => setVendorStatuses(prev => ({ ...prev, 'Phoenix IT Solutions': value }))}
+                      >
+                        <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
+                          <SelectValue>
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                              Reached Out
+                            </span>
+                          </SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="completed">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                              Completed
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="reached-out">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                              Reached Out
+                            </span>
+                          </SelectItem>
+                          <SelectItem value="needs-attention">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                              Needs Attention
+                            </span>
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-qb-blue border-qb-blue hover:bg-qb-blue hover:text-white"
+                        onClick={() => {
+                          setEmailModalData({ 
+                            isBulk: false, 
+                            vendors: [{ name: 'Phoenix IT Solutions', email: 'phoenix.it.solutions@email.com' }] 
+                          });
+                          setShowEmailModal(true);
+                        }}
+                      >
+                        Email vendor
+                      </Button>
+                    </td>
+                    <td className="px-3 py-4 whitespace-nowrap">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                      >
+                        Ask client
+                      </Button>
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -896,6 +1489,122 @@ Thanks for your prompt attention to this matter!"
                     ))}
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Include More Recipients Modal */}
+      {showIncludeMoreRecipients && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between p-6 border-b">
+              <h2 className="text-xl font-semibold text-gray-900">Include More Recipients</h2>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => setShowIncludeMoreRecipients(false)}
+                className="p-1"
+              >
+                <X size={20} />
+              </Button>
+            </div>
+
+            <div className="p-6">
+              <div className="mb-6">
+                <h3 className="text-lg font-medium text-gray-900 mb-2">Search for additional recipients</h3>
+                <p className="text-sm text-gray-600 mb-4">Find and add more vendors who may need 1099 forms</p>
+                
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+                  <input
+                    type="text"
+                    placeholder="Search by vendor name, email, or EIN..."
+                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-qb-blue focus:border-transparent"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div className="border border-gray-200 rounded-lg p-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                      />
+                      <div>
+                        <h4 className="font-medium text-gray-900">Advanced Software Solutions</h4>
+                        <p className="text-sm text-gray-500">***-***9876 • $3,200.00 total</p>
+                      </div>
+                    </div>
+                    <span className="text-sm text-gray-500">Not currently included</span>
+                  </div>
+                </div>
+
+                <div className="border border-gray-200 rounded-lg p-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                      />
+                      <div>
+                        <h4 className="font-medium text-gray-900">Creative Marketing Agency</h4>
+                        <p className="text-sm text-gray-500">***-***5432 • $6,800.00 total</p>
+                      </div>
+                    </div>
+                    <span className="text-sm text-gray-500">Not currently included</span>
+                  </div>
+                </div>
+
+                <div className="border border-gray-200 rounded-lg p-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-qb-blue focus:ring-qb-blue"
+                      />
+                      <div>
+                        <h4 className="font-medium text-gray-900">Data Analytics Partners</h4>
+                        <p className="text-sm text-gray-500">***-***1098 • $9,500.00 total</p>
+                      </div>
+                    </div>
+                    <span className="text-sm text-gray-500">Not currently included</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                <div className="flex items-start space-x-3">
+                  <Info size={20} className="text-blue-600 mt-0.5" />
+                  <div>
+                    <h4 className="font-medium text-blue-900">Additional Recipients</h4>
+                    <p className="text-sm text-blue-700 mt-1">
+                      These vendors have received payments but may not meet the $600 threshold for 1099 reporting. 
+                      You can still include them for compliance purposes.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-end space-x-3 p-6 border-t bg-gray-50">
+              <Button 
+                variant="outline" 
+                onClick={() => setShowIncludeMoreRecipients(false)}
+              >
+                Cancel
+              </Button>
+              <Button 
+                className="bg-qb-blue hover:bg-qb-blue/90"
+                onClick={() => {
+                  setShowIncludeMoreRecipients(false);
+                  // Handle including additional recipients
+                }}
+              >
+                Include Selected
+              </Button>
             </div>
           </div>
         </div>
