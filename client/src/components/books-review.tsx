@@ -31,6 +31,7 @@ export default function BooksReview() {
   const [showViewRequests, setShowViewRequests] = useState(false);
   const [showChatHistory, setShowChatHistory] = useState(false);
   const [selectedVendor, setSelectedVendor] = useState<string | null>(null);
+  const [activeRequestTab, setActiveRequestTab] = useState<'pending' | 'completed' | 'all'>('pending');
 
   // Chat history data for each vendor
   const chatHistoryData = {
@@ -87,6 +88,11 @@ export default function BooksReview() {
   const markRequestAsCompleted = (requestId: number) => {
     updateRequestStatus(requestId, 'completed');
   };
+
+  // Filter requests based on active tab
+  const filteredRequests = activeRequestTab === 'all' 
+    ? requestsData 
+    : requestsData.filter(req => req.status === activeRequestTab);
 
   // Helper functions for vendor selection
   const handleVendorSelect = (vendorId: string, checked: boolean) => {
@@ -1243,13 +1249,34 @@ Thanks for your prompt attention to this matter!"
               {/* Tabs */}
               <div className="border-b border-gray-200 bg-white">
                 <nav className="flex space-x-8 px-6">
-                  <button className="py-3 text-sm font-medium text-qb-blue border-b-2 border-qb-blue">
+                  <button 
+                    onClick={() => setActiveRequestTab('pending')}
+                    className={`py-3 text-sm font-medium ${
+                      activeRequestTab === 'pending' 
+                        ? 'text-qb-blue border-b-2 border-qb-blue' 
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
                     Pending ({requestsData.filter(req => req.status === 'pending').length})
                   </button>
-                  <button className="py-3 text-sm font-medium text-gray-500 hover:text-gray-700">
+                  <button 
+                    onClick={() => setActiveRequestTab('completed')}
+                    className={`py-3 text-sm font-medium ${
+                      activeRequestTab === 'completed' 
+                        ? 'text-qb-blue border-b-2 border-qb-blue' 
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
                     Completed ({requestsData.filter(req => req.status === 'completed').length})
                   </button>
-                  <button className="py-3 text-sm font-medium text-gray-500 hover:text-gray-700">
+                  <button 
+                    onClick={() => setActiveRequestTab('all')}
+                    className={`py-3 text-sm font-medium ${
+                      activeRequestTab === 'all' 
+                        ? 'text-qb-blue border-b-2 border-qb-blue' 
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
                     All ({requestsData.length})
                   </button>
                 </nav>
@@ -1447,55 +1474,71 @@ Thanks for your prompt attention to this matter!"
                         <div className="text-sm text-gray-900">Medium</div>
                       </td>
                     </tr>
-                    <tr className="hover:bg-gray-50">
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <input type="checkbox" className="rounded border-gray-300" />
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">Digital Solutions LLC</div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">1099 Vendor</div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-500">2024-12-05</div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">$6,780.00</div>
-                      </td>
-                      <td className="px-3 py-4">
-                        <div className="text-sm text-gray-500 max-w-xs">
-                          Missing backup withholding information. Please confirm tax classification on your W-9.
-                        </div>
-                      </td>
-                      <td className="px-3 py-4">
-                        <div 
-                          className="space-y-2 cursor-pointer hover:bg-blue-50 p-2 rounded-md transition-colors"
-                          onClick={() => handleChatThreadClick("Digital Solutions LLC")}
-                        >
+                    {filteredRequests.map((request) => (
+                      <tr key={request.id} className="hover:bg-gray-50">
+                        <td className="px-3 py-4 whitespace-nowrap">
+                          <input type="checkbox" className="rounded border-gray-300" />
+                        </td>
+                        <td className="px-3 py-4 whitespace-nowrap">
+                          <div className="text-sm text-gray-900">{request.vendor}</div>
+                        </td>
+                        <td className="px-3 py-4 whitespace-nowrap">
+                          <div className="text-sm text-gray-500">1099 Vendor</div>
+                        </td>
+                        <td className="px-3 py-4 whitespace-nowrap">
+                          <div className="text-sm text-gray-500">{request.sentDate}</div>
+                        </td>
+                        <td className="px-3 py-4 whitespace-nowrap">
+                          <div className="text-sm text-gray-900">$15,420.00</div>
+                        </td>
+                        <td className="px-3 py-4">
+                          <div className="text-sm text-gray-500 max-w-xs">
+                            Please provide your completed W-9 form for tax filing purposes.
+                          </div>
+                        </td>
+                        <td className="px-3 py-4">
+                          <div 
+                            className="space-y-2 cursor-pointer hover:bg-blue-50 p-2 rounded-md transition-colors"
+                            onClick={() => handleChatThreadClick(request.vendor)}
+                          >
+                            <div className="flex items-center space-x-2">
+                              <div className="w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center">
+                                <span className="text-xs text-white font-medium">{request.vendor.charAt(0)}</span>
+                              </div>
+                              <div className="text-xs text-gray-600">
+                                <span className="font-medium">{request.vendor.split(' ')[0]}</span>
+                                <span className="text-gray-400 ml-1">2 hours ago</span>
+                              </div>
+                            </div>
+                            <div className="text-xs text-gray-500 max-w-xs">
+                              "We'll have the W-9 ready by tomorrow"
+                            </div>
+                          </div>
+                        </td>
+                        <td className="px-3 py-4 whitespace-nowrap">
                           <div className="flex items-center space-x-2">
-                            <div className="w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
-                              <span className="text-xs text-white font-medium">D</span>
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              <span className="font-medium">Digital Sol.</span>
-                              <span className="text-gray-400 ml-1">3 days ago</span>
-                            </div>
+                            <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue">
+                              Edit
+                            </Button>
+                            {request.status === 'pending' && (
+                              <Button 
+                                variant="outline" 
+                                size="sm" 
+                                className="text-green-600 border-green-300 hover:bg-green-50"
+                                onClick={() => markRequestAsCompleted(request.id)}
+                              >
+                                Mark as completed
+                              </Button>
+                            )}
                           </div>
-                          <div className="text-xs text-gray-500 max-w-xs">
-                            No response yet
+                        </td>
+                        <td className="px-3 py-4 whitespace-nowrap">
+                          <div className="text-sm text-gray-900">
+                            {request.status === 'pending' ? 'Medium' : 'N/A'}
                           </div>
-                        </div>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <Button variant="outline" size="sm" className="text-qb-blue border-qb-blue">
-                          Edit
-                        </Button>
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">Low</div>
-                      </td>
-                    </tr>
+                        </td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
