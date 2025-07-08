@@ -150,6 +150,72 @@ export default function BooksReview() {
 
   const newVendorsCount = newVendors.length;
   const showBanner = newVendorsCount > 0 && !bannerDismissed;
+
+  // Function to get status badge based on current status
+  const getStatusBadge = (status: string) => {
+    switch (status) {
+      case 'ready-to-file':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+            Ready to file
+          </span>
+        );
+      case 'waiting-on-w9':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+            Waiting on W-9
+          </span>
+        );
+      case '1099-sent':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+            1099 sent
+          </span>
+        );
+      case 'completed':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+            Completed
+          </span>
+        );
+      case 'pending-review':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+            Pending Review
+          </span>
+        );
+      case 'needs-attention':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+            Needs Attention
+          </span>
+        );
+      case 'waiting-on-vendor':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+            Waiting on Vendor
+          </span>
+        );
+      case 'received':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+            Received
+          </span>
+        );
+      case 'reached-out':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+            Reached Out
+          </span>
+        );
+      default:
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+            Unknown
+          </span>
+        );
+    }
+  };
   
   const pendingRequestsCount = emailedVendors.filter(vendor => vendor.status === 'pending').length;
 
@@ -570,9 +636,7 @@ export default function BooksReview() {
                       >
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Ready to file
-                            </span>
+                            {getStatusBadge(vendorStatuses['ABC Marketing Solutions'])}
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
@@ -677,9 +741,7 @@ export default function BooksReview() {
                       >
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Waiting on W-9
-                            </span>
+                            {getStatusBadge(vendorStatuses['Johnson Web Design'])}
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
@@ -784,9 +846,7 @@ export default function BooksReview() {
                       >
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                              1099 sent
-                            </span>
+                            {getStatusBadge(vendorStatuses['Tech Consulting Group'])}
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
@@ -896,9 +956,7 @@ export default function BooksReview() {
                       >
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Waiting on W-9
-                            </span>
+                            {getStatusBadge(vendorStatuses['Sarah Mitchell'])}
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
@@ -1003,9 +1061,7 @@ export default function BooksReview() {
                       >
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Waiting on W-9
-                            </span>
+                            {getStatusBadge(vendorStatuses['Digital Solutions LLC'])}
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
@@ -1110,9 +1166,7 @@ export default function BooksReview() {
                       >
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Pending Review
-                            </span>
+                            {getStatusBadge(vendorStatuses['Mike Rodriguez'])}
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
@@ -1217,9 +1271,7 @@ export default function BooksReview() {
                       >
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
-                              Waiting on Vendor
-                            </span>
+                            {getStatusBadge(vendorStatuses['Premier Accounting Services'])}
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
@@ -1324,9 +1376,7 @@ export default function BooksReview() {
                       >
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                              Reached Out
-                            </span>
+                            {getStatusBadge(vendorStatuses['Jennifer Chen'])}
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
@@ -1431,9 +1481,7 @@ export default function BooksReview() {
                       >
                         <SelectTrigger className="w-32 border-none bg-transparent p-0 h-auto">
                           <SelectValue>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                              Reached Out
-                            </span>
+                            {getStatusBadge(vendorStatuses['Phoenix IT Solutions'])}
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
