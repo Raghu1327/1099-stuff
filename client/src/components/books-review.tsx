@@ -566,7 +566,7 @@ export default function BooksReview() {
                       Recipient
                     </th>
                     <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
-                      1099 tracking <Info className="inline ml-1" size={12} />
+                      YTD Spend ($) <Info className="inline ml-1" size={12} />
                     </th>
                     <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-32">
                       Address
