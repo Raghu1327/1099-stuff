@@ -624,7 +624,7 @@ export default function BooksReview() {
                     <td className="px-3 py-4 whitespace-nowrap">
                       <div className="flex items-center space-x-2">
                         <CheckCircle size={16} className="text-green-500" />
-                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                        <span className="text-sm text-gray-500">
                           View W-9
                         </Button>
                       </div>
@@ -729,8 +729,8 @@ export default function BooksReview() {
                     <td className="px-3 py-4 whitespace-nowrap">
                       <div className="flex items-center space-x-2">
                         <AlertCircle size={16} className="text-red-500" />
-                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
-                          Request W-9
+                        <span className="text-sm text-gray-500">
+                          No W-9
                         </Button>
                       </div>
                     </td>
@@ -834,7 +834,7 @@ export default function BooksReview() {
                     <td className="px-3 py-4 whitespace-nowrap">
                       <div className="flex items-center space-x-2">
                         <CheckCircle size={16} className="text-green-500" />
-                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                        <span className="text-sm text-gray-500">
                           View W-9
                         </Button>
                       </div>
@@ -1049,8 +1049,8 @@ export default function BooksReview() {
                     <td className="px-3 py-4 whitespace-nowrap">
                       <div className="flex items-center space-x-2">
                         <AlertCircle size={16} className="text-red-500" />
-                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
-                          Request W-9
+                        <span className="text-sm text-gray-500">
+                          No W-9
                         </Button>
                       </div>
                     </td>
@@ -1154,7 +1154,7 @@ export default function BooksReview() {
                     <td className="px-3 py-4 whitespace-nowrap">
                       <div className="flex items-center space-x-2">
                         <CheckCircle size={16} className="text-green-500" />
-                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                        <span className="text-sm text-gray-500">
                           View W-9
                         </Button>
                       </div>
@@ -1259,7 +1259,7 @@ export default function BooksReview() {
                     <td className="px-3 py-4 whitespace-nowrap">
                       <div className="flex items-center space-x-2">
                         <AlertCircle size={16} className="text-yellow-500" />
-                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                        <span className="text-sm text-gray-500">
                           Pending
                         </Button>
                       </div>
@@ -1364,7 +1364,7 @@ export default function BooksReview() {
                     <td className="px-3 py-4 whitespace-nowrap">
                       <div className="flex items-center space-x-2">
                         <CheckCircle size={16} className="text-green-500" />
-                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                        <span className="text-sm text-gray-500">
                           View W-9
                         </Button>
                       </div>
@@ -1469,7 +1469,7 @@ export default function BooksReview() {
                     <td className="px-3 py-4 whitespace-nowrap">
                       <div className="flex items-center space-x-2">
                         <CheckCircle size={16} className="text-green-500" />
-                        <Button variant="link" className="text-qb-blue p-0 h-auto font-normal text-sm">
+                        <span className="text-sm text-gray-500">
                           View W-9
                         </Button>
                       </div>
