@@ -928,7 +928,7 @@ export default function BooksReview() {
                       <input
                         type="text"
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-qb-blue focus:border-qb-blue"
-                        value={emailModalData.subject || ''}
+                        value={emailModalData.subject || (emailModalData.type === 'vendor' ? 'W-9 Form Required for Tax Compliance' : 'Client Approval Required for 1099 Filing')}
                         onChange={(e) => setEmailModalData(prev => ({ ...prev, subject: e.target.value }))}
                         placeholder={`Request ${emailModalData.type === 'vendor' ? 'vendor information' : 'client approval'}`}
                       />
@@ -941,7 +941,10 @@ export default function BooksReview() {
                       <textarea
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-qb-blue focus:border-qb-blue"
                         rows={6}
-                        value={emailModalData.message || ''}
+                        value={emailModalData.message || (emailModalData.type === 'vendor' ? 
+                          `Hi ${vendor.name},\n\nWe need your W-9 form to complete our tax filing requirements. Please upload or create your W-9 at this secure link below.\n\n[Secure W-9 Portal Link]\n\nThis is required for 1099 tax reporting and must be completed by January 31st.\n\nFor reference, here are your details:\n- Business Name: ${vendor.name}\n- Payment Amount: ${vendorData.find(v => v.name === vendor.name)?.amount || '[Amount]'}\n- Form Type: ${vendorData.find(v => v.name === vendor.name)?.formType || '1099-NEC'}\n\nPlease let me know if you have any questions.\n\nBest regards,\n[Your Name]` : 
+                          `Hi,\n\nWe need your approval to proceed with 1099 filing for ${vendor.name}.\n\nPlease review the vendor information and confirm approval:\n- Vendor: ${vendor.name}\n- Amount: ${vendorData.find(v => v.name === vendor.name)?.amount || '[Amount]'}\n- Form Type: ${vendorData.find(v => v.name === vendor.name)?.formType || '1099-NEC'}\n- Address: ${vendorData.find(v => v.name === vendor.name)?.address || '[Address]'}\n\nPlease respond with your approval or any questions.\n\nBest regards,\n[Your Name]`
+                        )}
                         onChange={(e) => setEmailModalData(prev => ({ ...prev, message: e.target.value }))}
                         placeholder={`Write your message to ${emailModalData.type === 'vendor' ? 'vendor' : 'client'}...`}
                       />
