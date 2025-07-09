@@ -626,7 +626,7 @@ export default function BooksReview() {
                         <CheckCircle size={16} className="text-green-500" />
                         <span className="text-sm text-gray-500">
                           View W-9
-                        </Button>
+                        </span>
                       </div>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -731,7 +731,7 @@ export default function BooksReview() {
                         <AlertCircle size={16} className="text-red-500" />
                         <span className="text-sm text-gray-500">
                           No W-9
-                        </Button>
+                        </span>
                       </div>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -836,7 +836,7 @@ export default function BooksReview() {
                         <CheckCircle size={16} className="text-green-500" />
                         <span className="text-sm text-gray-500">
                           View W-9
-                        </Button>
+                        </span>
                       </div>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -1051,7 +1051,7 @@ export default function BooksReview() {
                         <AlertCircle size={16} className="text-red-500" />
                         <span className="text-sm text-gray-500">
                           No W-9
-                        </Button>
+                        </span>
                       </div>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -1156,7 +1156,7 @@ export default function BooksReview() {
                         <CheckCircle size={16} className="text-green-500" />
                         <span className="text-sm text-gray-500">
                           View W-9
-                        </Button>
+                        </span>
                       </div>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -1261,7 +1261,7 @@ export default function BooksReview() {
                         <AlertCircle size={16} className="text-yellow-500" />
                         <span className="text-sm text-gray-500">
                           Pending
-                        </Button>
+                        </span>
                       </div>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -1366,7 +1366,7 @@ export default function BooksReview() {
                         <CheckCircle size={16} className="text-green-500" />
                         <span className="text-sm text-gray-500">
                           View W-9
-                        </Button>
+                        </span>
                       </div>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
@@ -1471,7 +1471,7 @@ export default function BooksReview() {
                         <CheckCircle size={16} className="text-green-500" />
                         <span className="text-sm text-gray-500">
                           View W-9
-                        </Button>
+                        </span>
                       </div>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
