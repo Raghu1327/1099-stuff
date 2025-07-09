@@ -938,15 +938,10 @@ export default function BooksReview() {
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
                       <div className="flex items-center space-x-2">
-                        <AlertCircle size={16} className="text-orange-500" />
-                        <Button 
-                          variant="outline" 
-                          size="sm"
-                          className="text-orange-600 border-orange-300 hover:bg-orange-50 flex items-center space-x-1"
-                        >
-                          <Upload size={14} />
-                          <span>Upload W-9</span>
-                        </Button>
+                        <AlertCircle size={16} className="text-red-500" />
+                        <span className="text-sm text-gray-500">
+                          No W-9
+                        </span>
                       </div>
                     </td>
                     <td className="px-3 py-4 whitespace-nowrap">
