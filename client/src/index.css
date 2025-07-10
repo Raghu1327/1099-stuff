@@ -24,12 +24,20 @@
   --ring: hsl(224, 71.4%, 4.1%);
   --radius: 0.5rem;
 
-  /* QuickBooks specific colors */
+  /* QuickBooks authentic colors */
+  --qb-header-green: hsl(118, 70%, 47%);
+  --qb-header-green-dark: hsl(118, 70%, 35%);
   --qb-blue: hsl(207, 90%, 54%);
+  --qb-blue-dark: hsl(207, 90%, 45%);
   --qb-green: hsl(142, 76%, 36%);
-  --qb-light-gray: hsl(220, 13%, 97%);
-  --qb-medium-gray: hsl(220, 8.9%, 46.1%);
-  --qb-dark-gray: hsl(220, 8.9%, 24.1%);
+  --qb-sidebar-bg: hsl(210, 17%, 96%);
+  --qb-sidebar-hover: hsl(210, 17%, 92%);
+  --qb-border: hsl(215, 20%, 87%);
+  --qb-text-primary: hsl(220, 9%, 19%);
+  --qb-text-secondary: hsl(220, 9%, 46%);
+  --qb-text-muted: hsl(220, 9%, 60%);
+  --qb-table-header: hsl(210, 17%, 96%);
+  --qb-table-border: hsl(215, 20%, 90%);
 }
 
 .dark {
@@ -65,24 +73,49 @@
 }
 
 @layer utilities {
-  .qb-blue {
-    color: var(--qb-blue);
+  /* QuickBooks color utilities */
+  .bg-qb-header-green {
+    background-color: var(--qb-header-green);
   }
   
-  .qb-green {
-    color: var(--qb-green);
+  .bg-qb-header-green-dark {
+    background-color: var(--qb-header-green-dark);
   }
   
   .bg-qb-blue {
     background-color: var(--qb-blue);
   }
   
+  .bg-qb-blue-dark {
+    background-color: var(--qb-blue-dark);
+  }
+  
   .bg-qb-green {
     background-color: var(--qb-green);
   }
   
-  .bg-qb-light-gray {
-    background-color: var(--qb-light-gray);
+  .bg-qb-sidebar {
+    background-color: var(--qb-sidebar-bg);
+  }
+  
+  .bg-qb-sidebar-hover {
+    background-color: var(--qb-sidebar-hover);
+  }
+  
+  .bg-qb-table-header {
+    background-color: var(--qb-table-header);
+  }
+  
+  .text-qb-primary {
+    color: var(--qb-text-primary);
+  }
+  
+  .text-qb-secondary {
+    color: var(--qb-text-secondary);
+  }
+  
+  .text-qb-muted {
+    color: var(--qb-text-muted);
   }
   
   .text-qb-blue {
@@ -93,12 +126,12 @@
     color: var(--qb-green);
   }
   
-  .text-qb-medium-gray {
-    color: var(--qb-medium-gray);
+  .border-qb {
+    border-color: var(--qb-border);
   }
   
-  .text-qb-dark-gray {
-    color: var(--qb-dark-gray);
+  .border-qb-table {
+    border-color: var(--qb-table-border);
   }
   
   .border-qb-blue {

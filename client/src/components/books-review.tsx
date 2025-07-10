@@ -14,7 +14,12 @@ import {
   X,
   RefreshCw,
   Upload,
-  Mail
+  Mail,
+  Edit,
+  Calendar,
+  Filter,
+  Download,
+  Plus
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -35,6 +40,7 @@ export default function BooksReview() {
   const [showViewRequests, setShowViewRequests] = useState(false);
   const [showChatHistory, setShowChatHistory] = useState(false);
   const [selectedVendor, setSelectedVendor] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState("monthly");
   
   // Sample conversation data for requests
   const requestsData = [
@@ -320,144 +326,149 @@ export default function BooksReview() {
   const isExpanded = (section: string) => expandedSections.includes(section);
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900">Books review</h2>
-          <p className="text-sm text-gray-600 mt-1">Review all closing procedures for the period</p>
-        </div>
-        <div className="flex items-center space-x-3">
-          {/* Removed upload button and moved refresh/period to 1099 management section */}
+    <div className="h-full bg-white">
+      {/* Page Header */}
+      <div className="border-b border-qb-border bg-white px-6 py-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2">
+              <h1 className="text-2xl font-semibold text-qb-primary">Books review</h1>
+              <Select value={viewMode} onValueChange={setViewMode}>
+                <SelectTrigger className="w-28 h-8 text-sm">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="monthly">Monthly</SelectItem>
+                  <SelectItem value="quarterly">Quarterly</SelectItem>
+                  <SelectItem value="yearly">Yearly</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="flex items-center space-x-1 text-sm text-qb-secondary">
+              <span>January 2025 - June 2025</span>
+              <button className="p-1 hover:bg-qb-sidebar-hover rounded">
+                <Edit size={14} />
+              </button>
+            </div>
+          </div>
+          <div className="flex items-center space-x-3">
+            <span className="text-sm text-qb-secondary">Accountant-only view</span>
+            <span className="text-sm text-qb-secondary">Feedback</span>
+            <Select>
+              <SelectTrigger className="w-40 h-8 text-sm">
+                <SelectValue placeholder="Client requests" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All requests</SelectItem>
+                <SelectItem value="pending">Pending requests</SelectItem>
+                <SelectItem value="completed">Completed requests</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
       </div>
 
-      {/* Navigation Tabs */}
-      <div className="border-b border-gray-200 mb-6">
-        <nav className="flex space-x-8">
+      {/* Tab Navigation */}
+      <div className="border-b border-qb-border bg-white px-6">
+        <div className="flex space-x-8">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "py-2 px-1 border-b-2 text-sm font-medium",
+                "py-3 px-2 text-sm font-medium border-b-2 transition-colors",
                 activeTab === tab.id
                   ? "border-qb-blue text-qb-blue"
-                  : "border-transparent text-gray-500 hover:text-gray-700"
+                  : "border-transparent text-qb-secondary hover:text-qb-primary"
               )}
             >
               {tab.label}
             </button>
           ))}
-        </nav>
+        </div>
       </div>
 
-      {/* Tab Content */}
-      {activeTab === "transaction-review" && (
-        <div className="space-y-6">
-          {/* Before You Start */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg font-semibold text-gray-900">
-                BEFORE YOU START
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-gray-600 mb-4">
-                Make sure the books are up to date.
-              </p>
+      {/* Content Area */}
+      <div className="flex-1 overflow-y-auto">
+        {activeTab === "transaction-review" && (
+          <div className="px-6 py-6">
+            {/* Before You Start Section */}
+            <div className="mb-6">
+              <h2 className="text-lg font-semibold text-qb-primary mb-2">BEFORE YOU START</h2>
+              <p className="text-sm text-qb-secondary mb-4">Make sure the books are up to date.</p>
               
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <div className="bg-qb-table-header rounded-lg p-4 mb-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
-                      <Building className="text-white" size={16} />
+                    <div className="w-6 h-6 bg-qb-blue rounded-full flex items-center justify-center">
+                      <span className="text-white text-xs">{bankAccounts?.length || 0}</span>
                     </div>
-                    <div>
-                      <h4 className="font-medium text-gray-900">
-                        Bank transactions ({bankAccounts?.length || 0})
-                      </h4>
-                      <p className="text-sm text-gray-600">Review now</p>
-                    </div>
+                    <span className="text-sm font-medium text-qb-primary">Bank transactions ({bankAccounts?.length || 0})</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-sm text-gray-600">To do</span>
-                    <div className="w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center">
-                      <Info className="text-gray-400" size={12} />
-                    </div>
-                    <Button variant="ghost" size="sm">
-                      <ChevronDown size={16} />
-                    </Button>
+                    <span className="text-sm text-qb-secondary">To do</span>
+                    <Info size={16} className="text-qb-muted" />
                   </div>
                 </div>
+                <div className="mt-2 ml-9">
+                  <button className="text-sm text-qb-blue hover:underline">
+                    Review now
+                  </button>
+                </div>
               </div>
-            </CardContent>
-          </Card>
+            </div>
 
-          {/* Needs Attention */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg font-semibold text-gray-900">
-                NEEDS ATTENTION
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-gray-600 mb-4">
-                We found a few things that need to be resolved.
-              </p>
+            {/* Needs Attention Section */}
+            <div className="mb-6">
+              <h2 className="text-lg font-semibold text-qb-primary mb-2">NEEDS ATTENTION</h2>
+              <p className="text-sm text-qb-secondary mb-4">We found a few things that need to be resolved.</p>
               
-              <div className="space-y-3">
-                {attentionItems.map((item) => (
-                  <div key={item.id} className="border border-gray-200 rounded-lg">
-                    <button
-                      onClick={() => toggleSection(item.id)}
-                      className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50"
-                    >
-                      <div className="flex items-center space-x-3">
-                        {isExpanded(item.id) ? (
-                          <ChevronDown className="text-gray-400" size={16} />
-                        ) : (
-                          <ChevronRight className="text-gray-400" size={16} />
-                        )}
-                        <span className="font-medium text-gray-900">{item.title}</span>
-                      </div>
-                      {item.note && (
-                        <div className="text-sm text-gray-500">
-                          <span>{item.note}</span>
-                        </div>
-                      )}
-                    </button>
-                    {isExpanded(item.id) && (
-                      <div className="px-4 pb-4 border-t">
-                        <div className="pt-4">
-                          <p className="text-sm text-gray-600">{item.description}</p>
-                          {isLoading ? (
-                            <div className="mt-2 text-sm text-gray-500">Loading...</div>
-                          ) : (
-                            <div className="mt-2 text-sm text-gray-500">
-                              {transactionsNeedingAttention?.length || 0} items need attention
+              <div className="bg-white border border-qb-border rounded-lg">
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead>
+                      <tr className="border-b border-qb-table-border bg-qb-table-header">
+                        <th className="text-left px-4 py-3 text-sm font-medium text-qb-primary">ISSUE</th>
+                        <th className="text-left px-4 py-3 text-sm font-medium text-qb-primary">UNRESOLVED TRANSACTIONS</th>
+                        <th className="text-left px-4 py-3 text-sm font-medium text-qb-primary">STATUS</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {attentionItems.map((item, index) => (
+                        <tr key={item.id} className={cn("border-b border-qb-table-border hover:bg-qb-table-header", index === attentionItems.length - 1 && "border-b-0")}>
+                          <td className="px-4 py-3">
+                            <button className="text-sm text-qb-blue hover:underline">
+                              {item.title}
+                            </button>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-qb-primary">
+                            {item.id === "without-payees" ? "1" : "0"}
+                          </td>
+                          <td className="px-4 py-3">
+                            <div className="flex items-center space-x-2">
+                              <span className="text-sm text-qb-secondary">To do</span>
+                              <Info size={16} className="text-qb-muted" />
                             </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                ))}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
+            </div>
+          </div>
+        )}
 
-      {activeTab === "account-reconciliation" && (
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
-          <h3 className="text-lg font-medium text-gray-900 mb-4">Account reconciliation</h3>
-          <p className="text-gray-600">Account reconciliation content will be displayed here.</p>
-        </div>
-      )}
+        {activeTab === "account-reconciliation" && (
+          <div className="px-6 py-6">
+            <h3 className="text-lg font-medium text-qb-primary mb-4">Account reconciliation</h3>
+            <p className="text-qb-secondary">Account reconciliation content will be displayed here.</p>
+          </div>
+        )}
 
-      {activeTab === "1099-management" && (
-        <div className="space-y-6">
-          <div className="bg-white rounded-lg border border-gray-200 p-6">
+        {activeTab === "1099-management" && (
+          <div className="px-6 py-6">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h3 className="text-lg font-medium text-gray-900">1099 management</h3>
@@ -1505,22 +1516,21 @@ export default function BooksReview() {
               </table>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {activeTab === "final-review" && (
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
-          <h3 className="text-lg font-medium text-gray-900 mb-4">Final review</h3>
-          <p className="text-gray-600">Final review content will be displayed here.</p>
-        </div>
-      )}
+        {activeTab === "final-review" && (
+          <div className="px-6 py-6">
+            <h3 className="text-lg font-medium text-qb-primary mb-4">Final review</h3>
+            <p className="text-qb-secondary">Final review content will be displayed here.</p>
+          </div>
+        )}
 
-      {activeTab === "wrap-up" && (
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
-          <h3 className="text-lg font-medium text-gray-900 mb-4">Wrap-up</h3>
-          <p className="text-gray-600">Wrap-up content will be displayed here.</p>
-        </div>
-      )}
+        {activeTab === "wrap-up" && (
+          <div className="px-6 py-6">
+            <h3 className="text-lg font-medium text-qb-primary mb-4">Wrap-up</h3>
+            <p className="text-qb-secondary">Wrap-up content will be displayed here.</p>
+          </div>
+        )}
 
       {/* Email Modal */}
       {showEmailModal && emailModalData && (
@@ -2069,6 +2079,7 @@ Thanks for your prompt attention to this matter!"
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Sidebar from "@/components/sidebar";
-import TopBar from "@/components/topbar";
+import QBHeader from "@/components/qb-header";
 import BooksReview from "@/components/books-review";
 
 export default function Dashboard() {
@@ -10,8 +10,8 @@ export default function Dashboard() {
     <div className="flex h-screen bg-white">
       <Sidebar collapsed={sidebarCollapsed} onToggle={setSidebarCollapsed} />
       <div className="flex-1 flex flex-col overflow-hidden">
-        <TopBar />
-        <main className="flex-1 overflow-y-auto bg-qb-light-gray">
+        <QBHeader onToggleSidebar={() => setSidebarCollapsed(!sidebarCollapsed)} />
+        <main className="flex-1 overflow-y-auto bg-qb-sidebar">
           <BooksReview />
         </main>
       </div>
