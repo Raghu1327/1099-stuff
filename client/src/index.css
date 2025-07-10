@@ -38,6 +38,8 @@
   --qb-text-muted: hsl(220, 9%, 60%);
   --qb-table-header: hsl(210, 17%, 96%);
   --qb-table-border: hsl(215, 20%, 90%);
+  --qb-alert-bg: hsl(207, 100%, 97%);
+  --qb-alert-border: hsl(207, 90%, 77%);
 }
 
 .dark {
@@ -136,5 +138,21 @@
   
   .border-qb-blue {
     border-color: var(--qb-blue);
+  }
+  
+  .bg-qb-alert-bg {
+    background-color: var(--qb-alert-bg);
+  }
+  
+  .border-qb-alert-border {
+    border-color: var(--qb-alert-border);
+  }
+  
+  .border-qb-border {
+    border-color: var(--qb-border);
+  }
+  
+  .divide-qb-table-border {
+    border-color: var(--qb-table-border);
   }
 }
