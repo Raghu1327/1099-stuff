@@ -111,17 +111,33 @@ export default function BooksReview() {
   const [activeRequestTab, setActiveRequestTab] = useState<'pending' | 'completed' | 'all'>('pending');
   const [requestType, setRequestType] = useState<'vendor' | 'client'>('vendor');
   
+  // Define available status options
+  const statusOptions = [
+    { value: 'ready-to-file', label: 'Ready to file', color: 'bg-green-100 text-green-800' },
+    { value: 'waiting-on-w9', label: 'Waiting on W-9', color: 'bg-yellow-100 text-yellow-800' },
+    { value: '1099-sent', label: '1099 sent', color: 'bg-blue-100 text-blue-800' },
+    { value: 'completed', label: 'Completed', color: 'bg-green-100 text-green-800' },
+    { value: 'reached-out-to-vendor', label: 'Reached out to vendor', color: 'bg-orange-100 text-orange-800' },
+    { value: 'follow-up-needed', label: 'Follow-up needed', color: 'bg-purple-100 text-purple-800' },
+    { value: 'vendor-responded', label: 'Vendor responded', color: 'bg-teal-100 text-teal-800' },
+    { value: 'in-progress', label: 'In progress', color: 'bg-indigo-100 text-indigo-800' },
+    { value: 'pending-review', label: 'Pending review', color: 'bg-yellow-100 text-yellow-800' },
+    { value: 'needs-attention', label: 'Needs attention', color: 'bg-red-100 text-red-800' },
+    { value: 'waiting-on-vendor', label: 'Waiting on vendor', color: 'bg-gray-100 text-gray-800' },
+    { value: 'received', label: 'Received', color: 'bg-blue-100 text-blue-800' }
+  ];
+  
   // Status tracking for each vendor
   const [vendorStatuses, setVendorStatuses] = useState<Record<string, string>>({
     'ABC Marketing Solutions': 'ready-to-file',
     'Johnson Web Design': 'waiting-on-w9',
     'Tech Consulting Group': '1099-sent',
-    'Sarah Mitchell': 'waiting-on-w9',
+    'Sarah Mitchell': 'reached-out-to-vendor',
     'Digital Solutions LLC': 'waiting-on-w9',
     'Mike Rodriguez': 'ready-to-file',
     'Premier Accounting Services': 'ready-to-file',
     'Jennifer Chen': '1099-sent',
-    'Phoenix IT Solutions': 'waiting-on-w9'
+    'Phoenix IT Solutions': 'follow-up-needed'
   });
 
   // Track emailed vendors and clients - starts empty
@@ -206,6 +222,30 @@ export default function BooksReview() {
         return (
           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
             Reached Out
+          </span>
+        );
+      case 'reached-out-to-vendor':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+            Reached out to vendor
+          </span>
+        );
+      case 'follow-up-needed':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+            Follow-up needed
+          </span>
+        );
+      case 'vendor-responded':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-100 text-teal-800">
+            Vendor responded
+          </span>
+        );
+      case 'in-progress':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">
+            In progress
           </span>
         );
       default:
@@ -640,21 +680,13 @@ export default function BooksReview() {
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="ready-to-file">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Ready to file
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="waiting-on-w9">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Waiting on W-9
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="1099-sent">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                              1099 sent
-                            </span>
-                          </SelectItem>
+                          {statusOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+                                {option.label}
+                              </span>
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </td>
@@ -745,21 +777,13 @@ export default function BooksReview() {
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="ready-to-file">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Ready to file
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="waiting-on-w9">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Waiting on W-9
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="1099-sent">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                              1099 sent
-                            </span>
-                          </SelectItem>
+                          {statusOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+                                {option.label}
+                              </span>
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </td>
@@ -850,21 +874,13 @@ export default function BooksReview() {
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="ready-to-file">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Ready to file
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="waiting-on-w9">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Waiting on W-9
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="1099-sent">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                              1099 sent
-                            </span>
-                          </SelectItem>
+                          {statusOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+                                {option.label}
+                              </span>
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </td>
@@ -955,21 +971,13 @@ export default function BooksReview() {
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="ready-to-file">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Ready to file
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="waiting-on-w9">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Waiting on W-9
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="1099-sent">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                              1099 sent
-                            </span>
-                          </SelectItem>
+                          {statusOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+                                {option.label}
+                              </span>
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </td>
@@ -1060,21 +1068,13 @@ export default function BooksReview() {
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="ready-to-file">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Ready to file
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="waiting-on-w9">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Waiting on W-9
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="1099-sent">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                              1099 sent
-                            </span>
-                          </SelectItem>
+                          {statusOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+                                {option.label}
+                              </span>
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </td>
@@ -1165,21 +1165,13 @@ export default function BooksReview() {
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="completed">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Completed
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="pending-review">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              Pending Review
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="needs-attention">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                              Needs Attention
-                            </span>
-                          </SelectItem>
+                          {statusOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+                                {option.label}
+                              </span>
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </td>
@@ -1270,21 +1262,13 @@ export default function BooksReview() {
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="completed">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Completed
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="waiting-on-vendor">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
-                              Waiting on Vendor
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="needs-attention">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                              Needs Attention
-                            </span>
-                          </SelectItem>
+                          {statusOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+                                {option.label}
+                              </span>
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </td>
@@ -1375,21 +1359,13 @@ export default function BooksReview() {
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="completed">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Completed
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="reached-out">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                              Reached Out
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="needs-attention">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                              Needs Attention
-                            </span>
-                          </SelectItem>
+                          {statusOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+                                {option.label}
+                              </span>
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </td>
@@ -1480,21 +1456,13 @@ export default function BooksReview() {
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="completed">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              Completed
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="reached-out">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                              Reached Out
-                            </span>
-                          </SelectItem>
-                          <SelectItem value="needs-attention">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                              Needs Attention
-                            </span>
-                          </SelectItem>
+                          {statusOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+                                {option.label}
+                              </span>
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </td>
