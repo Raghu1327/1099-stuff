@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBooks - Books Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        qb: {
+                            blue: '#0077C5',
+                            green: '#00A651',
+                            lightgray: '#F7F8F9',
+                            mediumgray: '#6B7280',
+                            darkgray: '#374151'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-gray-50 font-inter">
+    <!-- @COMPONENT: MainLayout -->
+    <div class="flex h-screen bg-white">
+        <!-- @COMPONENT: Sidebar -->
+        <div class="w-60 bg-white border-r border-gray-200 flex flex-col">
+            <!-- Sidebar Header -->
+            <div class="p-4 border-b border-gray-200">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-qb-green rounded-full flex items-center justify-center">
+                        <i class="fas fa-book text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-semibold text-gray-900">INTUIT</h2>
+                        <p class="text-xs text-gray-500">quickbooks</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 overflow-y-auto">
+                <div class="p-2">
+                    <div class="text-xs font-semibold text-gray-400 uppercase tracking-wide px-3 py-2">MY APPS</div>
+                    
+                    <!-- Accounting Section -->
+                    <div class="mb-1">
+                        <button class="w-full flex items-center justify-between px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md group">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-6 h-6 bg-qb-blue rounded-full flex items-center justify-center">
+                                    <i class="fas fa-calculator text-white text-xs"></i>
+                                </div>
+                                <span class="font-medium">Accounting</span>
+                            </div>
+                            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+                        </button>
+                        
+                        <!-- Submenu -->
+                        <div class="ml-8 mt-1 space-y-1">
+                            <a href="#" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-md">Client overview</a>
+                            <a href="#" class="block px-3 py-2 text-sm text-qb-blue bg-blue-50 rounded-md font-medium">Books review</a>
+                            <a href="#" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-md">Bank transactions</a>
+                            <a href="#" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-md">Integration transactions</a>
+                            <a href="#" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-md">Receipts</a>
+                            <a href="#" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-md">Reconcile</a>
+                            <a href="#" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-md">Rules</a>
+                            <a href="#" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-md">Chart of accounts</a>
+                            <a href="#" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-md">Recurring transactions</a>
+                            <a href="#" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-md">Revenue recognition</a>
+                            <a href="#" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-md">Fixed assets</a>
+                            <a href="#" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-md">My accountant</a>
+                            <a href="#" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-md">Live Experts</a>
+                        </div>
+                    </div>
+
+                    <!-- Other Sections -->
+                    <div class="space-y-1">
+                        <button class="w-full flex items-center justify-between px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-receipt text-white text-xs"></i>
+                                </div>
+                                <span class="font-medium">Expenses & Bills</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-xs text-gray-400"></i>
+                        </button>
+
+                        <button class="w-full flex items-center justify-between px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-shopping-cart text-white text-xs"></i>
+                                </div>
+                                <span class="font-medium">Sales & Get Paid</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-xs text-gray-400"></i>
+                        </button>
+
+                        <button class="w-full flex items-center justify-between px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-headset text-white text-xs"></i>
+                                </div>
+                                <span class="font-medium">Customer Hub</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-xs text-gray-400"></i>
+                        </button>
+
+                        <button class="w-full flex items-center justify-between px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-users text-white text-xs"></i>
+                                </div>
+                                <span class="font-medium">Team</span>
+                            </div>
+                            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+                        </button>
+                    </div>
+
+                    <!-- Pinned Section -->
+                    <div class="mt-6">
+                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-wide px-3 py-2">PINNED</div>
+                        <div class="space-y-1">
+                            <a href="#" class="flex items-center space-x-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md">
+                                <div class="w-6 h-6 bg-qb-blue rounded-full flex items-center justify-center">
+                                    <i class="fas fa-calculator text-white text-xs"></i>
+                                </div>
+                                <span>Accounting</span>
+                            </a>
+                            <a href="#" class="flex items-center space-x-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md">
+                                <div class="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-chart-line text-white text-xs"></i>
+                                </div>
+                                <span>Sales</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Bottom Section -->
+            <div class="p-4 border-t border-gray-200">
+                <div class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">CUSTOMIZE</div>
+                <div class="space-y-2">
+                    <a href="#" class="flex items-center space-x-2 px-2 py-1 text-sm text-gray-700 hover:bg-gray-50 rounded-md">
+                        <i class="fas fa-users text-gray-400"></i>
+                        <span>Employees</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-2 px-2 py-1 text-sm text-gray-700 hover:bg-gray-50 rounded-md">
+                        <i class="fas fa-building text-gray-400"></i>
+                        <span>Contractors</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- @COMPONENT: MainContent -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- @COMPONENT: TopBar -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" placeholder="1099" class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-qb-blue focus:border-transparent w-64 text-sm">
+                            <button class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">My experts</span>
+                        <button class="p-2 text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-print"></i>
+                        </button>
+                        <button class="p-2 text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-question-circle"></i>
+                        </button>
+                        <button class="p-2 text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                        <button class="p-2 text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                        <button class="p-2 text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <div class="w-8 h-8 bg-qb-blue rounded-full flex items-center justify-center">
+                            <span class="text-white text-sm font-medium">K</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: TopBar -->
+
+            <!-- @COMPONENT: ContentArea -->
+            <main class="flex-1 overflow-y-auto bg-qb-lightgray">
+                <div class="p-6">
+                    <!-- Header -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h1 class="text-2xl font-semibold text-gray-900">Books review</h1>
+                                <div class="flex items-center space-x-2 mt-1">
+                                    <span class="text-sm text-gray-600">January 2025 - June 2025</span>
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded">IN PROGRESS</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <button class="text-sm text-qb-blue hover:underline">Accountant-only view</button>
+                                <button class="text-sm text-qb-blue hover:underline">Feedback?</button>
+                                <div class="relative">
+                                    <button class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 flex items-center space-x-2">
+                                        <span>Client requests</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Tabs -->
+                    <div class="border-b border-gray-200 mb-6">
+                        <nav class="flex space-x-8">
+                            <button class="py-2 px-1 border-b-2 border-qb-blue text-qb-blue font-medium text-sm">Transaction review</button>
+                            <button class="py-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 text-sm">Account reconciliation</button>
+                            <button class="py-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 text-sm">Final review</button>
+                            <button class="py-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 text-sm">Wrap-up</button>
+                        </nav>
+                    </div>
+
+                    <!-- Transaction Review Content -->
+                    <div class="space-y-6">
+                        <!-- Before You Start -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">BEFORE YOU START</h3>
+                            <p class="text-sm text-gray-600 mb-4">Make sure the books are up to date.</p>
+                            
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-university text-white text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-900">Bank transactions (596)</h4>
+                                            <p class="text-sm text-gray-600">Review now</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-sm text-gray-600">To do</span>
+                                        <div class="w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-info text-gray-400 text-xs"></i>
+                                        </div>
+                                        <button class="text-qb-blue hover:text-blue-700">
+                                            <i class="fas fa-chevron-down"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Needs Attention -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">NEEDS ATTENTION</h3>
+                            <p class="text-sm text-gray-600 mb-4">We found a few things that need to be resolved.</p>
+                            
+                            <div class="space-y-3">
+                                <!-- Expandable Items -->
+                                <div class="border border-gray-200 rounded-lg">
+                                    <button class="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50" data-event="click:toggleExpand">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-chevron-right text-gray-400 transform transition-transform"></i>
+                                            <span class="font-medium text-gray-900">Uncategorized transactions</span>
+                                        </div>
+                                    </button>
+                                </div>
+
+                                <div class="border border-gray-200 rounded-lg">
+                                    <button class="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50" data-event="click:toggleExpand">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-chevron-right text-gray-400 transform transition-transform"></i>
+                                            <span class="font-medium text-gray-900">Transactions without payees</span>
+                                        </div>
+                                    </button>
+                                </div>
+
+                                <div class="border border-gray-200 rounded-lg">
+                                    <button class="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50" data-event="click:toggleExpand">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-chevron-right text-gray-400 transform transition-transform"></i>
+                                            <span class="font-medium text-gray-900">Undeposited funds</span>
+                                        </div>
+                                        <div class="text-sm text-gray-500">
+                                            <span>Click to go back, hold to see history</span>
+                                        </div>
+                                    </button>
+                                </div>
+
+                                <div class="border border-gray-200 rounded-lg">
+                                    <button class="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50" data-event="click:toggleExpand">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-chevron-right text-gray-400 transform transition-transform"></i>
+                                            <span class="font-medium text-gray-900">Unapplied payments</span>
+                                        </div>
+                                    </button>
+                                </div>
+
+                                <div class="border border-gray-200 rounded-lg">
+                                    <button class="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50" data-event="click:toggleExpand">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-chevron-right text-gray-400 transform transition-transform"></i>
+                                            <span class="font-medium text-gray-900">Transactions coded to parent accounts</span>
+                                        </div>
+                                    </button>
+                                </div>
+
+                                <div class="border border-gray-200 rounded-lg">
+                                    <button class="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50" data-event="click:toggleExpand">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-chevron-right text-gray-400 transform transition-transform"></i>
+                                            <span class="font-medium text-gray-900">Transactions greater than $2500</span>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Request Status -->
+                        <div class="fixed bottom-6 right-6">
+                            <div class="bg-qb-green text-white px-4 py-2 rounded-lg shadow-lg flex items-center space-x-2">
+                                <span class="font-medium">Requests (6)</span>
+                                <button class="text-white hover:text-gray-200">
+                                    <i class="fas fa-chevron-up"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <!-- @END_COMPONENT: ContentArea -->
+        </div>
+        <!-- @END_COMPONENT: MainContent -->
+    </div>
+    <!-- @END_COMPONENT: MainLayout -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Simple toggle functionality for expandable sections
+            document.addEventListener('click', function(e) {
+                const button = e.target.closest('[data-event*="toggleExpand"]');
+                if (button) {
+                    const icon = button.querySelector('i');
+                    if (icon.classList.contains('fa-chevron-right')) {
+                        icon.classList.remove('fa-chevron-right');
+                        icon.classList.add('fa-chevron-down');
+                    } else {
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-right');
+                    }
+                }
+            });
+
+            // Simple hover effects
+            document.addEventListener('DOMContentLoaded', function() {
+                const navItems = document.querySelectorAll('nav a, nav button');
+                navItems.forEach(item => {
+                    item.addEventListener('mouseenter', function() {
+                        this.style.backgroundColor = '#F9FAFB';
+                    });
+                    item.addEventListener('mouseleave', function() {
+                        if (!this.classList.contains('bg-blue-50')) {
+                            this.style.backgroundColor = '';
+                        }
+                    });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

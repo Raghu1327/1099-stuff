@@ -180,7 +180,7 @@ export default function BooksReview() {
   const vendorData = {
     'ABC Marketing Solutions': { name: 'ABC Marketing Solutions', email: 'contact@abcmarketing.com' },
     'Johnson Web Design': { name: 'Johnson Web Design', email: 'info@johnsonweb.com' },
-    'Tech Consulting Group': { name: 'Tech Consulting Group', email: 'support@techconsulting.com' },
+    'Tech Consulting Group': { name: 'Tech Consulting Group', email: 'contact@techconsultinggroup.com' },
     'Sarah Mitchell': { name: 'Sarah Mitchell', email: 'sarah@freelancewriter.com' },
     'Digital Solutions LLC': { name: 'Digital Solutions LLC', email: 'hello@digitalsolutions.com' }
   };
